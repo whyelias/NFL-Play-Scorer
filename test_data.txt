@@ -1,0 +1,42 @@
+Scored 20,528 plays, weeks 1-12
+
+Top 10 plays, Week 12
+=====================
+ 1. [100.0] Wk12 CHI vs DET | Q4 0:09, 3&6, score diff -3
+    EPA +3.77  WPA +0.392
+    (:09) (Shotgun) 18-C.Williams pass short right to 15-R.Odunze for 6 yards, TOUCHDOWN. The
+    Replay Official reviewed the pass completion ruling, and the play was Upheld. The ruling
+    on the field stands.
+ 2. [ 99.7] Wk12 DET vs CHI | Q4 8:30, 1&10, score diff +5
+    EPA +4.27  WPA +0.140
+    (8:30) 0-J.Gibbs left tackle for 70 yards, TOUCHDOWN. PENALTY on DET-73-C.Mahogany,
+    Taunting, 15 yards, enforced between downs.
+ 3. [ 99.4] Wk12 KC vs BUF | Q4 9:31, 3&15, score diff +0
+    EPA +2.28  WPA +0.169
+    (9:31) (Shotgun) 15-P.Mahomes pass deep middle to 13-C.Allen to BUF 38 for 19 yards
+    (21-D.Igbinosun).
+ 4. [ 98.9] Wk12 CHI vs DET | Q4 7:27, 1&10, score diff -11
+    EPA +3.22  WPA +0.099
+    (7:27) (No Huddle, Shotgun) 18-C.Williams pass deep right to 15-R.Odunze for 41 yards,
+    TOUCHDOWN.
+ 5. [ 98.8] Wk12 DAL vs PHI | Q1 10:56, 3&18, score diff +0
+    EPA +2.86  WPA +0.109
+    (10:56) (Shotgun) 4-D.Prescott pass deep middle to 88-C.Lamb to PHI 7 for 28 yards
+    (29-M.Epps; 24-A.Mukuba).
+ 6. [ 98.3] Wk12 DET vs CHI | Q2 0:10, 1&10, score diff +2
+    EPA +3.62  WPA +0.062
+    (:10) (Shotgun) 16-J.Goff pass short middle to 87-S.LaPorta for 11 yards, TOUCHDOWN.
+ 7. [ 98.3] Wk12 PHI vs DAL | Q4 2:17, 2&1, score diff -8
+    EPA +2.71  WPA +0.094
+    (2:17) (No Huddle, Shotgun) 14-J.Milton pass deep right to 9-M.Lemon for 24 yards,
+    TOUCHDOWN.
+ 8. [ 98.0] Wk12 DAL vs PHI | Q1 1:56, 3&16, score diff +7
+    EPA +2.82  WPA +0.079
+    (1:56) (Shotgun) 4-D.Prescott pass deep right to 3-G.Pickens to PHI 33 for 36 yards
+    (2-T.Woolen).
+ 9. [ 97.9] Wk12 CHI vs DET | Q2 12:46, 2&10, score diff -10
+    EPA +2.78  WPA +0.077
+    (12:46) (Shotgun) 36-S.Ahmed right end to DET 19 for 46 yards (31-K.Joseph).
+10. [ 97.7] Wk12 CHI vs DET | Q3 3:17, 2&4, score diff -9
+    EPA +2.84  WPA +0.069
+    (3:17) (Shotgun) 4-D.Swift left tackle for 30 yards, TOUCHDOWN.
