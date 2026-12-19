@@ -26,13 +26,16 @@ def save(df: pd.DataFrame, season: int, db_path: Path = DB_PATH) -> None:
 
 
 def top_plays(season: int, week: int | None = None, n: int = 10,
-              db_path: Path = DB_PATH) -> pd.DataFrame:
+              db_path: Path = DB_PATH, order_by: str = "play_score",
+              ascending: bool = False) -> pd.DataFrame:
     q = "SELECT * FROM plays WHERE season = ?"
     params: list = [season]
     if week is not None:
         q += " AND week = ?"
         params.append(week)
-    q += " ORDER BY result_raw DESC LIMIT ?"
+    if order_by not in ("play_score", "process_raw", "result_raw"):
+        raise ValueError(order_by)
+    q += f" ORDER BY {order_by} {'ASC' if ascending else 'DESC'} LIMIT ?"
     params.append(n)
     with sqlite3.connect(db_path) as con:
         return pd.read_sql(q, con, params=params)
