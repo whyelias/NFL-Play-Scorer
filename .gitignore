@@ -3,3 +3,5 @@ __pycache__/
 data/*.parquet
 data/*.db
 data/models/
+data/*.fetched
+results/

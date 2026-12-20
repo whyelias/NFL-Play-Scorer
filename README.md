@@ -15,15 +15,27 @@ pip install -r requirements.txt
 ## Use
 
 ```bash
-python run.py --train            # once (~1 min after downloads): train the Phase 2 model on 2016-2025
+python run.py --train            # once (~1.5 min after downloads): train both Phase 2 models on 2016-2025
 python run.py                    # download latest data, top 10 of the latest week
 python run.py --week 9 --top 20  # a specific week
 python run.py --season-top 25    # best plays of the season so far
 python run.py --calls --week 14  # best and worst calls of a week (Process score)
+python run.py --variant noftn    # only one of the two outputs (ftn or noftn)
 python run.py --result-only      # Phase 1 scoring only, no model needed
 python run.py --refresh          # force a new download (cached for 12 hours otherwise)
 python -m pytest tests           # checks that no feature sees the game it scores, or later ones
 ```
+
+Every run produces **two separate outputs**, each with its own database and report file:
+
+| Output | Database | Report | Covers |
+|---|---|---|---|
+| With FTN | `data/plays_ftn.db` | `results/<view>_with_ftn.txt` | Weeks FTN has fully charted. Uses the per-play box count and the defense's blitz rate. |
+| Without FTN | `data/plays_noftn.db` | `results/<view>_no_ftn.txt` | Every week in the play-by-play. Leaves those features out. |
+
+FTN charting usually lags the play-by-play by a few days, so the FTN output stops at the last week
+where every game is charted. Percentiles are computed within each output, so the same play can
+score slightly differently in the two.
 
 Data comes from nflverse releases and is cached in `data/`: play-by-play (2016 on), participation
 (coverage, box, pressure; published after each season, so 2025 is the latest) and FTN charting

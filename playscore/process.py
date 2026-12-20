@@ -35,9 +35,6 @@ import pandas as pd
 from . import clean, data, tendencies
 
 MODEL_DIR = data.DATA_DIR / "models"
-MODEL_PATH = MODEL_DIR / "xepa.txt"
-OOF_PATH = MODEL_DIR / "oof_last_season.parquet"
-NEUTRAL_PATH = MODEL_DIR / "neutral.json"
 
 MODE = "matchup"  # or "abs"; see the module docstring
 
@@ -53,6 +50,26 @@ TENDENCY = list(tendencies.SHRINK) + [
     "def_man_prev", "def_pressure_prev",
 ] + [f"def_{c.lower()}_prev" for c in tendencies.COVERAGES]
 FEATURES = SITUATION + CALL_FEATURES + TENDENCY
+
+# Two model variants. The 2026 box count and blitz rate come only from FTN
+# charting, which lags the play-by-play by a few days. "ftn" uses them and can
+# only score weeks FTN has charted; "noftn" leaves them out and scores every week.
+FTN_FEATURES = ["box", "def_box", "def_blitz"]
+VARIANTS = ("ftn", "noftn")
+
+
+def features(variant: str) -> list[str]:
+    if variant not in VARIANTS:
+        raise ValueError(variant)
+    return FEATURES if variant == "ftn" else [f for f in FEATURES if f not in FTN_FEATURES]
+
+
+def paths(variant: str) -> dict:
+    return {
+        "model": MODEL_DIR / f"xepa_{variant}.txt",
+        "oof": MODEL_DIR / f"oof_last_season_{variant}.parquet",
+        "neutral": MODEL_DIR / f"neutral_{variant}.json",
+    }
 
 PARAMS = dict(
     objective="regression", learning_rate=0.03, num_leaves=31, min_data_in_leaf=400,
@@ -79,23 +96,24 @@ def build(seasons) -> pd.DataFrame:
     return plays
 
 
-def _dataset(df):
-    return df[FEATURES].astype(float)
+def _dataset(df, cols):
+    return df[cols].astype(float)
 
 
-def train(hist: pd.DataFrame, folds: int = 5):
+def train(hist: pd.DataFrame, variant: str = "ftn", folds: int = 5):
     """Fit on all history; also return out-of-fold predictions (by season) so
     player-fit residuals on history aren't in-sample."""
+    cols = features(variant)
     seasons = sorted(hist["season"].unique())
     groups = np.array_split(seasons, folds)
     oof = pd.Series(np.nan, index=hist.index)
     for i, g in enumerate(groups):
         test = hist["season"].isin(g)
-        m = lgb.train(PARAMS, lgb.Dataset(_dataset(hist[~test]), hist.loc[~test, "epa"]),
+        m = lgb.train(PARAMS, lgb.Dataset(_dataset(hist[~test], cols), hist.loc[~test, "epa"]),
                       NUM_ROUNDS)
-        oof[test] = m.predict(_dataset(hist[test]))
+        oof[test] = m.predict(_dataset(hist[test], cols))
         print(f"  fold {i + 1}/{folds} (seasons {g[0]}-{g[-1]}) done")
-    model = lgb.train(PARAMS, lgb.Dataset(_dataset(hist), hist["epa"]), NUM_ROUNDS)
+    model = lgb.train(PARAMS, lgb.Dataset(_dataset(hist, cols), hist["epa"]), NUM_ROUNDS)
     return model, oof
 
 
@@ -118,19 +136,21 @@ def neutral_values(hist: pd.DataFrame) -> dict:
     }
 
 
-def save(model, hist, oof):
+def save(model, hist, oof, variant: str):
+    p = paths(variant)
     MODEL_DIR.mkdir(parents=True, exist_ok=True)
-    model.save_model(str(MODEL_PATH))
-    NEUTRAL_PATH.write_text(json.dumps(neutral_values(hist), indent=1))
+    model.save_model(str(p["model"]))
+    p["neutral"].write_text(json.dumps(neutral_values(hist), indent=1))
     last = hist["season"] == hist["season"].max()
     pd.DataFrame({"play_key": hist.loc[last, "play_key"], "xepa_oof": oof[last]}).to_parquet(
-        OOF_PATH, index=False)
+        p["oof"], index=False)
 
 
-def load_model():
-    if not MODEL_PATH.exists():
-        raise SystemExit("No Phase 2 model yet. Run: python run.py --train")
-    return lgb.Booster(model_file=str(MODEL_PATH))
+def load_model(variant: str):
+    path = paths(variant)["model"]
+    if not path.exists():
+        raise SystemExit(f"No Phase 2 model for '{variant}' yet. Run: python run.py --train")
+    return lgb.Booster(model_file=str(path))
 
 
 def _neutralize(X: pd.DataFrame, neutral: dict) -> pd.DataFrame:
@@ -138,9 +158,11 @@ def _neutralize(X: pd.DataFrame, neutral: dict) -> pd.DataFrame:
     defense typically shows for this down and formation."""
     X = X.copy()
     for c, v in neutral["tendency"].items():
-        X[c] = v
-    keys = X["down"].astype(int).astype(str) + "_" + X["shotgun"].astype(int).astype(str)
-    X["box"] = keys.map(neutral["box"]).astype(float)
+        if c in X:
+            X[c] = v
+    if "box" in X:
+        keys = X["down"].astype(int).astype(str) + "_" + X["shotgun"].astype(int).astype(str)
+        X["box"] = keys.map(neutral["box"]).astype(float)
     return X
 
 
@@ -148,7 +170,7 @@ def counterfactuals(model, df: pd.DataFrame, neutral: dict) -> pd.DataFrame:
     """xEPA of each call for every play, against this opponent (xepa_run,
     xepa_pass) and against a league-average one (nxepa_run, nxepa_pass)."""
     out = pd.DataFrame(index=df.index)
-    X = _dataset(df)
+    X = _dataset(df, model.feature_name())
     Xn = _neutralize(X, neutral)
     for name, is_pass in CALLS.items():
         out[f"xepa_{name}"] = model.predict(X.assign(is_pass=is_pass))
@@ -221,19 +243,21 @@ def player_fit(df: pd.DataFrame, resid_col: str = "resid") -> pd.Series:
     return pd.Series(m["fit"].fillna(0).to_numpy(), index=df.index)
 
 
-def score_season(season: int) -> pd.DataFrame:
+def score_season(season: int, variant: str = "ftn", built: pd.DataFrame | None = None):
     """Process columns for every scrimmage play of `season` (defensive-penalty
-    plays included and flagged; the caller drops them like Phase 1 does)."""
-    model = load_model()
-    neutral = json.loads(NEUTRAL_PATH.read_text())
-    df = build([season - 1, season])
+    plays included and flagged; the caller drops them like Phase 1 does).
+    `built` is build([season - 1, season]), to share it between variants."""
+    p = paths(variant)
+    model = load_model(variant)
+    neutral = json.loads(p["neutral"].read_text())
+    df = build([season - 1, season]) if built is None else built.copy()
     df = df.join(counterfactuals(model, df, neutral))
     df = call_advantage(df)
     df = key_player(df)
     # Residuals: last season from out-of-fold predictions, this season from the model.
     resid = df["epa"] - df["xepa"]
-    if OOF_PATH.exists():
-        oof = pd.read_parquet(OOF_PATH).set_index("play_key")["xepa_oof"]
+    if p["oof"].exists():
+        oof = pd.read_parquet(p["oof"]).set_index("play_key")["xepa_oof"]
         prev = df["season"] == season - 1
         prev_x = df.loc[prev, "play_key"].map(oof)
         resid[prev] = df.loc[prev, "epa"] - prev_x
@@ -262,16 +286,35 @@ OUTPUT_COLUMNS = [
 ]
 
 
-def train_and_save(last_season: int | None = None):
+def train_and_save(last_season: int | None = None, variants=VARIANTS):
     last = last_season or data.CURRENT_SEASON - 1
     seasons = list(range(data.FIRST_SEASON, last + 1))
     print(f"Building training data for {seasons[0]}-{seasons[-1]}...")
     hist = build(seasons)
-    print(f"Training xEPA model on {len(hist):,} plays")
-    model, oof = train(hist)
-    save(model, hist, oof)
-    stats = evaluate(hist, oof)
-    print(f"Out-of-fold R^2 on EPA: {stats['r2_oof']:.4f} ({stats['plays']:,} plays)")
-    imp = pd.Series(model.feature_importance("gain"), index=FEATURES).sort_values(ascending=False)
-    print("Top features by gain:\n" + (imp / imp.sum()).head(12).round(3).to_string())
-    return model, hist, oof
+    for variant in variants:
+        print(f"Training xEPA model '{variant}' on {len(hist):,} plays")
+        model, oof = train(hist, variant)
+        save(model, hist, oof, variant)
+        stats = evaluate(hist, oof)
+        print(f"Out-of-fold R^2 on EPA: {stats['r2_oof']:.4f} ({stats['plays']:,} plays)")
+        imp = pd.Series(model.feature_importance("gain"), index=model.feature_name())
+        imp = imp.sort_values(ascending=False)
+        print("Top features by gain:\n" + (imp / imp.sum()).head(8).round(3).to_string())
+
+
+def last_charted_week(season: int, pbp_plays: pd.DataFrame) -> int:
+    """Last week in which FTN has charted every game that the play-by-play has.
+    The FTN variant scores up to here; 0 if FTN has nothing yet."""
+    ftn = data.load_ftn(season)
+    if ftn is None or ftn.empty:
+        return 0
+    pbp_games = pbp_plays.groupby("week")["game_id"].nunique()
+    ftn_games = ftn.assign(week=ftn["game_id"].str.split("_").str[1].astype(int)).groupby(
+        "week")["game_id"].nunique()
+    full = (ftn_games.reindex(pbp_games.index).fillna(0) >= pbp_games)
+    week = 0
+    for wk, ok in full.sort_index().items():
+        if not ok:
+            break
+        week = int(wk)
+    return week

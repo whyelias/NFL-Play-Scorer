@@ -42,9 +42,15 @@ def _fetch(url: str, path: Path, max_age_hours: float | None, force: bool) -> Pa
     means a cached copy never expires (finished seasons don't change).
     Returns None if the file doesn't exist upstream (e.g. not published yet)."""
     DATA_DIR.mkdir(parents=True, exist_ok=True)
-    fresh = path.exists() and (
-        max_age_hours is None or (time.time() - path.stat().st_mtime) < max_age_hours * 3600
-    )
+    # When we last downloaded it, recorded in a side file. The file's own mtime
+    # can't be trusted: git sets it to checkout time, so a stale copy that was
+    # committed to the repo used to look freshly downloaded.
+    stamp = path.with_name(path.name + ".fetched")
+    if max_age_hours is None:
+        fresh = path.exists()
+    else:
+        fetched = float(stamp.read_text()) if stamp.exists() and path.exists() else 0.0
+        fresh = (time.time() - fetched) < max_age_hours * 3600
     if force or not fresh:
         print(f"Downloading {url}")
         tmp = path.with_suffix(".part")
@@ -56,6 +62,7 @@ def _fetch(url: str, path: Path, max_age_hours: float | None, force: bool) -> Pa
                 return path if path.exists() else None
             raise
         tmp.replace(path)
+        stamp.write_text(str(time.time()))
     return path
 
 
