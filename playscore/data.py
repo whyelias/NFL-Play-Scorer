@@ -31,6 +31,7 @@ COLUMNS = [
     "qb_kneel", "qb_spike", "two_point_attempt", "aborted_play",
     "penalty", "penalty_team", "penalty_yards",
     "ep", "epa", "wp", "wpa", "cp", "cpoe", "xpass",
+    "complete_pass", "run_gap", "yards_after_catch", "xyac_mean_yardage",
     "passer_player_id", "rusher_player_id", "receiver_player_id",
     "passer_player_name", "rusher_player_name", "receiver_player_name",
     "desc",
