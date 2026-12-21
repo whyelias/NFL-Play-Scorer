@@ -1,0 +1,7 @@
+__pycache__/
+# Downloaded and generated data (rebuilt by run.py)
+data/*.parquet
+data/*.db
+data/models/
+data/*.fetched
+results/
