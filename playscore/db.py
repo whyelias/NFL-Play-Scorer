@@ -33,7 +33,7 @@ def top_plays(season: int, week: int | None = None, n: int = 10,
     if week is not None:
         q += " AND week = ?"
         params.append(week)
-    if order_by not in ("play_score", "process_raw", "result_raw"):
+    if order_by not in ("play_score", "process_raw", "result_raw", "execution_raw"):
         raise ValueError(order_by)
     q += f" ORDER BY {order_by} {'ASC' if ascending else 'DESC'} LIMIT ?"
     params.append(n)

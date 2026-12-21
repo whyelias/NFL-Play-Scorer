@@ -1,11 +1,14 @@
 """Play scorer CLI.
 
-  python run.py --train             # once: download 2016-2025 and train the Phase 2 models
+  python run.py --train             # once: download 2016-2025 and train the Process and Execution models
   python run.py                     # update data, latest week's top 10, two ways (see below)
   python run.py --week 12 --top 20  # a specific week
   python run.py --season-top 25     # best plays of the season so far
   python run.py --calls --week 12   # best and worst calls of a week (Process only)
   python run.py --variant noftn     # only one of the two outputs
+  python run.py --top100            # also a lighter top 100 of the week
+  python run.py --review            # write this week's ~20-play batch to hand-score
+  python run.py --tune              # fit the weights to your hand scores (weights.json)
   python run.py --result-only       # Phase 1 scoring, no model needed
   python run.py --refresh           # force a fresh download
 
@@ -15,6 +18,8 @@ Every run writes two separate outputs, each with its own database and report:
               uses FTN charting (box count, blitz rate); only weeks FTN has fully charted
   without FTN data/plays_noftn.db, results/<report>_no_ftn.txt
               no FTN features; every week in the play-by-play
+
+Website files (JSON) go to results/web/<with_ftn|no_ftn>/.
 """
 import argparse
 import textwrap
@@ -22,10 +27,12 @@ from pathlib import Path
 
 import pandas as pd
 
-from playscore import clean, data, db, process, score
+from playscore import clean, data, db, execution, export, process, review, score, tune
 
 RESULTS_DIR = Path(__file__).resolve().parent / "results"
+WEB_DIR = RESULTS_DIR / "web"
 LABELS = {"ftn": "with_ftn", "noftn": "no_ftn"}
+LONG_LIST = 100
 
 
 def situation(r):
@@ -44,13 +51,32 @@ def show(df, title, key="play_score") -> str:
         line = f"    EPA {r.epa:+.2f}  WPA {r.wpa:+.3f}  Result {r.result_score:5.1f}"
         if has_process:
             line += f"  Process {r.process_score:5.1f}"
+        if "execution_score" in df.columns:
+            line += f"  Execution {r.execution_score:5.1f}"
         out.append(line)
         if has_process:
             box = f", box {int(r.box)}" if "box" in df.columns and pd.notna(r.box) else ""
             out.append(f"    Call: {r.call} ({'shotgun' if r.shotgun else 'under center'}{box}); "
                        f"matchup favoured {r.matchup_favours} by {abs(r.call_adv_matchup):.3f} EPA; "
                        f"player fit {r.player_fit:+.3f} ({r.fit_role})")
+        if "execution_raw" in df.columns:
+            extra = (f", completion prob {r.cp:.0%}, {int(r.air_yards)} air yards"
+                     if r.exec_kind == "throw" else "")
+            out.append(f"    Execution: {r.execution_raw:+.2f} EPA over the {r.exec_kind}'s "
+                       f"expected {r.xepa_exec:+.2f}{extra}")
         out.append(textwrap.indent(textwrap.fill(r.desc, 90), "    "))
+    return "\n".join(out)
+
+
+def show_light(df, title) -> str:
+    """One line per play, for the long list."""
+    out = [f"\n{title}", "=" * len(title),
+           "  #  Score  Proc   Res  Exec  Play"]
+    for i, r in enumerate(df.itertuples(), 1):
+        desc = textwrap.shorten(r.desc, 80, placeholder="...")
+        out.append(f"{i:>3}  {r.play_score:5.1f} {r.process_score:5.1f} {r.result_score:5.1f} "
+                   f"{r.execution_score:5.1f}  Wk{r.week} {r.posteam} vs {r.defteam}, "
+                   f"{situation(r)}: {desc}")
     return "\n".join(out)
 
 
@@ -76,14 +102,23 @@ def main():
     ap.add_argument("--top", type=int, default=10)
     ap.add_argument("--season-top", type=int)
     ap.add_argument("--calls", action="store_true", help="best and worst calls of the week")
-    ap.add_argument("--train", action="store_true", help="(re)train the Phase 2 models")
+    ap.add_argument("--train", action="store_true", help="(re)train the Process and Execution models")
     ap.add_argument("--variant", choices=["both", *process.VARIANTS], default="both")
     ap.add_argument("--result-only", action="store_true", help="Phase 1 scoring only")
+    ap.add_argument("--top100", action="store_true",
+                    help=f"also write a lighter top {LONG_LIST} (text and JSON)")
+    ap.add_argument("--review", action="store_true",
+                    help="write this week's batch of plays to hand-score (labels/)")
+    ap.add_argument("--force-review", action="store_true",
+                    help="overwrite an existing batch (discards edits in it)")
+    ap.add_argument("--tune", action="store_true",
+                    help="fit the weights to your hand scores and save them to weights.json")
     ap.add_argument("--refresh", action="store_true")
     a = ap.parse_args()
 
     if a.train:
-        process.train_and_save(a.season - 1)
+        hist = process.train_and_save(a.season - 1)
+        execution.train_and_save(hist)
 
     pbp = data.load(a.season, force=a.refresh)
     plays_all = clean.scrimmage_plays(pbp)
@@ -97,6 +132,8 @@ def main():
         return
 
     variants = process.VARIANTS if a.variant == "both" else (a.variant,)
+    # One hand-scoring batch per week, from the output that covers every week.
+    review_variant = "noftn" if "noftn" in variants else variants[0]
     built = process.build([a.season - 1, a.season])
     RESULTS_DIR.mkdir(exist_ok=True)
     for v in variants:
@@ -113,21 +150,60 @@ def main():
             print(f"\n[{LABELS[v]}] Week {week} isn't scored in this output "
                   f"(it covers weeks 1-{last_week}); skipped.")
             continue
-        proc = process.score_season(a.season, v, built)
-        cols = [c for c in process.OUTPUT_COLUMNS
+        proc = execution.score(process.score_season(a.season, v, built), v)
+        cols = [c for c in process.OUTPUT_COLUMNS + execution.OUTPUT_COLUMNS
                 if v == "ftn" or c not in process.FTN_FEATURES]
         scored = plays.merge(proc[["play_key"] + cols], on="play_key", how="left")
-        scored = score.combine(process.add_process(score.score(scored)))
+        scored = process.add_process(score.score(scored))
+        if a.tune:
+            result = tune.tune(scored, review.load_labels())
+            if result is None:
+                print(f"\n[{LABELS[v]}] Fewer than {tune.MIN_LABELS} hand-scored plays in this "
+                      "output; weights not tuned. Run with --review and edit labels/*.csv first.")
+            else:
+                tune.save(v, result)
+                print(f"\n[{LABELS[v]}] " + tune.describe(result))
+        weights = score.load_weights(v)
+        scored = score.combine(scored, weights)
         db_path = data.DATA_DIR / f"plays_{v}.db"
         db.save(scored, a.season, db_path)
 
         stem, text = report(a, a.season, db_path, week, last_week)
+        w = " / ".join(f"{weights[k]:.2f}" for k in score.DEFAULT_WEIGHTS)
         header = (f"[{LABELS[v]}] Scored {len(scored):,} plays, weeks 1-{last_week}"
-                  + (" (last week FTN has fully charted)" if v == "ftn" else ""))
+                  + (" (last week FTN has fully charted)" if v == "ftn" else "")
+                  + f"\nWeights Process / Result / Execution: {w}")
         path = RESULTS_DIR / f"{stem}_{LABELS[v]}.txt"
         path.write_text(header + "\n" + text + "\n")
         print(f"\n{header}\nSaved to {path.relative_to(RESULTS_DIR.parent)}{text}")
 
+        # Website files: the detailed list, and the light top 100 on request.
+        web_week = None if a.season_top else week
+        span = f"week{week:02d}" if web_week else "season"
+        meta = dict(variant=LABELS[v], season=a.season, week=web_week,
+                    weeks_covered=last_week, weights=weights)
+        if not a.calls:
+            top = db.top_plays(a.season, web_week, a.season_top or a.top, db_path)
+            n = a.season_top or a.top
+            export.write(top, WEB_DIR / LABELS[v] / f"{a.season}_{span}_top{n}.json",
+                         kind="detailed", **meta)
+        if a.top100:
+            long = db.top_plays(a.season, web_week, LONG_LIST, db_path)
+            where = f"Week {week}" if web_week else f"{a.season} (weeks 1-{last_week})"
+            long_text = show_light(long, f"Top {LONG_LIST} plays, {where}")
+            long_path = RESULTS_DIR / f"{a.season}_{span}_top{LONG_LIST}_{LABELS[v]}.txt"
+            long_path.write_text(header + "\n" + long_text + "\n")
+            export.write(long, WEB_DIR / LABELS[v] / f"{a.season}_{span}_top{LONG_LIST}.json",
+                         kind="light", **meta)
+            print(f"Top {LONG_LIST} saved to {long_path.relative_to(RESULTS_DIR.parent)}")
+
+        if a.review and v == review_variant:
+            path, written = review.write_batch(scored, a.season, week, situation,
+                                               force=a.force_review)
+            rel = path.relative_to(RESULTS_DIR.parent)
+            print(f"\nHand-scoring batch for Week {week}: {rel}" if written else
+                  f"\n{rel} already exists (it may have your edits); left it alone. "
+                  "Use --force-review to replace it.")
 
 if __name__ == "__main__":
     main()

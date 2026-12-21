@@ -300,6 +300,7 @@ def train_and_save(last_season: int | None = None, variants=VARIANTS):
         imp = pd.Series(model.feature_importance("gain"), index=model.feature_name())
         imp = imp.sort_values(ascending=False)
         print("Top features by gain:\n" + (imp / imp.sum()).head(8).round(3).to_string())
+    return hist
 
 
 def last_charted_week(season: int, pbp_plays: pd.DataFrame) -> int:
