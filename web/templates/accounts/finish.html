@@ -1,0 +1,13 @@
+{% set heading, section = 'Finish your account', 'none' %}
+{% extends "page.html" %}
+{% import "accounts/_form.html" as form %}
+{% block text %}
+<form class="form" method="post" action="{{ url_for('accounts.finish') }}">
+{{ form.problem(error) }}
+<p>For {{ email }}</p>
+<input type="hidden" name="code" value="{{ code }}">
+{{ form.username(username) }}
+{{ form.new_password() }}
+<button class="button">Create account</button>
+</form>
+{% endblock %}

@@ -90,6 +90,65 @@ Run it again to change the address, or after changing the `.service`, `.timer` o
 GitHub pauses scheduled workflows in public repositories after 60 days without activity, so in the
 offseason you may need to turn "Score plays" back on in the Actions tab.
 
+## Accounts
+
+People sign up with an email address and a password, pick a username and can add a profile picture.
+An admin is an ordinary account with a different role, which can only be given on the server.
+Accounts stay off (no icon, no pages) until the server has its email settings.
+
+**How it works**
+
+- **Signing up:** the site emails a link first, and the account is only created when it's opened and
+  a username and password are chosen. Nobody can sign up with someone else's address.
+- **Passwords** are stored as Argon2id hashes (`web/accounts/passwords.py`). To check a login, the site
+  hashes what was typed and compares; the password itself is never saved or logged.
+- **Staying logged in:** the browser gets a cookie with a long random code, and the database keeps only
+  its hash. It ends after 30 days without a visit, at log out, or everywhere when the password changes.
+- **Guessing** is slowed down: 5 tries per 15 minutes for one visitor on one account, plus wider limits.
+- **The database** is one file, `/var/lib/playscore/accounts.db`, which only the site's own user can
+  open. It has no network port at all.
+
+**Try it on your own computer:** follow "Preview" above and open http://localhost:5000/signup. Emails are
+printed in the terminal instead of sent. `flask --app web.app --debug accounts set-role <email> admin`
+makes you an admin there.
+
+**Turn it on** (once the code is on master)
+
+1. *Email provider.* Create a free account at [Resend](https://resend.com), add a domain such as
+   `mail.<your domain>`, and add the DNS records it shows you in Cloudflare (it can also do that for you).
+   When the domain says *Verified*, create an API key with *Sending access* only.
+2. *Server.* Run the setup command under "Website" again with your current address. It keeps your data and
+   adds the settings files, nightly backups and automatic security updates. Updates that need a restart
+   restart the server at 10:00 UTC.
+3. *Settings.* `sudo nano /etc/playscore.env`, paste the API key after `SMTP_PASSWORD=`, fill in
+   `MAIL_FROM=` and save. Then `sudo systemctl restart playscore`.
+4. *Check.* `sudo /opt/playscore/app/deploy/manage.sh test-email <your email>` shows any problem.
+5. *Become the admin.* Sign up on the site, then
+   `sudo /opt/playscore/app/deploy/manage.sh set-role <your email> admin`.
+
+**Backups.** Every night the database is encrypted on the server and uploaded to Azure Blob Storage.
+
+1. On your own computer, install [age](https://github.com/FiloSottile/age) and run
+   `age-keygen -o picklescores-backup.key`. Keep that file somewhere safe that isn't the server. Without
+   it the backups can't be opened.
+2. In Azure, create a storage account and a private container named `backups`. On the container, open
+   *Shared access tokens*, tick only *Create*, pick an expiry date a year away, and copy the *Blob SAS URL*.
+   Set a reminder to replace it. To clear out old backups, add a lifecycle rule that deletes blobs after
+   30 days.
+3. `sudo nano /etc/playscore-backup.env`: put the key's public half (`age1...`) and the URL in.
+4. `sudo systemctl start playscore-backup && sudo journalctl -u playscore-backup -n 5` should say
+   *Uploaded*.
+
+To restore one, download it and run `age -d -i picklescores-backup.key -o accounts.db <file>.age`. Copy
+`accounts.db` to the server, then:
+
+```bash
+sudo systemctl stop playscore
+sudo rm -f /var/lib/playscore/accounts.db-wal /var/lib/playscore/accounts.db-shm
+sudo install -o playscore -g playscore -m 600 accounts.db /var/lib/playscore/accounts.db
+sudo systemctl start playscore
+```
+
 ## Hand scoring and tuning the weights
 
 1. `python run.py --review` writes `labels/<season>_week<NN>.csv` with about 20 plays from the
@@ -181,7 +240,8 @@ labels/                  your hand scores, one CSV per week
 weights.json             tuned weights per output (absent until you run --tune)
 writeups/                your write-ups, one file per week
 web/                     the website (Flask); field.py draws the plays, static/style.css is the look
-deploy/                  server setup and updates
+web/accounts/            sign-up, login, profiles, the admin role
+deploy/                  server setup, updates and backups
 .github/workflows/       scheduled scoring, tests
 run.py                   command-line entry point
 tests/                   leakage checks, batch and tuning checks

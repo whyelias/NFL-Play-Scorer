@@ -8,12 +8,16 @@ User=playscore
 WorkingDirectory=/opt/playscore/app
 Environment=PLAYSCORE_DATA=/opt/playscore/data/current
 Environment=PYTHONDONTWRITEBYTECODE=1
+# The email settings for accounts. Without them the site runs with accounts off.
+EnvironmentFile=-/etc/playscore.env
 # One process with threads keeps memory low on a 1 GiB server.
 ExecStart=/opt/playscore/venv/bin/gunicorn --bind 127.0.0.1:8000 --workers 1 --threads 8 "web.app:create_app()"
 Restart=always
 RestartSec=3
-# The one folder the site may write to (/var/lib/playscore), for accounts and comments later.
+# The one folder the site may write to (/var/lib/playscore): the accounts database.
 StateDirectory=playscore
+StateDirectoryMode=0700
+UMask=0077
 NoNewPrivileges=true
 ProtectSystem=strict
 ProtectHome=true

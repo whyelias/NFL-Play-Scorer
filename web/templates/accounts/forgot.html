@@ -1,0 +1,10 @@
+{% set heading, section = 'Reset your password', 'none' %}
+{% extends "page.html" %}
+{% import "accounts/_form.html" as form %}
+{% block text %}
+<form class="form" method="post">
+{{ form.problem(error) }}
+{{ form.email() }}
+<button class="button">Email me a link</button>
+</form>
+{% endblock %}

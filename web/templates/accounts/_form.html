@@ -1,0 +1,9 @@
+{% macro field(name, label, type='text', value='', hint='', auto='') %}
+<label class="field-row"><span>{{ label }}</span>
+<input name="{{ name }}" type="{{ type }}" value="{{ value or '' }}" autocomplete="{{ auto }}" required{{ kwargs|xmlattr }}{% if hint %} aria-describedby="{{ name }}-hint"{% endif %}></label>
+{% if hint %}<p class="hint" id="{{ name }}-hint">{{ hint }}</p>{% endif %}
+{% endmacro %}
+{% macro email(value='') %}{{ field('email', 'Email', 'email', value, auto='email', maxlength=254) }}{% endmacro %}
+{% macro username(value='') %}{{ field('username', 'Username', value=value, hint='3 to 20 letters, numbers or underscores. Everyone can see it.', auto='username', minlength=3, maxlength=20, pattern='[A-Za-z0-9_]+', autocapitalize='none', spellcheck='false') }}{% endmacro %}
+{% macro new_password() %}{{ field('password', 'New password', 'password', hint='At least 10 characters. A few unrelated words work well.', auto='new-password', minlength=10, maxlength=128) }}{% endmacro %}
+{% macro problem(error) %}{% if error %}<p class="problem" role="alert">{{ error }}</p>{% endif %}{% endmacro %}

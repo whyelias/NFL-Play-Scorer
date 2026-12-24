@@ -1,0 +1,14 @@
+{% set heading, section = 'Log in', 'none' %}
+{% extends "page.html" %}
+{% import "accounts/_form.html" as form %}
+{% block text %}
+<form class="form" method="post" action="{{ url_for('accounts.login') }}">
+{{ form.problem(error) }}
+{% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+{{ form.email(email) }}
+{{ form.field('password', 'Password', 'password', auto='current-password', maxlength=128) }}
+<button class="button">Log in</button>
+<p><a href="{{ url_for('accounts.forgot') }}">Forgot your password?</a></p>
+</form>
+<p class="beside">New here? <a href="{{ url_for('accounts.signup') }}">Sign up</a></p>
+{% endblock %}

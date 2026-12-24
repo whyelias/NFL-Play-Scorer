@@ -1,0 +1,11 @@
+{% set heading, section = 'Members', 'none' %}
+{% extends "page.html" %}
+{% import "accounts/_form.html" as form %}
+{% block text %}
+<p>{{ total }} account{{ '' if total == 1 else 's' }}{% if total > members|length %}, newest {{ members|length }} shown{% endif %}. Only admins can see this page.</p>
+<ul class="members">
+{% for m in members %}
+<li>{{ ui.avatar(m) }}<div><b>{{ m.username }}</b>{% if m.role == 'admin' %} <span class="badge">Admin</span>{% endif %}<br><span class="hint">{{ m.email }}, joined {{ m.created_at|day }}</span></div></li>
+{% endfor %}
+</ul>
+{% endblock %}

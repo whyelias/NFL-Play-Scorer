@@ -1,0 +1,11 @@
+{% set heading, section = 'Set a new password', 'none' %}
+{% extends "page.html" %}
+{% import "accounts/_form.html" as form %}
+{% block text %}
+<form class="form" method="post" action="{{ url_for('accounts.reset') }}">
+{{ form.problem(error) }}
+<input type="hidden" name="code" value="{{ code }}">
+{{ form.new_password() }}
+<button class="button">Save password</button>
+</form>
+{% endblock %}

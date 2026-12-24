@@ -1,0 +1,12 @@
+{% set heading, section = 'Sign up', 'none' %}
+{% extends "page.html" %}
+{% import "accounts/_form.html" as form %}
+{% block text %}
+<form class="form" method="post">
+{{ form.problem(error) }}
+{{ form.email() }}
+<button class="button">Email me a link</button>
+<p class="hint">The link lets you pick your username and password. We keep your email address private and only use it for your account.</p>
+</form>
+<p class="beside">Already have an account? <a href="{{ url_for('accounts.login') }}">Log in</a></p>
+{% endblock %}
