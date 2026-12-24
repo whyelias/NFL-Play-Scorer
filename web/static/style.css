@@ -1,0 +1,37 @@
+/* Plain on purpose: the visual design comes next. */
+:root { color-scheme: light dark; --line: light-dark(#d5d9de, #3a4048); --soft: light-dark(#f4f6f8, #1c2026);
+  --bg: light-dark(#fff, #14171b); --text: light-dark(#1b1f24, #e8eaed); --muted: light-dark(#59626d, #a3abb5);
+  --accent: light-dark(#14603c, #6fcf9b); }
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 system-ui, sans-serif; background: var(--bg); color: var(--text); }
+header, main, footer { max-width: 60rem; margin: 0 auto; padding: 1rem; }
+header { border-bottom: 1px solid var(--line); }
+footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .875rem; margin-top: 2rem; }
+a { color: var(--accent); }
+.brand { font-weight: 700; text-decoration: none; color: var(--text); }
+h1 { font-size: 1.75rem; margin: .5rem 0; }
+h2 { font-size: 1.125rem; margin: 0; }
+nav { display: flex; flex-wrap: wrap; gap: .25rem; }
+nav a { padding: .375rem .75rem; border-radius: .375rem; text-decoration: none; color: var(--text); }
+nav a:hover { background: var(--soft); }
+nav a[aria-current] { background: var(--accent); color: var(--bg); }
+.bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; margin: 1rem 0; }
+.tabs { border: 1px solid var(--line); border-radius: .5rem; padding: .25rem; }
+.cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+.card { border: 1px solid var(--line); border-radius: .5rem; padding: 1rem; }
+.head { display: flex; gap: 1rem; align-items: center; }
+.head > div { flex: 1; }
+.rank { font-size: 1.5rem; font-weight: 700; color: var(--muted); min-width: 1.75rem; }
+.score { font-size: 1.75rem; font-weight: 700; }
+.when { margin: 0; color: var(--muted); }
+.writeup { border-left: 3px solid var(--accent); padding-left: 1rem; }
+.parts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1rem 0; }
+.part { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: .5rem; }
+.part meter { width: 100%; }
+summary { cursor: pointer; color: var(--accent); }
+.note { background: var(--soft); padding: 1rem; border-radius: .5rem; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .875rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; vertical-align: top; padding: .5rem; border-bottom: 1px solid var(--line); }
+.wide { min-width: 18rem; }
+.nowrap { white-space: nowrap; }

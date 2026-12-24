@@ -1,0 +1,9 @@
+[Unit]
+Description=Check for new code and scores every two minutes
+
+[Timer]
+OnBootSec=30s
+OnUnitInactiveSec=2min
+
+[Install]
+WantedBy=timers.target

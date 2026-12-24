@@ -11,6 +11,7 @@ import pandas as pd
 RELEASES = "https://github.com/nflverse/nflverse-data/releases/download"
 PBP_URL = RELEASES + "/pbp/play_by_play_{season}.parquet"
 PARTICIPATION_URL = RELEASES + "/pbp_participation/pbp_participation_{season}.parquet"
+SCHEDULE_URL = RELEASES + "/schedules/games.parquet"
 FTN_URL = RELEASES + "/ftn_charting/ftn_charting_{season}.parquet"
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 
@@ -115,3 +116,10 @@ def load_ftn(season: int, max_age_hours: float = 12, force: bool = False):
         "n_pass_rushers", "is_play_action", "is_motion", "is_screen_pass", "is_rpo",
     ])
     return df.rename(columns={"nflverse_game_id": "game_id", "nflverse_play_id": "play_id"})
+
+
+def load_schedule(season: int) -> pd.DataFrame:
+    """Every scheduled game of one season, played or not."""
+    path = _fetch(SCHEDULE_URL, DATA_DIR / "games.parquet", 12, False)
+    df = pd.read_parquet(path, columns=["game_id", "season", "week", "gameday"])
+    return df[df["season"] == season].reset_index(drop=True)

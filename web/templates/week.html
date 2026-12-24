@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% set data = output if output != default_output else none %}
+{% macro week_link(endpoint, wk, out) -%}
+{{ url_for(endpoint, season=season, week=wk, data=out if out != default_output else none) }}
+{%- endmacro %}
+{% block title %}Week {{ week }}, {{ season }} | NFL Play Scores{% endblock %}
+{% block main %}
+<h1>Week {{ week }}, {{ season }}</h1>
+<nav class="weeks" aria-label="Week">
+{% for w in weeks %}<a href="{{ week_link(request.endpoint, w, output) }}"{% if w == week %} aria-current="page"{% endif %}>{{ w }}</a>
+{% endfor %}</nav>
+<div class="bar">
+<nav class="tabs" aria-label="List">
+<a href="{{ week_link('top10', week, output) }}"{% if request.endpoint == 'top10' %} aria-current="page"{% endif %}>Top 10</a>
+<a href="{{ week_link('top100', week, output) }}"{% if request.endpoint == 'top100' %} aria-current="page"{% endif %}>Top 100</a>
+</nav>
+<nav class="tabs" aria-label="Data used">
+{% for key, name in outputs.items() %}<a href="{{ week_link(request.endpoint, week, key) }}"{% if key == output %} aria-current="page"{% endif %}>{{ name }}</a>
+{% endfor %}</nav>
+</div>
+{% if page %}{% block plays %}{% endblock %}
+{% else %}<p class="note">This week isn't scored with FTN data yet. FTN's charting usually arrives
+a few days after the games. <a href="{{ week_link(request.endpoint, week, default_output) }}">See the week without FTN</a>.</p>
+{% endif %}
+{% endblock %}

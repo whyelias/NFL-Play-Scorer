@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}NFL Play Scores{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header><a class="brand" href="/">NFL Play Scores</a></header>
+<main>{% block main %}{% endblock %}</main>
+<footer>
+<p>Each play is scored 0 to 100 against every other play this season, from the offense's side.
+<b>Process</b> is whether it was the right call against this defense. <b>Result</b> is what the play was
+worth in points and win probability. <b>Execution</b> is how much more the players got than a play like it
+usually gets.</p>
+<p>Play-by-play from <a href="https://nflverse.nflverse.com/">nflverse</a>. FTN data via nflverse
+(<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>). Not affiliated with the NFL.</p>
+</footer>
+</body>
+</html>

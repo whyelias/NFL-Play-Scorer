@@ -1,0 +1,12 @@
+{% extends "week.html" %}
+{% block plays %}
+<div class="scroll"><table>
+<thead><tr><th>#</th><th>Score</th><th>Teams</th><th>Situation</th><th class="wide">Play</th><th>Process</th><th>Result</th><th>Execution</th></tr></thead>
+<tbody>
+{% for p in page.plays %}
+<tr><td>{{ p.rank }}</td><td><b>{{ '%.1f'|format(p.play_score) }}</b></td><td class="nowrap">{{ p.team }} vs {{ p.opponent }}</td>
+<td class="nowrap">{{ p.clock }}<br>{{ [p|down_distance, p|game_state]|select|join(', ') }}</td><td>{{ p.description }}</td>
+<td>{{ '%.1f'|format(p.process_score) }}</td><td>{{ '%.1f'|format(p.result_score) }}</td><td>{{ '%.1f'|format(p.execution_score) }}</td></tr>
+{% endfor %}
+</tbody></table></div>
+{% endblock %}

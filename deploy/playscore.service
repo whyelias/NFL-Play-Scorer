@@ -1,0 +1,23 @@
+[Unit]
+Description=NFL play scoring website
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=playscore
+WorkingDirectory=/opt/playscore/app
+Environment=PLAYSCORE_DATA=/opt/playscore/data/current
+Environment=PYTHONDONTWRITEBYTECODE=1
+# One process with threads keeps memory low on a 1 GiB server.
+ExecStart=/opt/playscore/venv/bin/gunicorn --bind 127.0.0.1:8000 --workers 1 --threads 8 "web.app:create_app()"
+Restart=always
+RestartSec=3
+# The one folder the site may write to (/var/lib/playscore), for accounts and comments later.
+StateDirectory=playscore
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

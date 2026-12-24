@@ -1,0 +1,78 @@
+name: Score plays
+# Scores every finished week and publishes the website's files to the site-data
+# branch, which the server picks up within two minutes.
+on:
+  schedule:
+    # Tuesday to Thursday, 14:17 UTC (morning in the US): Tuesday has Monday
+    # night's game; the later runs catch stat corrections and FTN charting.
+    - cron: "17 14 * * 2-4"
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths: &scoring
+      - playscore/**
+      - run.py
+      - requirements.txt
+      - weights.json
+      - .github/workflows/score.yml
+  pull_request:  # scores as a check, publishes nothing
+    paths: *scoring
+permissions:
+  contents: write
+concurrency:
+  group: score-${{ github.ref }}
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      # Trained models and past seasons' data. Retrains when the modelling code changes.
+      - uses: actions/cache@v6
+        id: models
+        with:
+          path: data
+          key: models-${{ hashFiles('requirements.txt', 'playscore/data.py', 'playscore/clean.py', 'playscore/tendencies.py', 'playscore/process.py', 'playscore/execution.py') }}
+      - name: Train the models
+        if: steps.models.outputs.cache-hit != 'true'
+        run: python run.py --train
+      - name: Score every week
+        run: |
+          rm -f data/*.fetched  # always download this season's files again
+          python run.py --web
+
+      - name: Publish the scores
+        if: github.ref == 'refs/heads/master'
+        env:
+          REMOTE: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! ls results/web/no_ftn/*_top10.json > /dev/null; then
+            echo "::warning::No finished weeks yet; nothing published."
+            exit 0
+          fi
+          cp -r results/web "$RUNNER_TEMP/site-data"
+          cd "$RUNNER_TEMP/site-data"
+          git init -q -b site-data
+          git add .
+          git commit -qm "Scores from ${GITHUB_SHA::7}"
+          git push -q --force "$REMOTE" site-data
+      - name: Add headings for new top plays to the write-ups
+        if: github.ref == 'refs/heads/master'
+        env:
+          REMOTE: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
+        run: |
+          git add writeups
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -qm "Add write-up headings for new top plays"
+          git pull -q --rebase "$REMOTE" master && git push -q "$REMOTE" HEAD:master ||
+            echo "::warning::Couldn't add the write-up headings; the next run will try again."
