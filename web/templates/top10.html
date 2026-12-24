@@ -1,0 +1,30 @@
+{% extends "week.html" %}
+{% macro meter(name, value) %}
+<div class="part"><span>{{ name }}</span><b>{{ '%.1f'|format(value) }}</b>
+<meter min="0" max="100" value="{{ value }}" aria-label="{{ name }} score"></meter></div>
+{% endmacro %}
+{% block plays %}
+<ol class="cards">
+{% for p in page.plays %}
+<li class="card" id="{{ p.play_key }}">
+<div class="head">
+<span class="rank">{{ p.rank }}</span>
+<div><h2>{{ p.team }} vs {{ p.opponent }}</h2>
+<p class="when">{{ [p.clock, p|down_distance, p|game_state]|select|join(', ') }}</p></div>
+<span class="score">{{ '%.1f'|format(p.play_score) }}</span>
+</div>
+<p class="desc">{{ p.description }}</p>
+{% if writeups[p.play_key] %}<div class="writeup">{{ writeups[p.play_key]|safe }}</div>{% endif %}
+<div class="parts">{{ meter('Process', p.process_score) }}{{ meter('Result', p.result_score) }}{{ meter('Execution', p.execution_score) }}</div>
+<details><summary>What drove the scores</summary>
+<ul>
+<li><b>Process:</b> {{ p.process.call }} from {{ p.process.formation }}{% if p.process.box is not none %} against {{ p.process.box|int }} in the box{% endif %}.
+The matchup favoured the {{ p.process.matchup_favours }} by {{ '%.3f'|format(p.process.call_edge_epa|abs) }} expected points.</li>
+<li><b>Result:</b> {{ '%+.2f'|format(p.result.epa) }} expected points and {{ '%+.1f'|format(p.result.wpa * 100) }} points of win probability.</li>
+<li><b>Execution:</b> {{ '%+.2f'|format(p.execution.over_expected_epa) }} expected points compared with a typical {{ p.execution.kind }} like this{% if p.execution.completion_prob is not none %}
+({{ '%.0f'|format(p.execution.completion_prob * 100) }}% completion chance{% if p.execution.air_yards is not none %}, {{ p.execution.air_yards|int }} air yards{% endif %}){% endif %}.</li>
+</ul></details>
+</li>
+{% endfor %}
+</ol>
+{% endblock %}

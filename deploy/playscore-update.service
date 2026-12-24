@@ -1,0 +1,8 @@
+[Unit]
+Description=Fetch new code and scores for the play scoring website
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/opt/playscore/app/deploy/update.sh

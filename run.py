@@ -7,6 +7,7 @@
   python run.py --calls --week 12   # best and worst calls of a week (Process only)
   python run.py --variant noftn     # only one of the two outputs
   python run.py --top100            # also a lighter top 100 of the week
+  python run.py --web               # everything the website shows: top 10 and top 100 of every week
   python run.py --review            # write this week's ~20-play batch to hand-score
   python run.py --tune              # fit the weights to your hand scores (weights.json)
   python run.py --result-only       # Phase 1 scoring, no model needed
@@ -27,7 +28,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from playscore import clean, data, db, execution, export, process, review, score, tune
+from playscore import clean, data, db, execution, export, process, review, score, tune, website
 
 RESULTS_DIR = Path(__file__).resolve().parent / "results"
 WEB_DIR = RESULTS_DIR / "web"
@@ -107,6 +108,9 @@ def main():
     ap.add_argument("--result-only", action="store_true", help="Phase 1 scoring only")
     ap.add_argument("--top100", action="store_true",
                     help=f"also write a lighter top {LONG_LIST} (text and JSON)")
+    ap.add_argument("--web", action="store_true",
+                    help="write the website's files for every finished week, and add "
+                         "headings for new top plays to writeups/")
     ap.add_argument("--review", action="store_true",
                     help="write this week's batch of plays to hand-score (labels/)")
     ap.add_argument("--force-review", action="store_true",
@@ -136,6 +140,8 @@ def main():
     review_variant = "noftn" if "noftn" in variants else variants[0]
     built = process.build([a.season - 1, a.season])
     RESULTS_DIR.mkdir(exist_ok=True)
+    finished = (website.complete_weeks(data.load_schedule(a.season), set(pbp["game_id"]))
+                if a.web else [])
     for v in variants:
         plays = plays_all
         if v == "ftn":
@@ -196,6 +202,16 @@ def main():
             export.write(long, WEB_DIR / LABELS[v] / f"{a.season}_{span}_top{LONG_LIST}.json",
                          kind="light", **meta)
             print(f"Top {LONG_LIST} saved to {long_path.relative_to(RESULTS_DIR.parent)}")
+
+        if a.web:
+            weeks = [w for w in finished if w <= last_week]
+            tops = website.write_weeks(a.season, weeks, db_path, WEB_DIR / LABELS[v],
+                                    variant=LABELS[v], weeks_covered=last_week, weights=weights)
+            # The last two weeks: FTN charts a week late, which can add new top plays.
+            for w in weeks[-2:]:
+                website.add_writeup_headings(a.season, w, tops[w], situation)
+            print(f"Website files for {len(weeks)} weeks written to "
+                  f"{(WEB_DIR / LABELS[v]).relative_to(RESULTS_DIR.parent)}")
 
         if a.review and v == review_variant:
             path, written = review.write_batch(scored, a.season, week, situation,
