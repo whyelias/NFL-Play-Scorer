@@ -1,0 +1,22 @@
+{% set heading, section = 'How play scoring works', 'none' %}
+{% extends "page.html" %}
+{% block text %}
+<p class="lead">Each play is scored from 0 to 100 against every other play this season, from the offense's side. A 95 beat 95% of them.</p>
+{% if weights %}
+<svg class="weights" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true">
+<rect class="w1" width="{{ weights.process * 100 }}" height="8"/><rect class="w2" x="{{ weights.process * 100 }}" width="{{ weights.result * 100 }}" height="8"/><rect class="w3" x="{{ (weights.process + weights.result) * 100 }}" width="{{ weights.execution * 100 }}" height="8"/></svg>
+{% endif %}
+{% macro share(key) %}{% if weights %} <span class="share {{ key }}">{{ '%.0f'|format(weights[key] * 100) }}% of the score</span>{% endif %}{% endmacro %}
+<h2>Process: was it the right call?{{ share('process') }}</h2>
+<p>Before the snap, some defenses are easier to run on and some are easier to throw on. Process compares the call with what this opponent has allowed in its earlier games, in the same down, distance, field position and score. It also looks at how well the player who got the ball has done in that role this season.</p>
+<h2>Result: what was it worth?{{ share('result') }}</h2>
+<p>Every situation in football has an average number of points that follow from it. Result measures how much the play changed that number, and how much it changed the team's chance of winning. The same gain counts for more late in a close game.</p>
+<h2>Execution: did the players beat expectations?{{ share('execution') }}</h2>
+<p>A 30-yard catch that's completed a third of the time says more about the players than an open one. Execution compares what happened with what a throw or run like it usually produces.</p>
+<h2>What gets scored</h2>
+<p>Runs, passes, sacks and scrambles. Kneels, spikes, special teams, two-point tries and plays wiped out by a penalty are left out. So are plays where a penalty on the defense added yards, because those yards would inflate the score. A pick-six scores near 0, since the score is for the offense.</p>
+<h2 id="ftn">With and without FTN</h2>
+<p>FTN charts details like how many defenders were near the line. That data arrives a few days after the games, so there are two versions of the scores. "Without FTN" covers every finished week. "With FTN" uses the extra detail and covers the weeks FTN has finished. The same play can score a little differently in each.</p>
+<h2>The field drawings</h2>
+<p>The offense always moves left to right. The blue line is where the ball was snapped and the yellow line is the first down. A dashed line is the throw, a solid line is the run, and an X marks an incompletion or a turnover. They show where the ball went, not the routes players ran.</p>
+{% endblock %}

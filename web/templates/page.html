@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}{{ heading }} | Picklescores{% endblock %}
+{% block main %}
+<div class="band"><div class="wrap"><h1>{{ heading }}</h1></div></div>
+<div class="wrap prose">{% block text %}{% endblock %}</div>
+{% endblock %}

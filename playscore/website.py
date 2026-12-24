@@ -1,7 +1,7 @@
 """Everything the website shows: every finished week of the season, in both
 outputs, plus an empty write-up file for you to fill in.
 
-  results/web/<with_ftn|no_ftn>/<season>_week<NN>_top10.json and _top100.json
+  results/web/<with_ftn|no_ftn>/<season>_week<NN>_top10.json, _worst10.json and _top100.json
   writeups/<season>_week<NN>.md
 
 All weeks are rewritten on every run, because scores are percentiles within the
@@ -25,7 +25,7 @@ GAME_GIVEN_UP_DAYS = 7  # a game with no plays this long after its date was canc
 INTRO = """# Week {week}, {season}
 
 <!--
-Write under a play's heading; it appears on the site in the detailed top 10.
+Write under a play's heading; it appears on the site with the play in the top 10 or worst 10.
 Leave a play blank to show no write-up. Markdown works (**bold**, *italic*, links).
 Keep the "##" lines as they are: they tie each write-up to its play.
 -->
@@ -44,33 +44,39 @@ def complete_weeks(schedule: pd.DataFrame, played: set[str], today: date | None 
 
 def write_weeks(season: int, weeks: list[int], db_path: Path, out_dir: Path, *,
                 variant: str, weeks_covered: int, weights: dict) -> dict[int, pd.DataFrame]:
-    """Write both lists for each week. Returns each week's top 10."""
+    """Write the three lists for each week. Returns each week's top 10 and worst
+    10 together: the plays that get a write-up."""
     # Only this season's files: a week that is no longer complete must not linger.
-    for old in out_dir.glob(f"{season}_week*_top*.json"):
-        old.unlink()
-    tops = {}
+    for kind in ("top", "worst"):
+        for old in out_dir.glob(f"{season}_week*_{kind}*.json"):
+            old.unlink()
+    featured = {}
     for week in weeks:
         plays = db.top_plays(season, week, LONG, db_path)
-        tops[week] = plays.head(TOP)
-        for n, kind in ((TOP, "detailed"), (LONG, "light")):
-            export.write(plays.head(n), out_dir / f"{season}_week{week:02d}_top{n}.json",
+        top = plays.head(TOP)
+        worst = db.top_plays(season, week, TOP, db_path, ascending=True)
+        for name, rows, kind in ((f"top{TOP}", top, "detailed"), (f"worst{TOP}", worst, "detailed"),
+                                 (f"top{LONG}", plays, "light")):
+            export.write(rows, out_dir / f"{season}_week{week:02d}_{name}.json",
                          kind=kind, variant=variant, season=season, week=week,
                          weeks_covered=weeks_covered, weights=weights)
-    return tops
+        featured[week] = pd.concat([top.assign(list_name=f"Top {TOP}"),
+                                    worst.assign(list_name=f"Worst {TOP}")])
+    return featured
 
 
-def add_writeup_headings(season: int, week: int, top: pd.DataFrame, situation) -> bool:
-    """Give every top-10 play a heading to write under. Only ever adds to the
+def add_writeup_headings(season: int, week: int, plays: pd.DataFrame, situation) -> bool:
+    """Give every top-10 and worst-10 play a heading to write under. Only ever adds to the
     file, so nothing you wrote is touched. Returns whether it changed."""
     path = WRITEUPS_DIR / f"{season}_week{week:02d}.md"
     text = path.read_text() if path.exists() else INTRO.format(season=season, week=week)
     have = set(re.findall(r"^##[ \t]+(\S+)", text, flags=re.M))
-    new = [r for r in top.itertuples() if r.play_key not in have]
+    new = [r for r in plays.itertuples() if r.play_key not in have]
     if not new and path.exists():
         return False
     text = text.rstrip("\n") + "\n"
     for r in new:
-        note = f"{r.posteam} vs {r.defteam}, {situation(r)}: {r.desc}".replace("--", "-")
+        note = f"{r.list_name}: {r.posteam} vs {r.defteam}, {situation(r)}: {r.desc}".replace("--", "-")
         text += f"\n## {r.play_key}\n<!-- {note} -->\n\n"
     WRITEUPS_DIR.mkdir(exist_ok=True)
     path.write_text(text)

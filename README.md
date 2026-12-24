@@ -23,7 +23,7 @@ python run.py --season-top 25    # best plays of the season so far
 python run.py --calls --week 14  # best and worst calls of a week (Process score)
 python run.py --variant noftn    # only one of the two outputs (ftn or noftn)
 python run.py --top100           # also a lighter top 100 (text + JSON); top 10 stays the default
-python run.py --web              # the website's files: top 10 and top 100 of every finished week
+python run.py --web              # the website's files: top 10, worst 10 and top 100 of every finished week
 python run.py --review           # write this week's ~20 plays to hand-score (labels/)
 python run.py --tune             # fit the weights to your hand scores, save to weights.json
 python run.py --result-only      # Phase 1 scoring only, no model needed
@@ -49,12 +49,13 @@ the app will read.
 
 Every run also writes JSON to `results/web/<with_ftn|no_ftn>/`: a detailed top 10
 (`<season>_week<NN>_top10.json`, with the situation, the three component scores and what drove
-each) and, with `--top100`, a lighter top 100 (`..._top100.json`, one table row per play).
+each) and, with `--top100`, a lighter top 100 (`..._top100.json`, one table row per play). `--web` also
+writes a detailed worst 10 (`..._worst10.json`).
 
 ## Website
 
-The site has a detailed top 10 and a lighter top 100 for every finished week, with a switch between
-the two outputs, which are never mixed. How it fits together:
+The site has a detailed top 10 and worst 10 and a lighter top 100 for every finished week, with a
+switch between the two outputs, which are never mixed. How it fits together:
 
 - **GitHub Actions** (`.github/workflows/score.yml`) scores the season Tuesday to Thursday at 14:17 UTC,
   whenever the scoring code or `weights.json` changes on master, and when you press *Run workflow*. It
@@ -67,7 +68,7 @@ the two outputs, which are never mixed. How it fits together:
 
 **Write-ups:** open `writeups/<season>_week<NN>.md` on GitHub, press the pencil, write under a play's
 heading and commit to master. It's on the site within about two minutes. Each scoring run adds headings
-for new top-10 plays from either output and never changes what you wrote.
+for new top-10 and worst-10 plays from either output and never changes what you wrote.
 
 **Preview on your own computer:**
 
@@ -173,13 +174,13 @@ playscore/execution.py   Execution models and score
 playscore/score.py       Result score and the combined play score (default weights live here)
 playscore/review.py      weekly hand-scoring batch, reading your labels
 playscore/tune.py        fit the weights to your labels
-playscore/export.py      JSON for the website (detailed top 10, light top 100)
+playscore/export.py      JSON for the website (detailed top 10 and worst 10, light top 100)
 playscore/website.py     which weeks the site shows, write-up headings
 playscore/db.py          SQLite storage + top-plays queries
 labels/                  your hand scores, one CSV per week
 weights.json             tuned weights per output (absent until you run --tune)
 writeups/                your write-ups, one file per week
-web/                     the website (Flask)
+web/                     the website (Flask); field.py draws the plays, static/style.css is the look
 deploy/                  server setup and updates
 .github/workflows/       scheduled scoring, tests
 run.py                   command-line entry point

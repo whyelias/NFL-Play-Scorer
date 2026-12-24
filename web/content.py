@@ -35,8 +35,9 @@ def weeks(data_dir: Path) -> dict[int, list[int]]:
     return {s: sorted(found[s], reverse=True) for s in sorted(found, reverse=True)}
 
 
-def plays(data_dir: Path, output: str, season: int, week: int, top: int) -> dict | None:
-    text = _text(data_dir / output / f"{season}_week{week:02d}_top{top}.json")
+def plays(data_dir: Path, output: str, season: int, week: int, name: str) -> dict | None:
+    """One list (top10, worst10 or top100), or None if it hasn't been scored."""
+    text = _text(data_dir / output / f"{season}_week{week:02d}_{name}.json")
     return json.loads(text) if text is not None else None
 
 

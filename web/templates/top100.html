@@ -1,12 +1,12 @@
 {% extends "week.html" %}
 {% block plays %}
-<div class="scroll"><table>
-<thead><tr><th>#</th><th>Score</th><th>Teams</th><th>Situation</th><th class="wide">Play</th><th>Process</th><th>Result</th><th>Execution</th></tr></thead>
+<table class="long">
+<thead><tr><th>#</th><th>Score</th><th>Teams</th><th>Play</th><th class="num">Process</th><th class="num">Result</th><th class="num">Execution</th></tr></thead>
 <tbody>
 {% for p in page.plays %}
-<tr><td>{{ p.rank }}</td><td><b>{{ '%.1f'|format(p.play_score) }}</b></td><td class="nowrap">{{ p.team }} vs {{ p.opponent }}</td>
-<td class="nowrap">{{ p.clock }}<br>{{ [p|down_distance, p|game_state]|select|join(', ') }}</td><td>{{ p.description }}</td>
-<td>{{ '%.1f'|format(p.process_score) }}</td><td>{{ '%.1f'|format(p.result_score) }}</td><td>{{ '%.1f'|format(p.execution_score) }}</td></tr>
+<tr><td class="n">{{ p.rank }}</td><td class="s">{{ '%.1f'|format(p.play_score) }}</td><td class="m">{{ ui.matchup(p) }}</td>
+<td class="p">{{ p.description|headline }}<span class="when">{{ [p.clock, p|down_distance, p|game_state]|select|join(', ') }}</span></td>
+<td class="num" data-l="Process">{{ '%.1f'|format(p.process_score) }}</td><td class="num" data-l="Result">{{ '%.1f'|format(p.result_score) }}</td><td class="num" data-l="Execution">{{ '%.1f'|format(p.execution_score) }}</td></tr>
 {% endfor %}
-</tbody></table></div>
+</tbody></table>
 {% endblock %}
