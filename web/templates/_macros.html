@@ -1,0 +1,40 @@
+{% macro logo(team) %}
+<span class="logo t-{{ team }}{% if team not in logos %} no-img{% endif %}" title="{{ team_names.get(team, team) }}">
+{%- if team in logos %}<img src="{{ url_for('static', filename='logos/' ~ team ~ '.png') }}" alt="" width="40" height="40">{% endif -%}
+</span>
+{%- endmacro %}
+{% macro matchup(p) %}
+<span class="team">{{ logo(p.team) }}{{ p.team }}</span> <span class="vs">vs</span> <span class="team">{{ logo(p.opponent) }}{{ p.opponent }}</span>
+{%- endmacro %}
+{% macro mark() %}
+<svg class="mark" viewBox="0 0 64 40" aria-hidden="true"><g transform="rotate(-14 32 20)">
+<path class="skin" d="M3 21C6 9 19 5 33 5s25 4 28 14c1 9-12 16-29 16S1 31 3 21z"/>
+<path class="shade" d="M3 21c-2 10 12 14 29 14s30-7 29-16c-3 7-14 10-29 10S7 27 3 21z"/>
+<path class="bump" d="M13 14h.1M17 25h.1M49 12h.1M52 22h.1M43 28h.1M26 30h.1"/>
+<path class="lace" d="M22 17.500q10-3 20 0M25 13.500v6.500M29.700 12.700v6.500M34.300 12.700v6.500M39 13.500v6.500"/></g></svg>
+{%- endmacro %}
+{% macro field(p) %}
+{% set f = p|field %}
+{% if f %}
+<figure class="field">
+<svg viewBox="0 0 {{ f.width }} {{ f.height }}" role="img" aria-label="{{ f.caption }}">
+<rect class="turf" width="{{ f.width }}" height="{{ f.height }}"/>
+{% set home = p.game_id.split('_')[-1] if p.game_id else p.opponent %}
+{% if f.goal is not none %}<rect class="endzone t-{{ home }}" x="{{ f.goal }}" width="{{ f.width - f.goal }}" height="{{ f.height }}"/>{% endif %}
+{% if f.own_goal is not none %}<rect class="endzone t-{{ home }}" width="{{ f.own_goal }}" height="{{ f.height }}"/>{% endif %}
+{% for l in f.lines %}
+<path class="{{ 'goal' if l.label == 0 else 'yard' }}" d="M{{ l.x }} 0V{{ f.height }}"/>
+{% if l.label and l.label % 10 == 0 and 14 < l.x < f.width - 14 %}<text x="{{ l.x }}" y="{{ f.height - 6 }}">{{ l.label }}</text>{% endif %}
+{% endfor %}
+<path class="snap" d="M{{ f.start }} 0V{{ f.height }}"/>
+{% if f.first is not none %}<path class="first" d="M{{ f.first }} 0V{{ f.height }}"/>{% endif %}
+{% if f.throw %}<path class="throw" d="{{ f.throw }}"/>{% endif %}
+{% if f.run %}<path class="run" d="{{ f.run }}"/>{% endif %}
+<circle class="from" cx="{{ f.start }}" cy="{{ f.y0 }}" r="4"/>
+{% if f.lost or f.incomplete %}<path class="{{ 'lost' if f.lost else 'fell' }}" d="M{{ f.end[0] - 6 }} {{ f.end[1] - 6 }}l12 12m0-12l-12 12"/>
+{% else %}<ellipse class="ball" cx="{{ f.end[0] }}" cy="{{ f.end[1] }}" rx="9" ry="5.500"/><path class="stitch" d="M{{ f.end[0] - 4 }} {{ f.end[1] }}h8"/>{% endif %}
+</svg>
+<figcaption>{{ f.caption }}</figcaption>
+</figure>
+{% endif %}
+{% endmacro %}

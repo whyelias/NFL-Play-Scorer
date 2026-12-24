@@ -7,7 +7,7 @@
   python run.py --calls --week 12   # best and worst calls of a week (Process only)
   python run.py --variant noftn     # only one of the two outputs
   python run.py --top100            # also a lighter top 100 of the week
-  python run.py --web               # everything the website shows: top 10 and top 100 of every week
+  python run.py --web               # everything the website shows: top 10, worst 10 and top 100 of every week
   python run.py --review            # write this week's ~20-play batch to hand-score
   python run.py --tune              # fit the weights to your hand scores (weights.json)
   python run.py --result-only       # Phase 1 scoring, no model needed
@@ -110,7 +110,7 @@ def main():
                     help=f"also write a lighter top {LONG_LIST} (text and JSON)")
     ap.add_argument("--web", action="store_true",
                     help="write the website's files for every finished week, and add "
-                         "headings for new top plays to writeups/")
+                         "headings for new top and worst plays to writeups/")
     ap.add_argument("--review", action="store_true",
                     help="write this week's batch of plays to hand-score (labels/)")
     ap.add_argument("--force-review", action="store_true",
@@ -205,11 +205,12 @@ def main():
 
         if a.web:
             weeks = [w for w in finished if w <= last_week]
-            tops = website.write_weeks(a.season, weeks, db_path, WEB_DIR / LABELS[v],
-                                    variant=LABELS[v], weeks_covered=last_week, weights=weights)
-            # The last two weeks: FTN charts a week late, which can add new top plays.
+            featured = website.write_weeks(a.season, weeks, db_path, WEB_DIR / LABELS[v],
+                                           variant=LABELS[v], weeks_covered=last_week,
+                                           weights=weights)
+            # The last two weeks: FTN charts a week late, which can change the lists.
             for w in weeks[-2:]:
-                website.add_writeup_headings(a.season, w, tops[w], situation)
+                website.add_writeup_headings(a.season, w, featured[w], situation)
             print(f"Website files for {len(weeks)} weeks written to "
                   f"{(WEB_DIR / LABELS[v]).relative_to(RESULTS_DIR.parent)}")
 

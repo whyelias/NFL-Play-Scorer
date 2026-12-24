@@ -1,21 +1,23 @@
 {% extends "week.html" %}
-{% macro meter(name, value) %}
-<div class="part"><span>{{ name }}</span><b>{{ '%.1f'|format(value) }}</b>
-<meter min="0" max="100" value="{{ value }}" aria-label="{{ name }} score"></meter></div>
+{% macro part(name, value) %}
+<div class="part"><dt>{{ name }}</dt><dd>{{ '%.1f'|format(value) }}</dd>
+<svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="6"/><rect class="fill" width="{{ [value, 1]|max }}" height="6"/></svg></div>
 {% endmacro %}
 {% block plays %}
 <ol class="cards">
 {% for p in page.plays %}
 <li class="card" id="{{ p.play_key }}">
-<div class="head">
-<span class="rank">{{ p.rank }}</span>
-<div><h2>{{ p.team }} vs {{ p.opponent }}</h2>
-<p class="when">{{ [p.clock, p|down_distance, p|game_state]|select|join(', ') }}</p></div>
-<span class="score">{{ '%.1f'|format(p.play_score) }}</span>
+<span class="rank" aria-label="Number {{ p.rank }}">{{ p.rank }}</span>
+<div class="what">
+<p class="matchup">{{ ui.matchup(p) }}</p>
+<p class="when">{{ [p.clock, p|down_distance, p|game_state]|select|join(', ') }}</p>
+<h2>{{ p.description|headline }}</h2>
+{% if p.outcome %}<span class="outcome">{{ p.outcome|capitalize }}</span>{% endif %}
 </div>
-<p class="desc">{{ p.description }}</p>
+<div class="score"><b>{{ '%.1f'|format(p.play_score) }}</b><span>play score</span></div>
+{{ ui.field(p) }}
+<dl class="parts">{{ part('Process', p.process_score) }}{{ part('Result', p.result_score) }}{{ part('Execution', p.execution_score) }}</dl>
 {% if writeups[p.play_key] %}<div class="writeup">{{ writeups[p.play_key]|safe }}</div>{% endif %}
-<div class="parts">{{ meter('Process', p.process_score) }}{{ meter('Result', p.result_score) }}{{ meter('Execution', p.execution_score) }}</div>
 <details><summary>What drove the scores</summary>
 <ul>
 <li><b>Process:</b> {{ p.process.call }} from {{ p.process.formation }}{% if p.process.box is not none %} against {{ p.process.box|int }} in the box{% endif %}.
@@ -23,8 +25,12 @@ The matchup favoured the {{ p.process.matchup_favours }} by {{ '%.3f'|format(p.p
 <li><b>Result:</b> {{ '%+.2f'|format(p.result.epa) }} expected points and {{ '%+.1f'|format(p.result.wpa * 100) }} points of win probability.</li>
 <li><b>Execution:</b> {{ '%+.2f'|format(p.execution.over_expected_epa) }} expected points compared with a typical {{ p.execution.kind }} like this{% if p.execution.completion_prob is not none %}
 ({{ '%.0f'|format(p.execution.completion_prob * 100) }}% completion chance{% if p.execution.air_yards is not none %}, {{ p.execution.air_yards|int }} air yards{% endif %}){% endif %}.</li>
+<li><b>Official text:</b> {{ p.description }}</li>
 </ul></details>
 </li>
 {% endfor %}
 </ol>
+{% if list_name in ('top10', 'worst10') %}
+<p class="after">Scores compare each play with every other play this season, from the offense's side. <a href="{{ url_for('how_it_works') }}">How play scoring works</a></p>
+{% endif %}
 {% endblock %}

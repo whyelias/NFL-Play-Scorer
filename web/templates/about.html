@@ -1,0 +1,8 @@
+{% set heading, section = 'About', 'none' %}
+{% extends "page.html" %}
+{% block text %}
+<p>Picklescores gives every run, pass, sack and scramble of the NFL season a score from 0 to 100, then ranks the best and worst of each week.</p>
+<p>A long touchdown isn't automatically a great play, and a short gain isn't automatically a bad one. The score also asks whether the play was the right call against that defense, and whether the players did more with it than most would have.</p>
+<p>New weeks appear once all of that week's games are finished. <a href="{{ url_for('how_it_works') }}">See how the scoring works</a>, or <a href="/">go to the latest week</a>.</p>
+<p>Picklescores is an independent site. It isn't affiliated with the NFL or any team.</p>
+{% endblock %}

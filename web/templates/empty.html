@@ -1,2 +1,3 @@
-{% extends "base.html" %}
-{% block main %}<h1>Scores are on their way</h1><p>The first set of results hasn't arrived yet. Check back in a few minutes.</p>{% endblock %}
+{% set heading = 'Scores are on their way' %}
+{% extends "page.html" %}
+{% block text %}<p>The first set of results hasn't arrived yet. Check back in a few minutes.</p>{% endblock %}

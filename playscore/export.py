@@ -1,10 +1,11 @@
-"""JSON files for the website: a detailed top 10 and, optionally, a lighter top
-100, one file per output, week and list.
+"""JSON files for the website: a detailed top 10 and worst 10 and, optionally, a
+lighter top 100, one file per output, week and list.
 
   results/web/<with_ftn|no_ftn>/<season>_week<NN>_top10.json
-  results/web/<with_ftn|no_ftn>/<season>_week<NN>_top100.json   (--top100)
+  results/web/<with_ftn|no_ftn>/<season>_week<NN>_worst10.json  (--web)
+  results/web/<with_ftn|no_ftn>/<season>_week<NN>_top100.json   (--top100 or --web)
 
-The top-10 entries carry everything needed to explain a play (the situation, the
+The top-10 and worst-10 entries carry everything needed to explain a play (the situation, the
 three component scores and what drove each); the top-100 entries carry just
 enough for a table row.
 """
@@ -28,6 +29,20 @@ def _clock(r) -> str:
     return f"{period} {s // 60}:{s % 60:02d}"
 
 
+def _outcome(r) -> str | None:
+    """How the play ended, when that is more than a gain or a loss of yards."""
+    returned = " returned for a touchdown" if r.touchdown == 1 else ""
+    if r.interception == 1:
+        return "interception" + returned
+    if r.fumble_lost == 1:
+        return "fumble returned for a touchdown" if returned else "fumble lost"
+    if r.touchdown == 1:
+        return "touchdown"
+    if r.down == 4 and r.first_down != 1:
+        return "turnover on downs"
+    return "sack" if r.sack == 1 else None
+
+
 def light(rank: int, r) -> dict:
     return {
         "rank": rank,
@@ -38,7 +53,9 @@ def light(rank: int, r) -> dict:
         "clock": _clock(r),
         "down": None if r.down != r.down else int(r.down),
         "distance": int(r.ydstogo),
+        "yardline_100": _num(r.yardline_100, 0),
         "score_diff": int(r.score_differential),
+        "outcome": _outcome(r),
         "description": r.desc,
         "play_score": _num(r.play_score, 1),
         "process_score": _num(r.process_score, 1),
@@ -52,7 +69,6 @@ def detailed(rank: int, r) -> dict:
     d.update({
         "game_id": r.game_id,
         "play_id": int(r.play_id),
-        "yardline_100": _num(r.yardline_100, 0),
         "win_prob_before": _num(r.wp),
         "result": {"epa": _num(r.epa), "wpa": _num(r.wpa), "yards": _num(r.yards_gained, 0)},
         "process": {

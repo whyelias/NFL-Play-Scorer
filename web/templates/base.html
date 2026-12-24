@@ -1,21 +1,42 @@
+{% import "_macros.html" as ui with context %}
+{% set section = section|default('plays') %}
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% block title %}NFL Play Scores{% endblock %}</title>
+<title>{% block title %}Picklescores{% endblock %}</title>
+<meta name="description" content="Every NFL play scored from 0 to 100: the best and worst of each week.">
+<link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+<link rel="preload" href="{{ url_for('static', filename='fonts/archivo.woff2') }}" as="font" type="font/woff2" crossorigin>
+<script src="{{ url_for('static', filename='theme.js') }}"></script>
+<link rel="stylesheet" href="{{ url_for('static', filename='teams.css') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script src="{{ url_for('static', filename='site.js') }}" defer></script>
 </head>
-<body>
-<header><a class="brand" href="/">NFL Play Scores</a></header>
-<main>{% block main %}{% endblock %}</main>
+<body class="{% block body_class %}{% endblock %}">
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top">
+<button class="icon" popovertarget="menu" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+<a class="brand" href="/">{{ ui.mark() }}<span>Picklescores</span></a>
+<button class="icon" id="theme" aria-label="Switch between light and dark" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z"/><path class="sun" d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 1.500v2.500M12 20v2.500M1.500 12H4M20 12h2.500M4.600 4.600l1.700 1.700M17.700 17.700l1.700 1.700M4.600 19.400l1.700-1.700M17.700 6.300l1.700-1.700"/></svg></button>
+</header>
+<nav class="main-tabs" aria-label="Main">
+{% for key, href, name in (('plays', '/', 'Play scoring'), ('forum', url_for('forum'), 'Forum'), ('scores', url_for('scores'), 'Scores')) %}
+<a href="{{ href }}"{% if section == key %} aria-current="{{ 'true' if key == 'plays' else 'page' }}"{% endif %}>{{ name }}</a>
+{% endfor %}
+</nav>
+<nav id="menu" popover aria-label="Menu">
+<div class="menu-head"><b>Menu</b><button class="icon" popovertarget="menu" popovertargetaction="hide" aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+<a href="{{ url_for('about') }}">About</a>
+<a href="{{ url_for('how_it_works') }}">How play scoring works</a>
+<a href="{{ url_for('contact') }}">Contact</a>
+</nav>
+<main id="main">{% block main %}{% endblock %}</main>
 <footer>
-<p>Each play is scored 0 to 100 against every other play this season, from the offense's side.
-<b>Process</b> is whether it was the right call against this defense. <b>Result</b> is what the play was
-worth in points and win probability. <b>Execution</b> is how much more the players got than a play like it
-usually gets.</p>
+<nav aria-label="Footer"><a href="{{ url_for('about') }}">About</a><a href="{{ url_for('how_it_works') }}">How play scoring works</a><a href="{{ url_for('contact') }}">Contact</a></nav>
 <p>Play-by-play from <a href="https://nflverse.nflverse.com/">nflverse</a>. FTN data via nflverse
-(<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>). Not affiliated with the NFL.</p>
+(<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>). Not affiliated with the NFL. Team names and logos belong to their teams.</p>
 </footer>
 </body>
 </html>
