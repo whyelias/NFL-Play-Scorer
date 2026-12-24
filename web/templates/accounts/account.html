@@ -1,0 +1,38 @@
+{% set heading, section = 'Your account', 'none' %}
+{% extends "page.html" %}
+{% import "accounts/_form.html" as form %}
+{% block text %}
+{{ form.problem(error) }}
+{% if saved and not error %}<p class="note" role="status">{{ saved }}</p>{% endif %}
+<div class="profile">{{ ui.avatar(user) }}
+<div><b>{{ user.username }}</b>{% if user.role == 'admin' %} <span class="badge">Admin</span>{% endif %}<br><span class="hint">{{ user.email }}</span></div>
+<form method="post" action="{{ url_for('accounts.logout') }}"><button class="button quiet">Log out</button></form></div>
+
+<h2>Picture</h2>
+<form class="form" method="post" action="{{ url_for('accounts.change_picture') }}" enctype="multipart/form-data">
+<label class="field-row"><span>Choose a picture</span>
+<input name="picture" type="file" accept="image/jpeg,image/png,image/webp,image/gif" required></label>
+<button class="button">Save picture</button>
+</form>
+{% if user.picture_key %}<form method="post" action="{{ url_for('accounts.change_picture') }}"><button class="button quiet" name="remove" value="1">Remove picture</button></form>{% endif %}
+
+<h2>Username</h2>
+<form class="form" method="post" action="{{ url_for('accounts.change_username') }}">
+{{ form.username(user.username) }}
+<button class="button">Save username</button>
+</form>
+
+<h2>Password</h2>
+<form class="form" method="post" action="{{ url_for('accounts.change_password') }}">
+{{ form.field('current', 'Current password', 'password', auto='current-password', maxlength=128) }}
+{{ form.new_password() }}
+<button class="button">Change password</button>
+</form>
+
+<details class="danger"><summary>Delete your account</summary>
+<p>This removes your email address, username and picture. It can't be undone.</p>
+<form class="form" method="post" action="{{ url_for('accounts.delete') }}">
+{{ form.field('current', 'Current password', 'password', auto='current-password', maxlength=128) }}
+<button class="button bad">Delete account</button>
+</form></details>
+{% endblock %}

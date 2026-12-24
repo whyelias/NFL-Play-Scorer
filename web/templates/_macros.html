@@ -6,6 +6,9 @@
 {% macro matchup(p) %}
 <span class="team">{{ logo(p.team) }}{{ p.team }}</span> <span class="vs">vs</span> <span class="team">{{ logo(p.opponent) }}{{ p.opponent }}</span>
 {%- endmacro %}
+{% macro avatar(u) %}
+<span class="avatar a{{ u.id % 6 }}">{% if u.picture_key %}<img src="{{ url_for('accounts.picture', key=u.picture_key) }}" alt="" width="256" height="256">{% else %}{{ u.username[0]|upper }}{% endif %}</span>
+{%- endmacro %}
 {% macro mark() %}
 <svg class="mark" viewBox="0 0 64 40" aria-hidden="true"><g transform="rotate(-14 32 20)">
 <path class="skin" d="M3 21C6 9 19 5 33 5s25 4 28 14c1 9-12 16-29 16S1 31 3 21z"/>

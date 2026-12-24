@@ -17,7 +17,13 @@
 <body class="{% block body_class %}{% endblock %}">
 <a class="skip" href="#main">Skip to the page</a>
 <header class="top">
-<button class="icon" popovertarget="menu" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+<div class="left"><button class="icon" popovertarget="menu" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+{% if accounts_on %}
+{% if user %}<a class="icon" href="{{ url_for('accounts.account') }}" aria-label="Your account, {{ user.username }}">{{ ui.avatar(user) }}</a>
+{% else %}<a class="icon" href="{{ url_for('accounts.login') }}" aria-label="Log in or sign up"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="9.500" r="3.500"/><path d="M5.500 19a7.500 7.500 0 0 1 13 0"/></svg></a>
+{% endif %}
+{% endif %}
+</div>
 <a class="brand" href="/">{{ ui.mark() }}<span>Picklescores</span></a>
 <button class="icon" id="theme" aria-label="Switch between light and dark" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z"/><path class="sun" d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 1.500v2.500M12 20v2.500M1.500 12H4M20 12h2.500M4.600 4.600l1.700 1.700M17.700 17.700l1.700 1.700M4.600 19.400l1.700-1.700M17.700 6.300l1.700-1.700"/></svg></button>
 </header>
@@ -31,6 +37,15 @@
 <a href="{{ url_for('about') }}">About</a>
 <a href="{{ url_for('how_it_works') }}">How play scoring works</a>
 <a href="{{ url_for('contact') }}">Contact</a>
+{% if accounts_on %}
+{% if user %}
+<a class="apart" href="{{ url_for('accounts.account') }}">Your account</a>
+{% if user.role == 'admin' %}<a href="{{ url_for('accounts.members') }}">Members</a>{% endif %}
+{% else %}
+<a class="apart" href="{{ url_for('accounts.login') }}">Log in</a>
+<a href="{{ url_for('accounts.signup') }}">Sign up</a>
+{% endif %}
+{% endif %}
 </nav>
 <main id="main">{% block main %}{% endblock %}</main>
 <footer>

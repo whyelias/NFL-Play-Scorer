@@ -1,0 +1,7 @@
+// Install security updates automatically (Ubuntu's own defaults cover its
+// packages), include Caddy, and restart at night when an update needs it.
+APT::Periodic::Update-Package-Lists "1";
+APT::Periodic::Unattended-Upgrade "1";
+Unattended-Upgrade::Origins-Pattern:: "site=dl.cloudsmith.io";
+Unattended-Upgrade::Automatic-Reboot "true";
+Unattended-Upgrade::Automatic-Reboot-Time "10:00";

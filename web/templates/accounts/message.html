@@ -1,0 +1,7 @@
+{% set section = 'none' %}
+{% extends "page.html" %}
+{% block text %}
+{% for line in lines %}<p>{{ line }}</p>
+{% endfor %}
+{% if action %}<p><a href="{{ action[0] }}">{{ action[1] }}</a></p>{% endif %}
+{% endblock %}

@@ -1,0 +1,10 @@
+[Unit]
+Description=Back up the accounts database
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/playscore-backup.env
+ExecStart=/opt/playscore/app/deploy/backup.sh
+PrivateTmp=true

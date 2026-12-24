@@ -10,8 +10,10 @@ import os
 from pathlib import Path
 
 from flask import Flask, abort, redirect, render_template, request, url_for
+from werkzeug.middleware.proxy_fix import ProxyFix
 
-from web import content, field, playtext, teams
+from web import accounts, content, field, playtext, teams
+from web.accounts.settings import from_env
 
 ROOT = Path(__file__).resolve().parent.parent
 # The two outputs are scored separately and never mixed on one page.
@@ -36,8 +38,10 @@ def game_state(play) -> str:
     return "tied" if d == 0 else f"{'up' if d > 0 else 'down'} {abs(d)}"
 
 
-def create_app(data_dir=None, writeups_dir=None) -> Flask:
+def create_app(data_dir=None, writeups_dir=None, account_settings=None) -> Flask:
     app = Flask(__name__)
+    if not app.debug:  # Caddy passes on each visitor's address; the limits on login tries need it
+        app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1)
     app.jinja_env.trim_blocks = app.jinja_env.lstrip_blocks = True
     data = Path(data_dir or os.environ.get("PLAYSCORE_DATA") or ROOT / "results" / "web")
     notes = Path(writeups_dir or os.environ.get("PLAYSCORE_WRITEUPS") or ROOT / "writeups")
@@ -45,6 +49,11 @@ def create_app(data_dir=None, writeups_dir=None) -> Flask:
     app.jinja_env.filters.update(down_distance=down_distance, game_state=game_state,
                                  headline=playtext.headline, field=field.drawing)
     app.jinja_env.globals.update(team_names=teams.NAMES, logos=logos)
+
+    account_settings = account_settings or from_env(app.debug)
+    app.jinja_env.globals["accounts_on"] = account_settings is not None
+    if account_settings:
+        accounts.register(app, account_settings)
 
     @app.get("/")
     def home():
@@ -104,7 +113,8 @@ def create_app(data_dir=None, writeups_dir=None) -> Flask:
 
     @app.after_request
     def headers(resp):
-        resp.headers["Content-Security-Policy"] = "default-src 'self'; frame-ancestors 'none'"
+        resp.headers["Content-Security-Policy"] = (
+            "default-src 'self'; frame-ancestors 'none'; form-action 'self'; base-uri 'none'")
         resp.headers["X-Content-Type-Options"] = "nosniff"
         resp.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
         return resp
