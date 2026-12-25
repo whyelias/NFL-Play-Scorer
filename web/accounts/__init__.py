@@ -10,7 +10,7 @@
 
 How it hangs together is explained in the README under "Accounts".
 """
-from web.accounts.routes import admin_required, login_required, register
+from web.accounts.routes import admin_required, db, login_required, register
 from web.accounts.settings import Settings
 
-__all__ = ["Settings", "admin_required", "login_required", "register"]
+__all__ = ["Settings", "admin_required", "db", "login_required", "register"]

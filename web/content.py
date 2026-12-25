@@ -1,7 +1,9 @@
-"""Reads what the site shows: the scorer's JSON files and Elias's write-ups.
+"""Reads what the site shows from files: the scorer's lists, the write-ups and the
+hand-scoring batches kept in the repo. What the admin saves on the site is in web/editor/.
 No pandas here, so the server stays small."""
 from __future__ import annotations
 
+import csv
 import json
 import re
 from functools import lru_cache
@@ -9,8 +11,15 @@ from pathlib import Path
 
 import markdown
 
+# The two outputs are scored separately and never mixed on one page.
+OUTPUTS = {"no_ftn": "Without FTN", "with_ftn": "With FTN"}
+DEFAULT_OUTPUT = "no_ftn"  # covers every week; FTN charting arrives later
+LISTS = {"top10": "Top 10", "worst10": "Worst 10", "top100": "Top 100"}
+
 WEEK_FILE = re.compile(r"^(\d{4})_week(\d{2})_top10\.json$")
 HEADING = re.compile(r"^##[ \t]+(\S+)[ \t]*$", re.M)
+BATCH_FILE = re.compile(r"^(\d{4})_week(\d{2})\.csv$")
+SITUATION = re.compile(r"(\S+ \S+), (\d|-)&(\d+), score diff ([+-]\d+)")
 COMMENT = re.compile(r"<!--.*?-->", re.S)
 
 
@@ -41,11 +50,43 @@ def plays(data_dir: Path, output: str, season: int, week: int, name: str) -> dic
     return json.loads(text) if text is not None else None
 
 
-def writeups(folder: Path, season: int, week: int) -> dict[str, str]:
-    """{play_key: html} for the plays that have something written."""
+def writeup_sources(folder: Path, season: int, week: int) -> dict[str, str]:
+    """{play_key: Markdown} for the plays that have something written in the file."""
     text = _text(folder / f"{season}_week{week:02d}.md")
     if text is None:
         return {}
     parts = HEADING.split(COMMENT.sub("", text))
-    return {key: markdown.markdown(body.strip())
-            for key, body in zip(parts[1::2], parts[2::2]) if body.strip()}
+    return {key: body.strip() for key, body in zip(parts[1::2], parts[2::2]) if body.strip()}
+
+
+def render(text: str, line_breaks: bool = False) -> str:
+    """Markdown to HTML. With line_breaks, Enter starts a new line, as people expect in a form."""
+    return markdown.markdown(text, extensions=["nl2br"] if line_breaks else [])
+
+
+def writeups(folder: Path, season: int, week: int) -> dict[str, str]:
+    """{play_key: html} from the file."""
+    return {key: render(text) for key, text in writeup_sources(folder, season, week).items()}
+
+
+def batches(folder: Path) -> list[tuple[int, int]]:
+    """(season, week) of every hand-scoring batch, oldest first."""
+    return sorted((int(m[1]), int(m[2])) for p in folder.glob("*.csv") if (m := BATCH_FILE.match(p.name)))
+
+
+def batch(folder: Path, season: int, week: int) -> list[dict]:
+    """The week's plays to score by hand, in the same shape as the lists' plays."""
+    text = _text(folder / f"{season}_week{week:02d}.csv")
+    return [_batch_play(row) for row in csv.DictReader((text or "").splitlines())]
+
+
+def _batch_play(row: dict) -> dict:
+    play = {name: row[name] for name in ("play_key", "team", "opponent", "description", "picked_because")}
+    play |= {"play_score": float(row["program_score"])}
+    play |= {f"{part}_score": float(row[part]) for part in ("process", "result", "execution")}
+    if m := SITUATION.fullmatch(row["situation"]):
+        play |= {"clock": m[1], "down": None if m[2] == "-" else int(m[2]),
+                 "distance": int(m[3]), "score_diff": int(m[4])}
+    else:
+        play |= {"clock": row["situation"], "down": None, "distance": None, "score_diff": None}
+    return play

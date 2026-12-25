@@ -14,10 +14,12 @@
 <h2>{{ p.description|headline }}</h2>
 {% if p.outcome %}<span class="outcome">{{ p.outcome|capitalize }}</span>{% endif %}
 </div>
-<div class="score"><b>{{ '%.1f'|format(p.play_score) }}</b><span>play score</span></div>
+<div class="score">{% if user and user.role == 'admin' %}<div class="admin">{{ ui.edit(p, hand_scores[p.play_key]) }}</div>{% endif %}<b>{{ '%.1f'|format(p.play_score) }}</b><span>play score</span></div>
 {{ ui.field(p) }}
 <dl class="parts">{{ part('Process', p.process_score) }}{{ part('Result', p.result_score) }}{{ part('Execution', p.execution_score) }}</dl>
-{% if writeups[p.play_key] %}<div class="writeup">{{ writeups[p.play_key]|safe }}</div>{% endif %}
+{% if writeups[p.play_key] or pictures[p.play_key] %}
+<div class="writeup">{{ writeups[p.play_key]|default('')|safe }}{% if pictures[p.play_key] %}{{ ui.pictures(pictures[p.play_key]) }}{% endif %}</div>
+{% endif %}
 <details><summary>What drove the scores</summary>
 <ul>
 <li><b>Process:</b> {{ p.process.call }} from {{ p.process.formation }}{% if p.process.box is not none %} against {{ p.process.box|int }} in the box{% endif %}.

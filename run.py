@@ -110,7 +110,7 @@ def main():
                     help=f"also write a lighter top {LONG_LIST} (text and JSON)")
     ap.add_argument("--web", action="store_true",
                     help="write the website's files for every finished week, and add "
-                         "headings for new top and worst plays to writeups/")
+                         "headings for new top and worst plays to writeups/ and batches to labels/")
     ap.add_argument("--review", action="store_true",
                     help="write this week's batch of plays to hand-score (labels/)")
     ap.add_argument("--force-review", action="store_true",
@@ -165,7 +165,7 @@ def main():
             result = tune.tune(scored, review.load_labels())
             if result is None:
                 print(f"\n[{LABELS[v]}] Fewer than {tune.MIN_LABELS} hand-scored plays in this "
-                      "output; weights not tuned. Run with --review and edit labels/*.csv first.")
+                      "output; weights not tuned. Score plays on the site first.")
             else:
                 tune.save(v, result)
                 print(f"\n[{LABELS[v]}] " + tune.describe(result))
@@ -211,6 +211,8 @@ def main():
             # The last two weeks: FTN charts a week late, which can change the lists.
             for w in weeks[-2:]:
                 website.add_writeup_headings(a.season, w, featured[w], situation)
+                if v == review_variant:  # the plays to score by hand; never replaces a batch
+                    review.write_batch(scored, a.season, w, situation)
             print(f"Website files for {len(weeks)} weeks written to "
                   f"{(WEB_DIR / LABELS[v]).relative_to(RESULTS_DIR.parent)}")
 

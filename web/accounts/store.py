@@ -43,6 +43,25 @@ CREATE TABLE links (
 CREATE TABLE tries (key TEXT NOT NULL, at REAL NOT NULL);
 CREATE INDEX tries_key ON tries(key, at);
 CREATE INDEX tries_at ON tries(at);
+""", """
+CREATE TABLE writeups (play_key TEXT PRIMARY KEY, text TEXT NOT NULL, updated_at INTEGER NOT NULL);
+CREATE TABLE hand_scores (
+  play_key TEXT PRIMARY KEY,
+  my_score REAL,
+  program_score REAL NOT NULL,
+  notes TEXT NOT NULL,
+  updated_at INTEGER NOT NULL
+);
+CREATE TABLE play_pictures (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  play_key TEXT NOT NULL,
+  key TEXT NOT NULL UNIQUE,
+  data BLOB NOT NULL,
+  width INTEGER NOT NULL,
+  height INTEGER NOT NULL,
+  caption TEXT NOT NULL
+);
+CREATE INDEX play_pictures_play ON play_pictures(play_key);
 """]
 USER = "users.id, email, username, password_hash, role, picture_key, created_at"
 

@@ -5,7 +5,8 @@
 <tbody>
 {% for p in page.plays %}
 <tr><td class="n">{{ p.rank }}</td><td class="s">{{ '%.1f'|format(p.play_score) }}</td><td class="m">{{ ui.matchup(p) }}</td>
-<td class="p">{{ p.description|headline }}<span class="when">{{ [p.clock, p|down_distance, p|game_state]|select|join(', ') }}</span></td>
+<td class="p">{{ p.description|headline }}<span class="when">{{ [p.clock, p|down_distance, p|game_state]|select|join(', ') }}</span>
+{%- if user and user.role == 'admin' %}<span class="admin">{{ ui.edit(p, hand_scores[p.play_key]) }}</span>{% endif %}</td>
 <td class="num" data-l="Process">{{ '%.1f'|format(p.process_score) }}</td><td class="num" data-l="Result">{{ '%.1f'|format(p.result_score) }}</td><td class="num" data-l="Execution">{{ '%.1f'|format(p.execution_score) }}</td></tr>
 {% endfor %}
 </tbody></table>

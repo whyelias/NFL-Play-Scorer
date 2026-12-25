@@ -1,10 +1,12 @@
 """Weekly hand-scoring batch.
 
 Each week the program picks about 20 plays and writes them to
-labels/week<N>.csv with its own scores filled in. You change `my_score` on any
-play you'd score differently (0-100, same scale as play_score) and leave the rest
-alone; a score left as it is counts as "I agree". tune.py then fits the Process /
-Result / Execution weights to your scores.
+labels/<season>_week<NN>.csv. The website's "Score plays" page shows them to the
+admin, starting from the program's score, and saves their scores on the server.
+`python run.py --tune` fits the Process / Result / Execution weights to those
+scores, which score.yml first downloads to labels/from_site.csv. A score typed
+into `my_score` in a batch file counts too, unless the site has one for that play.
+A play without a score is left out.
 
 Why not just the top 10: if every play you score is already near the top, the
 tuning can't learn what makes a play mediocre or bad. So the batch mixes:
@@ -29,6 +31,8 @@ import numpy as np
 import pandas as pd
 
 LABELS_DIR = Path(__file__).resolve().parent.parent / "labels"
+FROM_SITE = "from_site.csv"
+LABEL_COLUMNS = ["play_key", "my_score", "program_score", "week"]
 
 TOP, MIDDLE, BOTTOM, PROCESS_VS_RESULT, EXECUTION_VS_RESULT = 10, 3, 3, 2, 2
 
@@ -86,7 +90,7 @@ def to_sheet(batch: pd.DataFrame, situation) -> pd.DataFrame:
         "result": batch["result_score"],
         "execution": batch["execution_score"],
         "picked_because": batch["picked_because"],
-        "my_score": batch["play_score"],
+        "my_score": "",
         "notes": "",
     })[COLUMNS]
 
@@ -107,13 +111,15 @@ def write_batch(scored: pd.DataFrame, season: int, week: int, situation,
 
 def load_labels() -> pd.DataFrame:
     """Every hand score so far: play_key, my_score, program_score, week."""
-    files = sorted(LABELS_DIR.glob("*_week*.csv"))
+    files = [*sorted(LABELS_DIR.glob("*_week*.csv")), LABELS_DIR / FROM_SITE]
+    files = [f for f in files if f.exists()]
     if not files:
-        return pd.DataFrame(columns=["play_key", "my_score", "program_score", "week"])
-    df = pd.concat([pd.read_csv(f) for f in files], ignore_index=True)
-    df["my_score"] = pd.to_numeric(df["my_score"], errors="coerce")
+        return pd.DataFrame(columns=LABEL_COLUMNS)
+    # As text, because a column of blanks and one of numbers don't join cleanly.
+    df = pd.concat([pd.read_csv(f, usecols=LABEL_COLUMNS, dtype=str) for f in files], ignore_index=True)
+    for column in ("my_score", "program_score", "week"):
+        df[column] = pd.to_numeric(df[column], errors="coerce")
     df = df.dropna(subset=["my_score"])
     df["my_score"] = df["my_score"].clip(0, 100)
-    # If a play was scored twice, the later file wins.
-    return df.drop_duplicates("play_key", keep="last")[
-        ["play_key", "my_score", "program_score", "week"]].reset_index(drop=True)
+    # If a play was scored twice, the later file wins, and the site's comes last.
+    return df.drop_duplicates("play_key", keep="last")[LABEL_COLUMNS].reset_index(drop=True)

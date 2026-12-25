@@ -1,0 +1,45 @@
+{% set heading, section = 'Edit play', 'none' %}
+{% extends "page.html" %}
+{% import "accounts/_form.html" as form %}
+{% macro place_link(output, name) -%}
+<a href="{{ url_for(name, season=play.season, week=play.week, data=output if output != default_output else none) }}{% if name != 'top100' %}#{{ play.play_key }}{% endif %}">Week {{ play.week }} {{ lists[name] }}, {{ outputs[output][0]|lower }}{{ outputs[output][1:] }}</a>
+{%- endmacro %}
+{% block text %}
+{{ form.problem(error) }}
+{% if saved %}<p class="note" role="status">Saved.{% if detailed %} See it in the {{ place_link(*detailed[0]) }}.{% endif %}</p>{% endif %}
+<p class="matchup">{{ ui.matchup(play) }}</p>
+<p class="hint">Week {{ play.week }}, {{ [play.clock, play|down_distance, play|game_state]|select|join(', ') }}</p>
+<h2 class="play">{{ play.description|headline }}</h2>
+<p class="hint">Program's score {{ '%.1f'|format(play.play_score) }}: Process {{ '%.1f'|format(play.process_score) }}, Result {{ '%.1f'|format(play.result_score) }}, Execution {{ '%.1f'|format(play.execution_score) }}</p>
+{% if not detailed %}<p class="note">This play isn't in a top 10 or worst 10, so visitors won't see its write-up or pictures. Your score still counts.</p>{% endif %}
+
+<form class="form wide" method="post" action="{{ url_for('editor.edit', play_key=play.play_key) }}" enctype="multipart/form-data">
+<h2>Write-up</h2>
+<label class="field-row"><span class="sr">Write-up</span>
+<textarea name="text" rows="12" maxlength="20000" aria-describedby="text-hint">
+{{ values.text }}</textarea></label>
+<p class="hint" id="text-hint">Leave a blank line between paragraphs. **Bold**, *italic* and [links](https://example.com) work.</p>
+
+<h2>Pictures</h2>
+{% for d in shown %}
+<div class="shown"><img src="{{ url_for('editor.picture', key=d.key) }}" alt="{{ d.caption or 'Picture ' ~ loop.index }}" width="{{ d.width }}" height="{{ d.height }}">
+<div><label class="field-row"><span>Caption</span><input name="caption-{{ d.id }}" value="{{ request.form.get('caption-%d'|format(d.id), d.caption) }}" maxlength="200"></label>
+<label class="tick"><input type="checkbox" name="remove-{{ d.id }}"{% if 'remove-%d'|format(d.id) in request.form %} checked{% endif %}> Remove this picture</label></div></div>
+{% endfor %}
+{% if shown|length < most or error %}
+<label class="field-row"><span>Add a picture</span>
+<input name="picture" type="file" accept="image/jpeg,image/png,image/webp,image/gif" aria-describedby="picture-hint"></label>
+<p class="hint" id="picture-hint">JPEG, PNG, WebP or GIF, up to 12 MB. Up to {{ most }} per play, added one at a time.</p>
+<label class="field-row"><span>Caption for the new picture (optional)</span><input name="caption" value="{{ values.caption }}" maxlength="200"></label>
+{% else %}<p class="hint">This play has {{ most }} pictures, the most it can have.</p>{% endif %}
+
+<h2>Your score</h2>
+<label class="field-row short"><span>Score, 0 to 100</span>
+<input name="score" inputmode="decimal" autocomplete="off" value="{{ values.score }}" aria-describedby="score-hint"></label>
+<p class="hint" id="score-hint">Used to tune the weights. The score visitors see stays the program's. Leave it empty if you haven't scored this play.</p>
+<label class="field-row"><span>Notes (only admins see them)</span><textarea name="notes" rows="2" maxlength="1000">
+{{ values.notes }}</textarea></label>
+<div class="save"><button class="button">Save</button></div>
+</form>
+{% if in_batch %}<p class="beside"><a href="{{ url_for('editor.review', season=play.season, week=play.week) }}">Week {{ play.week }} plays to score</a></p>{% endif %}
+{% endblock %}

@@ -7,6 +7,11 @@ on:
     # night's game; the later runs catch stat corrections and FTN charting.
     - cron: "17 14 * * 2-4"
   workflow_dispatch:
+    inputs:
+      tune:
+        description: Tune the weights to your scores from the site first
+        type: boolean
+        default: false
   push:
     branches: [master]
     paths: &scoring
@@ -19,6 +24,8 @@ on:
     paths: *scoring
 permissions:
   contents: write
+env:
+  SITE_URL: https://picklescores.org
 concurrency:
   group: score-${{ github.ref }}
 jobs:
@@ -44,10 +51,13 @@ jobs:
       - name: Train the models
         if: steps.models.outputs.cache-hit != 'true'
         run: python run.py --train
+      - name: Get your scores from the site
+        if: inputs.tune
+        run: curl -fsSL --proto '=https' --retry 3 -o labels/from_site.csv "$SITE_URL/hand-scores.csv"
       - name: Score every week
         run: |
           rm -f data/*.fetched  # always download this season's files again
-          python run.py --web
+          python run.py --web ${{ inputs.tune && '--tune' || '' }}
 
       - name: Publish the scores
         if: github.ref == 'refs/heads/master'
@@ -66,13 +76,14 @@ jobs:
           git add .
           git commit -qm "Scores from ${GITHUB_SHA::7}"
           git push -q --force "$REMOTE" site-data
-      - name: Add headings for new top plays to the write-ups
+      - name: Save new write-up headings, plays to score and tuned weights
         if: github.ref == 'refs/heads/master'
         env:
           REMOTE: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
         run: |
-          git add writeups
+          git add writeups labels
+          if [ -f weights.json ]; then git add weights.json; fi
           if git diff --cached --quiet; then exit 0; fi
-          git commit -qm "Add write-up headings for new top plays"
+          git commit -qm "${{ inputs.tune && 'Tune the weights to the hand scores' || 'Add new plays to write up and score' }}"
           git pull -q --rebase "$REMOTE" master && git push -q "$REMOTE" HEAD:master ||
-            echo "::warning::Couldn't add the write-up headings; the next run will try again."
+            { echo "::${{ inputs.tune && 'error' || 'warning' }}::Couldn't save these to master. Run this again."; ${{ inputs.tune && 'exit 1' || 'true' }}; }
