@@ -2,8 +2,8 @@
 
   flask --app web.app run --debug        # local preview at http://localhost:5000
 
-Reads results/web/ and writeups/ unless PLAYSCORE_DATA and PLAYSCORE_WRITEUPS
-point elsewhere (they do on the server)."""
+Reads results/web/, writeups/ and labels/ unless PLAYSCORE_DATA, PLAYSCORE_WRITEUPS
+and PLAYSCORE_LABELS point elsewhere (the first does on the server)."""
 from __future__ import annotations
 
 import os
@@ -12,14 +12,11 @@ from pathlib import Path
 from flask import Flask, abort, redirect, render_template, request, url_for
 from werkzeug.middleware.proxy_fix import ProxyFix
 
-from web import accounts, content, field, playtext, teams
+from web import accounts, content, editor, field, playtext, teams
 from web.accounts.settings import from_env
+from web.content import DEFAULT_OUTPUT, LISTS, OUTPUTS
 
 ROOT = Path(__file__).resolve().parent.parent
-# The two outputs are scored separately and never mixed on one page.
-OUTPUTS = {"no_ftn": "Without FTN", "with_ftn": "With FTN"}
-DEFAULT_OUTPUT = "no_ftn"  # covers every week; FTN charting arrives later
-LISTS = {"top10": "Top 10", "worst10": "Worst 10", "top100": "Top 100"}
 
 
 def ordinal(n) -> str:
@@ -35,16 +32,19 @@ def down_distance(play) -> str:
 
 def game_state(play) -> str:
     d = play["score_diff"]
+    if d is None:
+        return ""
     return "tied" if d == 0 else f"{'up' if d > 0 else 'down'} {abs(d)}"
 
 
-def create_app(data_dir=None, writeups_dir=None, account_settings=None) -> Flask:
+def create_app(data_dir=None, writeups_dir=None, account_settings=None, labels_dir=None) -> Flask:
     app = Flask(__name__)
     if not app.debug:  # Caddy passes on each visitor's address; the limits on login tries need it
         app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1)
     app.jinja_env.trim_blocks = app.jinja_env.lstrip_blocks = True
     data = Path(data_dir or os.environ.get("PLAYSCORE_DATA") or ROOT / "results" / "web")
     notes = Path(writeups_dir or os.environ.get("PLAYSCORE_WRITEUPS") or ROOT / "writeups")
+    labels = Path(labels_dir or os.environ.get("PLAYSCORE_LABELS") or ROOT / "labels")
     logos = {p.stem for p in Path(app.static_folder, "logos").glob("*.png")}
     app.jinja_env.filters.update(down_distance=down_distance, game_state=game_state,
                                  headline=playtext.headline, field=field.drawing)
@@ -54,6 +54,7 @@ def create_app(data_dir=None, writeups_dir=None, account_settings=None) -> Flask
     app.jinja_env.globals["accounts_on"] = account_settings is not None
     if account_settings:
         accounts.register(app, account_settings)
+        editor.register(app, data, notes, labels)  # needs to know who the admin is
 
     @app.get("/")
     def home():
@@ -69,13 +70,16 @@ def create_app(data_dir=None, writeups_dir=None, account_settings=None) -> Flask
         if output not in OUTPUTS or week not in available.get(season, []):
             abort(404)
         page = content.plays(data, output, season, week, name)
+        saved = editor.saved_for_week(season, week) if account_settings else {}
         return render_template(
             template, season=season, week=week, weeks=sorted(available[season]), output=output,
             outputs=OUTPUTS, default_output=DEFAULT_OUTPUT, lists=LISTS, list_name=name, page=page,
             # Scored in this output, but this list isn't out yet: a new list starts
             # to appear at the next scoring run.
             scored=page or content.plays(data, output, season, week, "top10"),
-            writeups=content.writeups(notes, season, week))
+            # What's saved on the site wins over the file, even when it's empty.
+            writeups=content.writeups(notes, season, week) | saved.get("writeups", {}),
+            pictures=saved.get("pictures", {}), hand_scores=saved.get("hand_scores", {}))
 
     @app.get("/<int:season>/week/<int:week>")
     def top10(season, week):

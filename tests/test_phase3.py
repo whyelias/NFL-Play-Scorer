@@ -60,6 +60,22 @@ def test_too_few_labels_leaves_weights_alone():
     assert tune.tune(df, lab) is None
 
 
+def test_a_new_batch_has_no_scores_and_the_sites_scores_win(tmp_path, monkeypatch):
+    monkeypatch.setattr(review, "LABELS_DIR", tmp_path)
+    df = _season().assign(execution_score=50.0)
+    path, written = review.write_batch(df, 2026, 14, lambda r: "Q1 1:00, 1&10, score diff +0")
+    assert written and review.load_labels().empty
+    sheet = pd.read_csv(path)
+    keys = list(sheet["play_key"])
+    sheet["my_score"] = [70.0, 60.0] + [None] * 18  # typed into the file
+    sheet.to_csv(path, index=False)
+    (tmp_path / "from_site.csv").write_text(
+        f"play_key,week,program_score,my_score\n{keys[0]},14,99.0,12.5\np1,3,40.0,55.0\n")
+    lab = review.load_labels().set_index("play_key")
+    assert dict(lab["my_score"]) == {keys[0]: 12.5, keys[1]: 60.0, "p1": 55.0}
+    assert lab["week"].dtype.kind in "if" and not review.write_batch(df, 2026, 14, None)[1]
+
+
 def test_load_labels_skips_blank_scores(tmp_path, monkeypatch):
     monkeypatch.setattr(review, "LABELS_DIR", tmp_path)
     pd.DataFrame({"play_key": ["a", "b", "c"], "week": [1, 1, 1],

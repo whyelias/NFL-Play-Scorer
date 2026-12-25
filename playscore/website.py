@@ -1,5 +1,5 @@
 """Everything the website shows: every finished week of the season, in both
-outputs, plus an empty write-up file for you to fill in.
+outputs, plus an empty write-up file.
 
   results/web/<with_ftn|no_ftn>/<season>_week<NN>_top10.json, _worst10.json and _top100.json
   writeups/<season>_week<NN>.md

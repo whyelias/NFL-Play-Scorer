@@ -40,7 +40,7 @@
 {% if accounts_on %}
 {% if user %}
 <a class="apart" href="{{ url_for('accounts.account') }}">Your account</a>
-{% if user.role == 'admin' %}<a href="{{ url_for('accounts.members') }}">Members</a>{% endif %}
+{% if user.role == 'admin' %}<a href="{{ url_for('editor.latest_review') }}">Score plays</a><a href="{{ url_for('accounts.members') }}">Members</a>{% endif %}
 {% else %}
 <a class="apart" href="{{ url_for('accounts.login') }}">Log in</a>
 <a href="{{ url_for('accounts.signup') }}">Sign up</a>

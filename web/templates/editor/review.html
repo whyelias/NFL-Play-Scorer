@@ -1,0 +1,45 @@
+{% set heading, section = 'Score plays', 'none' %}
+{% extends "page.html" %}
+{% import "accounts/_form.html" as form %}
+{% block body_class %}review{% endblock %}
+{% block text %}
+{% if not plays %}<p>There are no plays to score yet. The next scoring run adds a batch for the latest finished week.</p>
+{% else %}
+{% if wrong %}{{ form.problem('Nothing is saved yet. Scores need to be numbers from 0 to 100: check the marked ' ~ ('play' if wrong|length == 1 else 'plays') ~ '.') }}{% endif %}
+{% if saved %}<p class="note" role="status">Saved. {{ done }} of {{ plays|length }} plays scored for Week {{ week }}.</p>{% endif %}
+{% if weeks|length > 1 %}
+<nav class="batches" aria-label="Week to score">
+{% for s, w in weeks|reverse %}<a href="{{ url_for('editor.review', season=s, week=w) }}"{% if (s, w) == (season, week) %} aria-current="page"{% endif %}>Week {{ w }}{% if s != season %}, {{ s }}{% endif %}</a>
+{% endfor %}</nav>
+{% endif %}
+<h2>Week {{ week }}</h2>
+<p>Each box starts at the program's score. Change the ones you'd score differently and leave the ones you agree with. <b>Save scores</b> records every play on the page, so an unchanged score counts as "I agree". Empty a box to leave that play out.</p>
+<form method="post" action="{{ url_for('editor.review', season=season, week=week) }}">
+<ol class="to-score">
+{% for p in plays %}
+{% set v = values[p.play_key] %}
+<li id="{{ p.play_key }}"{% if p.play_key in wrong %} class="wrong"{% endif %}>
+<div>
+<p class="matchup">{{ ui.matchup(p) }}</p>
+<p class="hint">{{ [p.clock, p|down_distance, p|game_state]|select|join(', ') }}</p>
+<h3>{{ p.description|headline }}</h3>
+<p class="hint">Process {{ '%.1f'|format(p.process_score) }}, Result {{ '%.1f'|format(p.result_score) }}, Execution {{ '%.1f'|format(p.execution_score) }}. Picked because: {{ p.picked_because }}. <a href="{{ url_for('editor.edit', play_key=p.play_key) }}" target="_blank">Write-up and pictures</a></p>
+</div>
+<div class="yours">
+<label class="field-row"><span>Your score</span><input name="score-{{ p.play_key }}" inputmode="decimal" autocomplete="off" value="{{ v.score }}"{% if p.play_key in wrong %} aria-invalid="true"{% endif %}></label>
+<p class="hint">Program: {{ '%.1f'|format(p.play_score) }}</p>
+</div>
+<label class="field-row notes"><span>Notes</span><input name="notes-{{ p.play_key }}" value="{{ v.notes }}" maxlength="1000" autocomplete="off"></label>
+</li>
+{% endfor %}
+</ol>
+<div class="save"><button class="button">Save scores</button><span class="hint">{{ done }} of {{ plays|length }} scored</span></div>
+</form>
+{% if others %}
+<h2>Other plays you scored this week</h2>
+<ul>{% for p in others %}<li><a href="{{ url_for('editor.edit', play_key=p.play_key) }}">{{ p.description|headline }}</a> You: {{ '%.1f'|format(p.my_score) }}, program: {{ '%.1f'|format(p.play_score) }}</li>{% endfor %}</ul>
+{% endif %}
+<h2>Use your scores</h2>
+<p>You've scored {{ total }} play{{ '' if total == 1 else 's' }} in all. Tuning needs at least 10. When you're ready, open <a href="https://github.com/whyelias/nfl-play-scorer/actions/workflows/score.yml">Score plays on GitHub</a>, press <b>Run workflow</b>, tick <b>Tune the weights</b> and run it. It fits the weights to your scores and rescores every week on the site.</p>
+{% endif %}
+{% endblock %}

@@ -24,7 +24,7 @@ python run.py --calls --week 14  # best and worst calls of a week (Process score
 python run.py --variant noftn    # only one of the two outputs (ftn or noftn)
 python run.py --top100           # also a lighter top 100 (text + JSON); top 10 stays the default
 python run.py --web              # the website's files: top 10, worst 10 and top 100 of every finished week
-python run.py --review           # write this week's ~20 plays to hand-score (labels/)
+python run.py --review           # write one week's ~20 plays to hand-score (--web does the latest two)
 python run.py --tune             # fit the weights to your hand scores, save to weights.json
 python run.py --result-only      # Phase 1 scoring only, no model needed
 python run.py --refresh          # force a new download (cached for 12 hours otherwise)
@@ -66,9 +66,11 @@ switch between the two outputs, which are never mixed. How it fits together:
 - **The site** (`web/`) is a small Flask app behind Caddy, which handles HTTPS. Scoring never runs on
   the server.
 
-**Write-ups:** open `writeups/<season>_week<NN>.md` on GitHub, press the pencil, write under a play's
-heading and commit to master. It's on the site within about two minutes. Each scoring run adds headings
-for new top-10 and worst-10 plays from either output and never changes what you wrote.
+**Write-ups and pictures:** log in as the admin and press *Edit* on a play. The page has the write-up, up
+to 4 pictures (such as X-O drawings) and your own score for the play. What you save is live right away
+and is kept in the accounts database, so the nightly backups include it. Visitors see write-ups and
+pictures in the top 10 and worst 10. Write-ups in `writeups/<season>_week<NN>.md` still work, but one
+saved on the site replaces the file's.
 
 **Preview on your own computer:**
 
@@ -151,21 +153,26 @@ sudo systemctl start playscore
 
 ## Hand scoring and tuning the weights
 
-1. `python run.py --review` writes `labels/<season>_week<NN>.csv` with about 20 plays from the
-   week and the program's scores already filled in:
+1. Every scoring run on GitHub adds a batch of about 20 plays for the latest finished weeks
+   (`labels/<season>_week<NN>.csv`), and never changes one that exists:
    - its top 10,
    - 3 from the middle and 3 near the bottom (so tuning learns what makes a play mediocre or bad,
      not only what makes it great),
    - 2 where Process and Result disagree most and 2 where Execution and Result disagree most.
      These are the plays that tell the weights apart; when all three scores agree, any weighting
      gives the same answer.
-2. Open it in Excel or Google Sheets. Change `my_score` (0-100, same scale as `program_score`) on
-   any play you'd score differently; to move a play up or down the list, give it a higher or lower
-   score. Leave the rest as they are: an untouched score counts as "I agree". `notes` is free text.
-   The `picked_because` column says why each play is there.
-3. Save it as CSV and commit it (labels are tracked in git; the file is never overwritten unless
-   you pass `--force-review`).
-4. `python run.py --tune` fits the weights. For each weighting on a 0.05 grid it rescores the
+2. Log in as the admin and open *Score plays* in the menu. Change the scores you disagree with and
+   press *Save scores*. An unchanged score counts as "I agree"; an empty box leaves the play out.
+   You can also score any play in a list with its *Edit* link. Nothing you enter changes the site by
+   itself.
+3. When you want the site to use your scores, open
+   [Score plays](https://github.com/whyelias/nfl-play-scorer/actions/workflows/score.yml) on GitHub,
+   press *Run workflow*, tick *Tune the weights* and run it. It downloads your scores from
+   `/hand-scores.csv` on the site, tunes, rescores every week, and saves the scores
+   (`labels/from_site.csv`) and the new weights (`weights.json`) in the repo. That address is open to
+   anyone, so no password has to be kept on GitHub; your notes aren't in it. The site's address is
+   `SITE_URL` in `.github/workflows/score.yml`.
+4. Tuning (`python run.py --tune`) works like this. For each weighting on a 0.05 grid it rescores the
    season and compares with your scores, then blends the best fit with the starting weights in
    proportion to how many plays you've scored (20 labels move it a sixth of the way, 200 two-thirds),
    because a few dozen plays can't pin three weights down alone. It prints the error against your
@@ -236,11 +243,12 @@ playscore/tune.py        fit the weights to your labels
 playscore/export.py      JSON for the website (detailed top 10 and worst 10, light top 100)
 playscore/website.py     which weeks the site shows, write-up headings
 playscore/db.py          SQLite storage + top-plays queries
-labels/                  your hand scores, one CSV per week
+labels/                  the plays to hand-score, one CSV per week, and your scores from the site
 weights.json             tuned weights per output (absent until you run --tune)
 writeups/                your write-ups, one file per week
 web/                     the website (Flask); field.py draws the plays, static/style.css is the look
 web/accounts/            sign-up, login, profiles, the admin role
+web/editor/              the admin's write-ups, pictures and hand scores
 deploy/                  server setup, updates and backups
 .github/workflows/       scheduled scoring, tests
 run.py                   command-line entry point
