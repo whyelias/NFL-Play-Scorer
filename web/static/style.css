@@ -385,4 +385,6 @@ footer p { max-width: 44rem; margin: 0 auto; }
   .gliding { scroll-behavior: smooth; }
   a, .icon, .button, .game { transition: background-color .15s, border-color .15s, color .15s, filter .15s, scale .15s; }
   .icon:active:not(.off), .button:active { scale: .95; }
+  /* During a fade the new colours must already be in place, or text lags behind its background. */
+  :root:active-view-transition :is(a, .icon, .button, .game) { transition: none; }
 }
