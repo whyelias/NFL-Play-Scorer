@@ -1,4 +1,31 @@
-{% set heading, section = 'Scores', 'scores' %}
-{% extends "page.html" %}
-{% block text %}<p>Game scores aren't here yet. This page will show every matchup week by week: final scores, games still to come, and live scores while games are on.</p>
-<p><a href="/">See this week's plays</a></p>{% endblock %}
+{% set section = 'scores' %}
+{% extends "base.html" %}
+{% block title %}{{ week|week_name }} scores, {{ season }} | Picklescores{% endblock %}
+{% block body_class %}scores{% endblock %}
+{% macro side(g, team, points) %}
+<span class="side{% if g.winner and g.winner != team %} lost-game{% endif %}">{{ ui.logo(team) }}<span class="name">{{ team_names.get(team, team) }}
+{%- if averages[g.game_id] and averages[g.game_id][team] %}<span class="avg">{{ '%.1f'|format(averages[g.game_id][team].play_score) }} average play score</span>{% endif %}</span>
+{%- if points is not none %}<b class="points">{{ points }}</b>{% endif %}</span>
+{%- endmacro %}
+{% block main %}
+{{ ui.week_band('scores_week') }}
+<div class="bar"><div class="wrap">
+<p class="about-list">Pick a game to see how its plays rated.</p>
+{{ ui.data_switch('scores_week', season=season, week=week) }}
+</div></div>
+<div class="wrap">
+{% for day, list in days %}
+<h2 class="day">{{ day }}</h2>
+<ul class="games">
+{% for g in list %}
+<li><a class="game {{ g.state }}" href="{{ url_for('game', season=season, game_id=g.game_id, data=output if output != default_output else none) }}">
+{{ side(g, g.away, g.away_score) }}
+{{ side(g, g.home, g.home_score) }}
+<span class="state">{% if g.state == 'pending' %}<span class="badge">Pending</span> {{ g.time ~ ' ET' if g.time else 'Time to be announced' }}{% else %}{{ g.label }}{% endif %}{% if g.neutral and g.stadium %}, {{ g.stadium }}{% endif %}</span>
+</a></li>
+{% endfor %}
+</ul>
+{% endfor %}
+<p class="after">A team's average play score covers its offense. 50 is an average play this season. <a href="{{ url_for('how_it_works') }}">How play scoring works</a></p>
+</div>
+{% endblock %}

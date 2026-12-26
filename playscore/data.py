@@ -121,5 +121,7 @@ def load_ftn(season: int, max_age_hours: float = 12, force: bool = False):
 def load_schedule(season: int) -> pd.DataFrame:
     """Every scheduled game of one season, played or not."""
     path = _fetch(SCHEDULE_URL, DATA_DIR / "games.parquet", 12, False)
-    df = pd.read_parquet(path, columns=["game_id", "season", "week", "gameday"])
+    df = pd.read_parquet(path, columns=[
+        "game_id", "season", "week", "gameday", "gametime", "away_team", "home_team",
+        "away_score", "home_score", "overtime", "location", "stadium"])
     return df[df["season"] == season].reset_index(drop=True)

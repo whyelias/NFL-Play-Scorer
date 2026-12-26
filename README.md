@@ -23,7 +23,7 @@ python run.py --season-top 25    # best plays of the season so far
 python run.py --calls --week 14  # best and worst calls of a week (Process score)
 python run.py --variant noftn    # only one of the two outputs (ftn or noftn)
 python run.py --top100           # also a lighter top 100 (text + JSON); top 10 stays the default
-python run.py --web              # the website's files: top 10, worst 10 and top 100 of every finished week
+python run.py --web              # the website's files: top 10, worst 10 and top 100 of every finished week, and every game
 python run.py --review           # write one week's ~20 plays to hand-score (--web does the latest two)
 python run.py --tune             # fit the weights to your hand scores, save to weights.json
 python run.py --result-only      # Phase 1 scoring only, no model needed
@@ -57,14 +57,23 @@ writes a detailed worst 10 (`..._worst10.json`).
 The site has a detailed top 10 and worst 10 and a lighter top 100 for every finished week, with a
 switch between the two outputs, which are never mixed. How it fits together:
 
-- **GitHub Actions** (`.github/workflows/score.yml`) scores the season Tuesday to Thursday at 14:17 UTC,
+- **GitHub Actions** (`.github/workflows/score.yml`) scores the season every morning (14:17 UTC, September to February),
   whenever the scoring code or `weights.json` changes on master, and when you press *Run workflow*. It
   publishes the results to the `site-data` branch. The first run trains the models; later runs reuse them.
+- **Final scores** for the Scores tab come from nflverse's schedule. A second, much smaller workflow
+  (`.github/workflows/final-scores.yml`) checks it twice an hour while games are likely and updates only
+  that file on `site-data`. GitHub sometimes starts scheduled runs late.
 - **The server** checks GitHub every two minutes (`deploy/update.sh`) and takes new scores from
   `site-data` and new code and write-ups from `master`. GitHub never logs in to the server, so there
   are no keys to store. If new code doesn't start, it goes back to the previous version.
 - **The site** (`web/`) is a small Flask app behind Caddy, which handles HTTPS. Scoring never runs on
   the server.
+
+**Scores tab:** every week and matchup of the season, including the playoffs once nflverse lists the
+matchups. Games show as *Pending* until kickoff and get their final score when it's in. Each game has its
+own page with both offenses' average scores, the best and worst five plays, and every scored play. A
+game's plays are rated by the next morning; they don't wait for the week to finish as the Top 10 does.
+`playscore/games.py` writes the files.
 
 **Write-ups and pictures:** log in as the admin and press *Edit* on a play. The page has the write-up, up
 to 4 pictures (such as X-O drawings) and your own score for the play. What you save is live right away

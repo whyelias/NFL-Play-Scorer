@@ -210,6 +210,41 @@ details li { margin: .375rem 0; }
   .score .admin span { font-size: .9375rem; }
 }
 
+/* Scores tab */
+.weeks a { padding: 0 .625rem; border-radius: 1.375rem; }
+.band .long-name { font-size: clamp(1.625rem, 6vw, 3.25rem); }
+.about-list { margin: .75rem 0; color: var(--muted); }
+.day { font-size: 1.375rem; margin: 2rem 0 .75rem; }
+.games { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(26rem, 100%), 1fr)); gap: 1rem; }
+.game { display: grid; gap: .75rem; height: 100%; padding: 1rem 1.25rem; border: 1px solid var(--line); border-radius: .5rem; color: inherit; text-decoration: none; }
+.game:hover { border-color: var(--fill); background: var(--soft); }
+.side { display: flex; align-items: center; gap: .75rem; }
+.side .name { flex: 1; font-weight: 700; line-height: 1.3; }
+.points { font-size: 1.75rem; line-height: 1; font-weight: 850; font-variant-numeric: tabular-nums; }
+.lost-game .points, .lost-game .name { font-weight: 500; }
+.avg { display: block; color: var(--muted); font-size: .875rem; font-weight: 500; }
+.game .state { color: var(--muted); font-size: .9375rem; align-self: end; border-top: 1px solid var(--line); padding-top: .625rem; }
+.back { color: inherit; font-weight: 600; display: inline-block; padding: .25rem 0; }
+.scoreboard { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 2rem; margin: 1rem 0; }
+.scoreboard .side { gap: 1rem; justify-content: flex-end; } .scoreboard .side .name { flex: 0 1 auto; } .scoreboard .side:first-child { flex-direction: row; text-align: right; } .scoreboard .side:last-child { flex-direction: row-reverse; text-align: left; }
+.scoreboard .logo { width: 4.5rem; height: 4.5rem; background: #fff; padding: .5rem; }
+.scoreboard .name { font-size: 1.375rem; } .scoreboard .points { font-size: clamp(2.5rem, 7vw, 4rem); font-stretch: 112%; }
+.scoreboard .state { margin: 0; font-weight: 700; color: var(--lime); }
+.where { margin: 0; }
+.versus, #best, #worst, #every { margin-top: 2.25rem; scroll-margin-top: 1rem; }
+.versus h2, #best h2, #worst h2, #every h2 { font-size: 1.625rem; } #every h3 { font-size: 1.125rem; margin: 1.5rem 0 .5rem; }
+.versus table { width: 100%; max-width: 46rem; margin: 1rem 0 .5rem; border-collapse: collapse; table-layout: fixed; font-variant-numeric: tabular-nums; }
+.versus th, .versus td { padding: .5rem 0; text-align: left; } .versus tr > :first-child { text-align: right; }
+.versus th:nth-child(2) { width: 8.5rem; text-align: center; font-weight: 600; } .versus thead th:nth-child(2) { color: var(--muted); font-weight: 500; }
+.versus thead .logo { display: inline-grid; vertical-align: middle; margin-right: .5rem; }
+.versus td { font-weight: 700; } .versus .main td { font-size: 1.75rem; font-weight: 850; line-height: 1.2; }
+.versus td svg { display: block; width: 100%; height: .375rem; border-radius: 1rem; margin-top: .25rem; }
+@media (max-width: 52rem) {
+  .scoreboard { gap: .75rem; align-items: start; } .scoreboard .side, .scoreboard .side:first-child, .scoreboard .side:last-child { flex-direction: column; justify-content: flex-start; text-align: center; gap: .5rem; }
+  .scoreboard .name { font-size: 1rem; } .scoreboard .logo { width: 3.5rem; height: 3.5rem; } .scoreboard .state { align-self: center; max-width: 6rem; }
+  .versus th:nth-child(2) { width: 6.5rem; }
+}
+
 footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .875rem; margin-top: 2rem; padding: 1.5rem 1.25rem 2.5rem; text-align: center; }
 footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem 1.5rem; margin-bottom: .75rem; }
 footer nav a { padding: .5rem 0; font-size: 1rem; font-weight: 600; }

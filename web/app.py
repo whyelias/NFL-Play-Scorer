@@ -12,7 +12,7 @@ from pathlib import Path
 from flask import Flask, abort, redirect, render_template, request, url_for
 from werkzeug.middleware.proxy_fix import ProxyFix
 
-from web import accounts, content, editor, field, playtext, teams
+from web import accounts, content, editor, field, games, playtext, teams
 from web.accounts.settings import from_env
 from web.content import DEFAULT_OUTPUT, LISTS, OUTPUTS
 
@@ -47,8 +47,10 @@ def create_app(data_dir=None, writeups_dir=None, account_settings=None, labels_d
     labels = Path(labels_dir or os.environ.get("PLAYSCORE_LABELS") or ROOT / "labels")
     logos = {p.stem for p in Path(app.static_folder, "logos").glob("*.png")}
     app.jinja_env.filters.update(down_distance=down_distance, game_state=game_state,
-                                 headline=playtext.headline, field=field.drawing)
-    app.jinja_env.globals.update(team_names=teams.NAMES, logos=logos)
+                                 headline=playtext.headline, field=field.drawing,
+                                 week_name=games.week_name, week_short=games.week_short)
+    app.jinja_env.globals.update(team_names=teams.NAMES, logos=logos, outputs=OUTPUTS,
+                                 default_output=DEFAULT_OUTPUT)
 
     account_settings = account_settings or from_env(app.debug)
     app.jinja_env.globals["accounts_on"] = account_settings is not None
@@ -73,7 +75,7 @@ def create_app(data_dir=None, writeups_dir=None, account_settings=None, labels_d
         saved = editor.saved_for_week(season, week) if account_settings else {}
         return render_template(
             template, season=season, week=week, weeks=sorted(available[season]), output=output,
-            outputs=OUTPUTS, default_output=DEFAULT_OUTPUT, lists=LISTS, list_name=name, page=page,
+            lists=LISTS, list_name=name, page=page,
             # Scored in this output, but this list isn't out yet: a new list starts
             # to appear at the next scoring run.
             scored=page or content.plays(data, output, season, week, "top10"),
@@ -93,6 +95,46 @@ def create_app(data_dir=None, writeups_dir=None, account_settings=None, labels_d
     def top100(season, week):
         return week_page("top100.html", "top100", season, week)
 
+    @app.get("/scores")
+    def scores():
+        found = content.schedule(data)
+        if not found:
+            return render_template("scores_empty.html")
+        season, schedule = found
+        return redirect(url_for("scores_week", season=season, week=games.current_week(schedule)))
+
+    def season_games(season: int) -> tuple[str, list[dict]]:
+        output = request.args.get("data", DEFAULT_OUTPUT)
+        found = content.schedule(data, season)
+        if output not in OUTPUTS or not found:
+            abort(404)
+        return output, found[1]
+
+    @app.get("/scores/<int:season>/week/<int:week>")
+    def scores_week(season, week):
+        output, schedule = season_games(season)
+        weeks = sorted({g["week"] for g in schedule})
+        if week not in weeks:
+            abort(404)
+        return render_template("scores.html", season=season, week=week, weeks=weeks, output=output,
+                               days=games.by_day(schedule, week),
+                               averages=content.game_averages(data, output, season))
+
+    @app.get("/scores/<int:season>/<game_id>")
+    def game(season, game_id):
+        output, schedule = season_games(season)
+        found = next((g for g in schedule if g["game_id"] == game_id), None)
+        if not found:
+            abort(404)
+        plays = content.game_plays(data, output, game_id)
+        best, worst = games.best_and_worst(plays)
+        return render_template(
+            "game.html", season=season, week=found["week"], output=output, game=games.with_state(found),
+            day=games.day_name(found["date"]), periods=games.periods(plays), best=best, worst=worst,
+            averages=content.game_averages(data, output, season).get(game_id, {}),
+            # Rated in this output, or only in the one that covers every game?
+            rated=bool(plays) or bool(content.game_plays(data, DEFAULT_OUTPUT, game_id)))
+
     @app.get("/how-it-works")
     def how_it_works():
         available = content.weeks(data)
@@ -104,7 +146,7 @@ def create_app(data_dir=None, writeups_dir=None, account_settings=None, labels_d
         return render_template("how_it_works.html", weights=weights)
 
     for path, endpoint in (("/about", "about"), ("/contact", "contact"),
-                           ("/forum", "forum"), ("/scores", "scores")):
+                           ("/forum", "forum")):
         app.add_url_rule(path, endpoint, lambda t=f"{endpoint}.html": render_template(t))
 
     @app.get("/healthz")

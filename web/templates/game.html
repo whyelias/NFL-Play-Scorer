@@ -1,0 +1,62 @@
+{% set section = 'scores' %}
+{% extends "base.html" %}
+{% set data = output if output != default_output else none %}
+{% block title %}{{ team_names[game.away] }} at {{ team_names[game.home] }}, {{ week|week_name }}, {{ season }} | Picklescores{% endblock %}
+{% macro side(team, points) %}
+<div class="side{% if game.winner and game.winner != team %} lost-game{% endif %}">{{ ui.logo(team) }}<span class="name">{{ team_names.get(team, team) }}</span>
+{%- if points is not none %}<b class="points">{{ points }}</b>{% endif %}</div>
+{%- endmacro %}
+{% macro bar(value, flip) %}
+<svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="6"/><rect class="fill" x="{{ 100 - value if flip else 0 }}" width="{{ value }}" height="6"/></svg>
+{%- endmacro %}
+{% block main %}
+<div class="band"><div class="wrap">
+<a class="back" href="{{ url_for('scores_week', season=season, week=week, data=data) }}">{{ week|week_name }} scores</a>
+<h1 class="sr">{{ team_names[game.away] }} at {{ team_names[game.home] }}</h1>
+<div class="scoreboard">
+{{ side(game.away, game.away_score) }}
+<p class="state">{{ game.label }}</p>
+{{ side(game.home, game.home_score) }}
+</div>
+<p class="where">{{ [day, game.time ~ ' ET' if game.time else ('time to be announced' if game.state == 'pending' else ''), game.stadium]|select|join(', ') }}</p>
+</div></div>
+{% if rated %}
+<div class="bar"><div class="wrap">
+<nav class="lists" aria-label="On this page">{% if best %}<a href="#best">Best</a><a href="#worst">Worst</a><a href="#every">Every play</a>{% endif %}</nav>
+{{ ui.data_switch('game', season=season, game_id=game.game_id) }}
+</div></div>
+{% endif %}
+<div class="wrap">
+{% if best %}
+{% set away, home = averages[game.away], averages[game.home] %}
+{% if away and home %}
+<section class="versus" aria-labelledby="versus">
+<h2 id="versus">How the offenses rated</h2>
+<table>
+<thead><tr><th scope="col">{{ ui.logo(game.away) }}{{ game.away }}</th><th scope="col">Average of</th><th scope="col">{{ ui.logo(game.home) }}{{ game.home }}</th></tr></thead>
+<tbody>
+{% for key, name in (('play_score', 'Play score'), ('process_score', 'Process'), ('result_score', 'Result'), ('execution_score', 'Execution')) %}
+<tr{% if loop.first %} class="main"{% endif %}><td>{{ '%.1f'|format(away[key]) }}{{ bar(away[key], true) }}</td><th scope="row">{{ name }}</th><td>{{ '%.1f'|format(home[key]) }}{{ bar(home[key], false) }}</td></tr>
+{% endfor %}
+</tbody></table>
+<p class="hint">From {{ away.plays }} {{ game.away }} plays and {{ home.plays }} {{ game.home }} plays. 50 is an average play this season.</p>
+</section>
+{% endif %}
+<section id="best"><h2>Best plays</h2>{{ ui.long_table(best, one_game=true) }}</section>
+<section id="worst"><h2>Worst plays</h2>{{ ui.long_table(worst, one_game=true) }}</section>
+<section id="every"><h2>Every play</h2>
+{% for name, plays in periods %}
+<h3>{{ name }}</h3>
+{{ ui.long_table(plays, one_game=true) }}
+{% endfor %}
+</section>
+<p class="after">Rank is the play's place in this game. Kneels, spikes, special teams and plays decided by a penalty aren't scored. <a href="{{ url_for('how_it_works') }}">How play scoring works</a></p>
+{% elif rated %}
+<p class="note">This game isn't scored with FTN data yet. FTN's charting usually arrives a few days after the games. <a href="{{ url_for('game', season=season, game_id=game.game_id) }}">See the game without FTN</a>.</p>
+{% elif game.state == 'pending' %}
+<p class="note">This game hasn't been played yet. Its score appears here after it ends, and its play ratings by the next day.</p>
+{% else %}
+<p class="note">The plays from this game haven't been rated yet. Ratings usually arrive by the day after the game.</p>
+{% endif %}
+</div>
+{% endblock %}
