@@ -79,7 +79,7 @@ def test_pages(site):
     assert "Final, overtime" in week and "60.0 average play score" in week and "Monday, December 21" in week
     assert "Pending" in client.get("/scores/2026/week/17").text
     assert "Time to be announced" in client.get("/scores/2026/week/18").text
-    assert "Wild Card" in client.get("/scores/2026/week/19").text
+    assert client.get("/scores/2026/week/19").headers["Location"] == "/scores/2026/playoffs?view=list"
     game = client.get("/scores/2026/2026_15_KC_CIN").text
     assert "Best plays" in game and "Overtime</h3>" in game and "a &lt;play&gt;" in game
     assert "scored with FTN data yet" in client.get("/scores/2026/2026_15_KC_CIN?data=with_ftn").text

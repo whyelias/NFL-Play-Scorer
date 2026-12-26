@@ -25,6 +25,10 @@ def day_name(day: str | None) -> str:
     return f"{d:%A, %B} {d.day}"
 
 
+def short_date(day: str | None) -> str:
+    return f"{(d := date.fromisoformat(day)):%b} {d.day}" if day else ""
+
+
 def current_week(schedule: list[dict], now: datetime | None = None) -> int:
     now = now or datetime.now(timezone.utc)
     opened = [g["week"] for g in schedule

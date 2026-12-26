@@ -1,0 +1,60 @@
+{% set section = 'scores' %}
+{% extends "base.html" %}
+{% set data = output if output != default_output else none %}
+{% block title %}Playoff {{ view }}, {{ season }} season | Picklescores{% endblock %}
+{% block body_class %}scores{% endblock %}
+{% macro entry(side, game) %}
+<span class="entry{% if game and game.winner == side.team %} won{% endif %}">
+{%- if side %}<span class="seed">{% if side.seed %}<span class="sr">Seed </span>{{ side.seed }}{% endif %}</span>{{ ui.logo(side.team) }}<span>{{ side.team }}</span>{% if side.score is not none %}<b>{{ side.score }}</b>{% endif %}
+{% else %}<span class="tbd">To be decided</span>{% endif %}</span>
+{%- endmacro %}
+{% macro match(m) %}
+{% if m.kind == 'game' %}
+{% set g = m.game %}
+<a class="match" href="{{ url_for('game', season=season, game_id=g.game_id, data=data) }}">{% for side in m.sides %}{{ entry(side, g) }}{% endfor %}
+<span class="info">{% if g.state == 'final' %}{{ g.label }}{% elif g.state == 'started' %}Score not in yet{% else %}{{ g.date|short_date }}{% if g.time %}, {{ g.time }}{% else %}, time to be announced{% endif %}{% endif %}</span></a>
+{% elif m.kind == 'bye' %}
+<div class="match bye">{{ entry(m.sides[0]) }}<span class="info">Top seed, first-round bye</span></div>
+{% else %}
+<div class="match open">{% for side in m.sides %}{{ entry(side) }}{% endfor %}</div>
+{% endif %}
+{% endmacro %}
+{% block main %}
+{{ ui.week_band('scores_week', playoffs=url_for('playoffs', season=season, data=data)) }}
+<div class="bar"><div class="wrap">
+<nav class="lists" aria-label="View">
+{% for key, name in (('bracket', 'Bracket'), ('list', 'List')) %}<a href="{{ url_for('playoffs', season=season, view=key if key == 'list' else none, data=data) }}"{% if key == view %} aria-current="page"{% endif %}>{{ name }}</a>
+{% endfor %}</nav>
+{% if view == 'list' %}{{ ui.data_switch('playoffs', season=season, view='list') }}{% endif %}
+</div></div>
+<div class="wrap">
+{% if view == 'bracket' %}
+<div class="bracket">
+{% for c in bracket.conferences %}
+<section class="conference {{ c.name|lower }}" aria-labelledby="{{ c.name }}"><h2 id="{{ c.name }}">{{ c.name }}</h2>
+<div class="rounds">
+{% for name in ('Wild Card', 'Divisional', 'Championship') %}
+{% set matches = c.rounds[loop.index0] %}
+<div class="round{% if loop.index == 2 or (loop.first and c.linked) %} joined{% endif %}"><h3>{{ name }}</h3>
+<ol>{% for m in matches %}<li class="slot">{{ match(m) }}</li>{% endfor %}</ol></div>
+{% endfor %}
+</div></section>
+{% if loop.first %}
+{% set final = bracket.final %}
+<section class="title-game{% if final.kind == 'open' %} undecided{% endif %}" aria-labelledby="final"><h2 id="final">Super Bowl</h2>
+<div class="slot">{% if final.kind == 'game' and final.game.winner %}<p class="champion">{{ ui.logo(final.game.winner) }}<span>{{ team_names[final.game.winner] }}</span><span>Champions</span></p>{% endif %}
+{{ match(final) }}</div></section>
+{% endif %}
+{% endfor %}
+</div>
+<p class="after">{% if bracket.conferences|selectattr('linked')|list|length < 2 %}Matchups fill in as the league sets them. The top seed plays the lowest seed left after the Wild Card round, so the lines between those rounds appear once it's over. {% endif %}Pick a game to see how its plays rated. Small numbers are seeds, and times are Eastern.</p>
+{% else %}
+{% for name, days in rounds %}
+<section><h2 class="round-title">{{ name }}</h2>
+{% if days %}{{ ui.game_days(days, tag='h3') }}{% else %}<p class="note">Matchups to be decided.</p>{% endif %}
+</section>
+{% endfor %}
+<p class="after">A team's average play score covers its offense. 50 is an average play this season. <a href="{{ url_for('how_it_works') }}">How play scoring works</a></p>
+{% endif %}
+</div>
+{% endblock %}
