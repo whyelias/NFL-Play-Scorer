@@ -12,9 +12,10 @@ from pathlib import Path
 from flask import Flask, abort, redirect, render_template, request, url_for
 from werkzeug.middleware.proxy_fix import ProxyFix
 
-from web import accounts, content, editor, field, forum, games, playtext, teams
+from web import accounts, content, editor, field, games, playtext, teams
 from web.accounts.settings import from_env
 from web.content import DEFAULT_OUTPUT, LISTS, OUTPUTS
+from web.forum import register as register_forum
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -57,7 +58,7 @@ def create_app(data_dir=None, writeups_dir=None, account_settings=None, labels_d
     if account_settings:
         accounts.register(app, account_settings)
         editor.register(app, data, notes, labels)  # needs to know who the admin is
-        forum.register(app)
+        register_forum(app)
 
     @app.get("/")
     def home():
