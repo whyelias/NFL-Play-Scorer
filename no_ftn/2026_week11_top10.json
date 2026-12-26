@@ -1,0 +1,437 @@
+{
+ "season": 2026,
+ "week": 11,
+ "output": "no_ftn",
+ "weeks_covered": [
+  1,
+  16
+ ],
+ "weights": {
+  "process": 0.45,
+  "result": 0.35,
+  "execution": 0.2
+ },
+ "generated": "2026-12-26T14:22:04+00:00",
+ "plays": [
+  {
+   "rank": 1,
+   "play_key": "2026_11_CIN_WAS_1583",
+   "week": 11,
+   "team": "CIN",
+   "opponent": "WAS",
+   "clock": "Q2 2:00",
+   "down": 2,
+   "distance": 7,
+   "yardline_100": 31.0,
+   "score_diff": 3,
+   "outcome": "touchdown",
+   "description": "(2:00) (Shotgun) 9-J.Burrow pass deep left to 5-T.Higgins for 31 yards, TOUCHDOWN.",
+   "play_score": 100.0,
+   "process_score": 99.5,
+   "result_score": 99.6,
+   "execution_score": 99.3,
+   "game_id": "2026_11_CIN_WAS",
+   "play_id": 1583,
+   "win_prob_before": 0.622,
+   "result": {
+    "epa": 3.582,
+    "wpa": 0.126,
+    "yards": 31.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.055,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.314
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.291,
+    "over_expected_epa": 3.291,
+    "completion_prob": 0.278,
+    "air_yards": 31.0
+   }
+  },
+  {
+   "rank": 2,
+   "play_key": "2026_11_CIN_WAS_1227",
+   "week": 11,
+   "team": "CIN",
+   "opponent": "WAS",
+   "clock": "Q2 8:34",
+   "down": 4,
+   "distance": 2,
+   "yardline_100": 37.0,
+   "score_diff": 0,
+   "outcome": null,
+   "description": "(8:34) (Shotgun) 9-J.Burrow pass short middle to 88-M.Gesicki to WAS 26 for 11 yards (52-S.Styles).",
+   "play_score": 99.9,
+   "process_score": 98.9,
+   "result_score": 98.4,
+   "execution_score": 94.8,
+   "game_id": "2026_11_CIN_WAS",
+   "play_id": 1227,
+   "win_prob_before": 0.461,
+   "result": {
+    "epa": 2.227,
+    "wpa": 0.104,
+    "yards": 11.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.08,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.143
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.661,
+    "over_expected_epa": 1.566,
+    "completion_prob": 0.683,
+    "air_yards": 11.0
+   }
+  },
+  {
+   "rank": 3,
+   "play_key": "2026_11_JAX_NYG_1132",
+   "week": 11,
+   "team": "NYG",
+   "opponent": "JAX",
+   "clock": "Q1 2:09",
+   "down": 4,
+   "distance": 1,
+   "yardline_100": 1.0,
+   "score_diff": 0,
+   "outcome": "touchdown",
+   "description": "(2:09) 19-J.Winston up the middle for 1 yard, TOUCHDOWN. Penalty on JAX-47-D.Gardeck, Defensive Offside, declined.",
+   "play_score": 99.8,
+   "process_score": 98.1,
+   "result_score": 96.8,
+   "execution_score": 95.2,
+   "game_id": "2026_11_JAX_NYG",
+   "play_id": 1132,
+   "win_prob_before": 0.676,
+   "result": {
+    "epa": 1.796,
+    "wpa": 0.076,
+    "yards": 1.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "under center",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": 0.04,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": 0.064
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": 0.165,
+    "over_expected_epa": 1.632,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 4,
+   "play_key": "2026_11_TEN_DAL_339",
+   "week": 11,
+   "team": "DAL",
+   "opponent": "TEN",
+   "clock": "Q1 9:31",
+   "down": 4,
+   "distance": 2,
+   "yardline_100": 4.0,
+   "score_diff": 0,
+   "outcome": null,
+   "description": "(9:31) (Shotgun) 4-D.Prescott scrambles up the middle to TEN 2 for 2 yards (90-S.Thomas; 91-J.Franklin-Myers). Tennessee challenged the first down ruling, and the play was Upheld. The ruling on the field stands. (Timeout #1.)",
+   "play_score": 99.8,
+   "process_score": 95.9,
+   "result_score": 98.0,
+   "execution_score": 97.9,
+   "game_id": "2026_11_TEN_DAL",
+   "play_id": 339,
+   "win_prob_before": 0.633,
+   "result": {
+    "epa": 2.695,
+    "wpa": 0.073,
+    "yards": 2.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.041,
+    "key_player_role": "qb_no_target",
+    "key_player_fit_epa": 0.0
+   },
+   "execution": {
+    "kind": "dropback",
+    "expected_epa": 0.372,
+    "over_expected_epa": 2.323,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 5,
+   "play_key": "2026_11_CIN_WAS_3848",
+   "week": 11,
+   "team": "CIN",
+   "opponent": "WAS",
+   "clock": "Q4 2:00",
+   "down": 1,
+   "distance": 10,
+   "yardline_100": 65.0,
+   "score_diff": -2,
+   "outcome": null,
+   "description": "(2:00) (Shotgun) 9-J.Burrow pass deep right to 88-M.Gesicki to WAS 33 for 32 yards (39-J.Reaves).",
+   "play_score": 99.7,
+   "process_score": 98.8,
+   "result_score": 96.9,
+   "execution_score": 90.9,
+   "game_id": "2026_11_CIN_WAS",
+   "play_id": 3848,
+   "win_prob_before": 0.356,
+   "result": {
+    "epa": 1.448,
+    "wpa": 0.168,
+    "yards": 32.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.077,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.143
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.314,
+    "over_expected_epa": 1.134,
+    "completion_prob": 0.451,
+    "air_yards": 23.0
+   }
+  },
+  {
+   "rank": 6,
+   "play_key": "2026_11_BAL_CAR_1799",
+   "week": 11,
+   "team": "CAR",
+   "opponent": "BAL",
+   "clock": "Q2 5:13",
+   "down": 2,
+   "distance": 7,
+   "yardline_100": 7.0,
+   "score_diff": -5,
+   "outcome": "touchdown",
+   "description": "(5:13) (No Huddle, Shotgun) 9-B.Young pass short middle to 4-T.McMillan for 7 yards, TOUCHDOWN [65-D.Olajiga].",
+   "play_score": 99.5,
+   "process_score": 92.4,
+   "result_score": 98.0,
+   "execution_score": 97.4,
+   "game_id": "2026_11_BAL_CAR",
+   "play_id": 1799,
+   "win_prob_before": 0.517,
+   "result": {
+    "epa": 1.969,
+    "wpa": 0.105,
+    "yards": 7.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.028,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.141
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": -0.193,
+    "over_expected_epa": 2.162,
+    "completion_prob": 0.339,
+    "air_yards": 7.0
+   }
+  },
+  {
+   "rank": 7,
+   "play_key": "2026_11_IND_HOU_834",
+   "week": 11,
+   "team": "HOU",
+   "opponent": "IND",
+   "clock": "Q1 2:21",
+   "down": 1,
+   "distance": 10,
+   "yardline_100": 42.0,
+   "score_diff": -3,
+   "outcome": "touchdown",
+   "description": "(2:21) 57-B.Fisher reported in as eligible. 7-C.Stroud pass deep right to 12-N.Collins for 42 yards, TOUCHDOWN.",
+   "play_score": 99.5,
+   "process_score": 91.4,
+   "result_score": 98.8,
+   "execution_score": 98.5,
+   "game_id": "2026_11_IND_HOU",
+   "play_id": 834,
+   "win_prob_before": 0.595,
+   "result": {
+    "epa": 3.065,
+    "wpa": 0.088,
+    "yards": 42.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "under center",
+    "box": null,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.018,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.184
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.474,
+    "over_expected_epa": 2.591,
+    "completion_prob": 0.304,
+    "air_yards": 42.0
+   }
+  },
+  {
+   "rank": 8,
+   "play_key": "2026_11_IND_HOU_1357",
+   "week": 11,
+   "team": "HOU",
+   "opponent": "IND",
+   "clock": "Q2 7:43",
+   "down": 3,
+   "distance": 2,
+   "yardline_100": 24.0,
+   "score_diff": 4,
+   "outcome": "touchdown",
+   "description": "(7:43) (Shotgun) 7-C.Stroud pass deep middle to 14-K.Boutte for 24 yards, TOUCHDOWN.",
+   "play_score": 99.5,
+   "process_score": 95.7,
+   "result_score": 94.1,
+   "execution_score": 97.1,
+   "game_id": "2026_11_IND_HOU",
+   "play_id": 1357,
+   "win_prob_before": 0.803,
+   "result": {
+    "epa": 2.702,
+    "wpa": 0.035,
+    "yards": 24.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.033,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.176
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.649,
+    "over_expected_epa": 2.053,
+    "completion_prob": 0.453,
+    "air_yards": 24.0
+   }
+  },
+  {
+   "rank": 9,
+   "play_key": "2026_11_NYJ_LAC_910",
+   "week": 11,
+   "team": "NYJ",
+   "opponent": "LAC",
+   "clock": "Q2 13:39",
+   "down": 2,
+   "distance": 7,
+   "yardline_100": 7.0,
+   "score_diff": 0,
+   "outcome": "touchdown",
+   "description": "(13:39) (Shotgun) 7-G.Smith pass short right to 20-B.Hall for 7 yards, TOUCHDOWN.",
+   "play_score": 99.5,
+   "process_score": 97.6,
+   "result_score": 92.9,
+   "execution_score": 94.4,
+   "game_id": "2026_11_NYJ_LAC",
+   "play_id": 910,
+   "win_prob_before": 0.579,
+   "result": {
+    "epa": 1.842,
+    "wpa": 0.036,
+    "yards": 7.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.065,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.13
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.336,
+    "over_expected_epa": 1.506,
+    "completion_prob": 0.621,
+    "air_yards": 6.0
+   }
+  },
+  {
+   "rank": 10,
+   "play_key": "2026_11_JAX_NYG_1864",
+   "week": 11,
+   "team": "NYG",
+   "opponent": "JAX",
+   "clock": "Q2 7:31",
+   "down": 4,
+   "distance": 1,
+   "yardline_100": 25.0,
+   "score_diff": 4,
+   "outcome": null,
+   "description": "(7:31) 19-J.Winston left tackle to JAX 22 for 3 yards (6-A.Johnson).",
+   "play_score": 99.4,
+   "process_score": 98.8,
+   "result_score": 91.2,
+   "execution_score": 93.0,
+   "game_id": "2026_11_JAX_NYG",
+   "play_id": 1864,
+   "win_prob_before": 0.77,
+   "result": {
+    "epa": 1.298,
+    "wpa": 0.04,
+    "yards": 3.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "under center",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": 0.046,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": 0.064
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": -0.035,
+    "over_expected_epa": 1.334,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  }
+ ]
+}

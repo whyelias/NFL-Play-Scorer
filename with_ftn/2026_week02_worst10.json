@@ -1,0 +1,437 @@
+{
+ "season": 2026,
+ "week": 2,
+ "output": "with_ftn",
+ "weeks_covered": [
+  1,
+  15
+ ],
+ "weights": {
+  "process": 0.45,
+  "result": 0.35,
+  "execution": 0.2
+ },
+ "generated": "2026-12-26T14:21:57+00:00",
+ "plays": [
+  {
+   "rank": 1,
+   "play_key": "2026_02_CLE_TB_671",
+   "week": 2,
+   "team": "TB",
+   "opponent": "CLE",
+   "clock": "Q1 4:09",
+   "down": 3,
+   "distance": 4,
+   "yardline_100": 27.0,
+   "score_diff": 0,
+   "outcome": null,
+   "description": "(4:09) (Shotgun) 6-B.Mayfield pass incomplete short middle to 1-K.Gainwell.",
+   "play_score": 0.2,
+   "process_score": 4.0,
+   "result_score": 3.9,
+   "execution_score": 2.7,
+   "game_id": "2026_02_CLE_TB",
+   "play_id": 671,
+   "win_prob_before": 0.683,
+   "result": {
+    "epa": -1.519,
+    "wpa": -0.04,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": 5.0,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.047,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.0
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.413,
+    "over_expected_epa": -1.931,
+    "completion_prob": 0.739,
+    "air_yards": 5.0
+   }
+  },
+  {
+   "rank": 2,
+   "play_key": "2026_02_CLE_TB_944",
+   "week": 2,
+   "team": "TB",
+   "opponent": "CLE",
+   "clock": "Q1 1:19",
+   "down": 1,
+   "distance": 10,
+   "yardline_100": 64.0,
+   "score_diff": 3,
+   "outcome": "interception",
+   "description": "(1:19) 6-B.Mayfield pass deep left intended for 17-T.Hurst INTERCEPTED by 26-M.Harden at CLE 47. 26-M.Harden to TB 28 for 25 yards (17-T.Hurst).",
+   "play_score": 0.2,
+   "process_score": 7.4,
+   "result_score": 0.1,
+   "execution_score": 0.2,
+   "game_id": "2026_02_CLE_TB",
+   "play_id": 944,
+   "win_prob_before": 0.741,
+   "result": {
+    "epa": -4.677,
+    "wpa": -0.2,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "under center",
+    "box": 6.0,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.045,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.03
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.478,
+    "over_expected_epa": -5.155,
+    "completion_prob": 0.604,
+    "air_yards": 17.0
+   }
+  },
+  {
+   "rank": 3,
+   "play_key": "2026_02_GB_NYJ_3373",
+   "week": 2,
+   "team": "GB",
+   "opponent": "NYJ",
+   "clock": "Q4 12:35",
+   "down": 1,
+   "distance": 10,
+   "yardline_100": 86.0,
+   "score_diff": -7,
+   "outcome": "fumble lost",
+   "description": "(12:35) 32-M.Lloyd left tackle to GB 16 for 2 yards (52-K.Enagbare; 56-D.Davis). FUMBLES (52-K.Enagbare), touched at GB 17, RECOVERED by NYJ-97-H.Phillips at GB 18.",
+   "play_score": 0.2,
+   "process_score": 6.9,
+   "result_score": 1.1,
+   "execution_score": 0.8,
+   "game_id": "2026_02_GB_NYJ",
+   "play_id": 3373,
+   "win_prob_before": 0.159,
+   "result": {
+    "epa": -3.894,
+    "wpa": -0.076,
+    "yards": 2.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "under center",
+    "box": 6.0,
+    "matchup_favours": "pass",
+    "call_edge_epa": -0.025,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": -0.035
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": 0.015,
+    "over_expected_epa": -3.909,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 4,
+   "play_key": "2026_02_WAS_DAL_2756",
+   "week": 2,
+   "team": "WAS",
+   "opponent": "DAL",
+   "clock": "Q3 7:15",
+   "down": 1,
+   "distance": 10,
+   "yardline_100": 76.0,
+   "score_diff": -7,
+   "outcome": "fumble lost",
+   "description": "(7:15) 8-M.Mariota pass short left to 6-D.Brown to WAS 18 for -6 yards (55-J.Barham). FUMBLES (55-J.Barham), RECOVERED by DAL-53-D.Winters at WAS 18. 53-D.Winters ran ob at WAS 13 for 5 yards.",
+   "play_score": 0.2,
+   "process_score": 5.8,
+   "result_score": 0.4,
+   "execution_score": 0.4,
+   "game_id": "2026_02_WAS_DAL",
+   "play_id": 2756,
+   "win_prob_before": 0.234,
+   "result": {
+    "epa": -4.528,
+    "wpa": -0.126,
+    "yards": -6.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "under center",
+    "box": 6.0,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.025,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": -0.027
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.052,
+    "over_expected_epa": -4.58,
+    "completion_prob": 0.888,
+    "air_yards": -6.0
+   }
+  },
+  {
+   "rank": 5,
+   "play_key": "2026_02_LV_LAC_3226",
+   "week": 2,
+   "team": "LAC",
+   "opponent": "LV",
+   "clock": "Q4 12:26",
+   "down": 1,
+   "distance": 10,
+   "yardline_100": 90.0,
+   "score_diff": -3,
+   "outcome": "sack",
+   "description": "(12:26) 10-J.Herbert sacked at LAC 2 for -8 yards (5-E.Stokes). FUMBLES (5-E.Stokes), ball out of bounds at LAC 10.",
+   "play_score": 0.3,
+   "process_score": 3.6,
+   "result_score": 3.8,
+   "execution_score": 7.3,
+   "game_id": "2026_02_LV_LAC",
+   "play_id": 3226,
+   "win_prob_before": 0.397,
+   "result": {
+    "epa": -1.211,
+    "wpa": -0.053,
+    "yards": -8.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "under center",
+    "box": 7.0,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.049,
+    "key_player_role": "qb_no_target",
+    "key_player_fit_epa": -0.498
+   },
+   "execution": {
+    "kind": "dropback",
+    "expected_epa": 0.077,
+    "over_expected_epa": -1.288,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 6,
+   "play_key": "2026_02_LV_LAC_3502",
+   "week": 2,
+   "team": "LV",
+   "opponent": "LAC",
+   "clock": "Q4 6:59",
+   "down": 3,
+   "distance": 1,
+   "yardline_100": 74.0,
+   "score_diff": 3,
+   "outcome": null,
+   "description": "(6:59) 8-K.Cousins pass incomplete short middle to 2-A.Jeanty [52-K.Mack].",
+   "play_score": 0.3,
+   "process_score": 2.9,
+   "result_score": 2.3,
+   "execution_score": 9.2,
+   "game_id": "2026_02_LV_LAC",
+   "play_id": 3502,
+   "win_prob_before": 0.728,
+   "result": {
+    "epa": -1.429,
+    "wpa": -0.068,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "under center",
+    "box": 7.0,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.101,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.016
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": -0.265,
+    "over_expected_epa": -1.163,
+    "completion_prob": 0.573,
+    "air_yards": 1.0
+   }
+  },
+  {
+   "rank": 7,
+   "play_key": "2026_02_CLE_TB_3449",
+   "week": 2,
+   "team": "TB",
+   "opponent": "CLE",
+   "clock": "Q4 10:08",
+   "down": 3,
+   "distance": 2,
+   "yardline_100": 13.0,
+   "score_diff": 0,
+   "outcome": null,
+   "description": "(10:08) (Shotgun) 6-B.Mayfield pass incomplete short right to 17-T.Hurst (26-M.Harden) [8-J.Verse]. CLE-7-T.Campbell was injured during the play.",
+   "play_score": 0.4,
+   "process_score": 7.4,
+   "result_score": 1.9,
+   "execution_score": 3.5,
+   "game_id": "2026_02_CLE_TB",
+   "play_id": 3449,
+   "win_prob_before": 0.691,
+   "result": {
+    "epa": -1.82,
+    "wpa": -0.066,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": 5.0,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.045,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.03
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": -0.104,
+    "over_expected_epa": -1.717,
+    "completion_prob": 0.347,
+    "air_yards": 13.0
+   }
+  },
+  {
+   "rank": 8,
+   "play_key": "2026_02_LV_LAC_223",
+   "week": 2,
+   "team": "LAC",
+   "opponent": "LV",
+   "clock": "Q1 11:49",
+   "down": 3,
+   "distance": 3,
+   "yardline_100": 40.0,
+   "score_diff": 0,
+   "outcome": null,
+   "description": "(11:49) (Shotgun) 10-J.Herbert pass incomplete short right to 89-B.Thompson [98-M.Crosby].",
+   "play_score": 0.5,
+   "process_score": 9.1,
+   "result_score": 2.1,
+   "execution_score": 3.4,
+   "game_id": "2026_02_LV_LAC",
+   "play_id": 223,
+   "win_prob_before": 0.59,
+   "result": {
+    "epa": -1.86,
+    "wpa": -0.059,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": 6.0,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.024,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.0
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": -0.124,
+    "over_expected_epa": -1.736,
+    "completion_prob": 0.409,
+    "air_yards": 15.0
+   }
+  },
+  {
+   "rank": 9,
+   "play_key": "2026_02_LV_LAC_656",
+   "week": 2,
+   "team": "LV",
+   "opponent": "LAC",
+   "clock": "Q1 4:14",
+   "down": 3,
+   "distance": 3,
+   "yardline_100": 72.0,
+   "score_diff": 0,
+   "outcome": null,
+   "description": "(4:14) (Shotgun) 8-K.Cousins pass incomplete short middle to 2-A.Jeanty.",
+   "play_score": 0.5,
+   "process_score": 5.5,
+   "result_score": 6.8,
+   "execution_score": 4.0,
+   "game_id": "2026_02_LV_LAC",
+   "play_id": 656,
+   "win_prob_before": 0.471,
+   "result": {
+    "epa": -1.277,
+    "wpa": -0.03,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": 6.0,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.047,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.016
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.336,
+    "over_expected_epa": -1.613,
+    "completion_prob": 0.755,
+    "air_yards": 5.0
+   }
+  },
+  {
+   "rank": 10,
+   "play_key": "2026_02_IND_KC_614",
+   "week": 2,
+   "team": "IND",
+   "opponent": "KC",
+   "clock": "Q1 5:25",
+   "down": 2,
+   "distance": 6,
+   "yardline_100": 86.0,
+   "score_diff": 4,
+   "outcome": "interception",
+   "description": "(5:25) (Shotgun) 17-D.Jones pass short left intended for 10-K.Allen INTERCEPTED by 8-K.Fulton at IND 16. 8-K.Fulton to IND 16 for no gain.",
+   "play_score": 0.6,
+   "process_score": 12.9,
+   "result_score": 0.4,
+   "execution_score": 0.9,
+   "game_id": "2026_02_IND_KC",
+   "play_id": 614,
+   "win_prob_before": 0.549,
+   "result": {
+    "epa": -3.695,
+    "wpa": -0.155,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": 5.0,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.032,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.051
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.109,
+    "over_expected_epa": -3.804,
+    "completion_prob": 0.796,
+    "air_yards": 2.0
+   }
+  }
+ ]
+}

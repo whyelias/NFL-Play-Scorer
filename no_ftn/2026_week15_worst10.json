@@ -1,0 +1,437 @@
+{
+ "season": 2026,
+ "week": 15,
+ "output": "no_ftn",
+ "weeks_covered": [
+  1,
+  16
+ ],
+ "weights": {
+  "process": 0.45,
+  "result": 0.35,
+  "execution": 0.2
+ },
+ "generated": "2026-12-26T14:22:05+00:00",
+ "plays": [
+  {
+   "rank": 1,
+   "play_key": "2026_15_IND_TEN_406",
+   "week": 15,
+   "team": "IND",
+   "opponent": "TEN",
+   "clock": "Q1 10:25",
+   "down": 1,
+   "distance": 10,
+   "yardline_100": 71.0,
+   "score_diff": -7,
+   "outcome": "fumble lost",
+   "description": "(10:25) 5-A.Richardson pass short middle to 84-T.Warren to IND 36 for 7 yards (53-A.Hill; 33-C.Gray). FUMBLES (53-A.Hill), RECOVERED by TEN-91-J.Franklin-Myers at IND 39.",
+   "play_score": 0.0,
+   "process_score": 0.5,
+   "result_score": 0.8,
+   "execution_score": 0.9,
+   "game_id": "2026_15_IND_TEN",
+   "play_id": 406,
+   "win_prob_before": 0.302,
+   "result": {
+    "epa": -3.587,
+    "wpa": -0.1,
+    "yards": 7.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "under center",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.079,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": -0.038
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.168,
+    "over_expected_epa": -3.755,
+    "completion_prob": 0.796,
+    "air_yards": 5.0
+   }
+  },
+  {
+   "rank": 2,
+   "play_key": "2026_15_NO_TB_3160",
+   "week": 15,
+   "team": "TB",
+   "opponent": "NO",
+   "clock": "Q3 1:05",
+   "down": 1,
+   "distance": 10,
+   "yardline_100": 59.0,
+   "score_diff": -1,
+   "outcome": "interception",
+   "description": "(1:05) 6-B.Mayfield pass short left intended for 44-S.Tucker INTERCEPTED by 99-C.Young at TB 40. 99-C.Young pushed ob at TB 2 for 38 yards (78-T.Wirfs). TB-78-T.Wirfs was injured during the play.",
+   "play_score": 0.0,
+   "process_score": 0.3,
+   "result_score": 0.0,
+   "execution_score": 0.0,
+   "game_id": "2026_15_NO_TB",
+   "play_id": 3160,
+   "win_prob_before": 0.576,
+   "result": {
+    "epa": -6.973,
+    "wpa": -0.304,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "under center",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.082,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": -0.046
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.091,
+    "over_expected_epa": -7.064,
+    "completion_prob": 0.871,
+    "air_yards": -1.0
+   }
+  },
+  {
+   "rank": 3,
+   "play_key": "2026_15_ATL_WAS_3049",
+   "week": 15,
+   "team": "ATL",
+   "opponent": "WAS",
+   "clock": "Q4 13:58",
+   "down": 2,
+   "distance": 4,
+   "yardline_100": 38.0,
+   "score_diff": 0,
+   "outcome": "interception",
+   "description": "(13:58) 13-A.Dalton pass deep left intended for 8-K.Pitts INTERCEPTED by 2-A.Robertson at WAS 21. 2-A.Robertson ran ob at WAS 21 for no gain.",
+   "play_score": 0.1,
+   "process_score": 3.9,
+   "result_score": 0.7,
+   "execution_score": 0.9,
+   "game_id": "2026_15_ATL_WAS",
+   "play_id": 3049,
+   "win_prob_before": 0.574,
+   "result": {
+    "epa": -3.225,
+    "wpa": -0.131,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "under center",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.055,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.003
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.478,
+    "over_expected_epa": -3.703,
+    "completion_prob": 0.533,
+    "air_yards": 17.0
+   }
+  },
+  {
+   "rank": 4,
+   "play_key": "2026_15_DEN_LV_1263",
+   "week": 15,
+   "team": "DEN",
+   "opponent": "LV",
+   "clock": "Q2 10:18",
+   "down": 4,
+   "distance": 2,
+   "yardline_100": 45.0,
+   "score_diff": 0,
+   "outcome": "turnover on downs",
+   "description": "(10:18) 10-B.Nix pass incomplete short right [98-M.Crosby].",
+   "play_score": 0.2,
+   "process_score": 4.0,
+   "result_score": 2.3,
+   "execution_score": 1.7,
+   "game_id": "2026_15_DEN_LV",
+   "play_id": 1263,
+   "win_prob_before": 0.42,
+   "result": {
+    "epa": -2.49,
+    "wpa": -0.05,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "under center",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.041,
+    "key_player_role": "qb_no_target",
+    "key_player_fit_epa": -0.53
+   },
+   "execution": {
+    "kind": "dropback",
+    "expected_epa": 0.442,
+    "over_expected_epa": -2.932,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 5,
+   "play_key": "2026_15_CLE_NYG_2958",
+   "week": 15,
+   "team": "NYG",
+   "opponent": "CLE",
+   "clock": "Q4 13:36",
+   "down": 1,
+   "distance": 8,
+   "yardline_100": 8.0,
+   "score_diff": -3,
+   "outcome": null,
+   "description": "(13:36) (Shotgun) 29-T.Tracy left end to CLE 13 for -5 yards (96-M.Collins, 5-Q.Williams).",
+   "play_score": 0.3,
+   "process_score": 2.7,
+   "result_score": 3.9,
+   "execution_score": 7.5,
+   "game_id": "2026_15_CLE_NYG",
+   "play_id": 2958,
+   "win_prob_before": 0.607,
+   "result": {
+    "epa": -1.108,
+    "wpa": -0.063,
+    "yards": -5.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "pass",
+    "call_edge_epa": -0.063,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": -0.027
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": 0.163,
+    "over_expected_epa": -1.271,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 6,
+   "play_key": "2026_15_DET_MIN_3067",
+   "week": 15,
+   "team": "MIN",
+   "opponent": "DET",
+   "clock": "Q4 15:00",
+   "down": 2,
+   "distance": 5,
+   "yardline_100": 75.0,
+   "score_diff": 0,
+   "outcome": "sack",
+   "description": "(15:00) 8-K.Cousins sacked at MIN 16 for -9 yards (sack split by 99-A.Hassanein and 53-T.Nowaske).",
+   "play_score": 0.3,
+   "process_score": 5.3,
+   "result_score": 2.2,
+   "execution_score": 4.1,
+   "game_id": "2026_15_DET_MIN",
+   "play_id": 3067,
+   "win_prob_before": 0.546,
+   "result": {
+    "epa": -1.563,
+    "wpa": -0.064,
+    "yards": -9.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "under center",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.068,
+    "key_player_role": "qb_no_target",
+    "key_player_fit_epa": -0.392
+   },
+   "execution": {
+    "kind": "dropback",
+    "expected_epa": 0.033,
+    "over_expected_epa": -1.596,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 7,
+   "play_key": "2026_15_MIA_GB_2531",
+   "week": 15,
+   "team": "MIA",
+   "opponent": "GB",
+   "clock": "Q3 5:42",
+   "down": 3,
+   "distance": 2,
+   "yardline_100": 50.0,
+   "score_diff": -7,
+   "outcome": null,
+   "description": "(5:42) 2-M.Willis pass incomplete deep right to 1-J.Tolbert [44-Z.Franklin].",
+   "play_score": 0.4,
+   "process_score": 5.3,
+   "result_score": 4.1,
+   "execution_score": 5.8,
+   "game_id": "2026_15_MIA_GB",
+   "play_id": 2531,
+   "win_prob_before": 0.247,
+   "result": {
+    "epa": -1.389,
+    "wpa": -0.04,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "under center",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.094,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.043
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.023,
+    "over_expected_epa": -1.412,
+    "completion_prob": 0.409,
+    "air_yards": 18.0
+   }
+  },
+  {
+   "rank": 8,
+   "play_key": "2026_15_BAL_PIT_2888",
+   "week": 15,
+   "team": "BAL",
+   "opponent": "PIT",
+   "clock": "Q3 2:15",
+   "down": 3,
+   "distance": 3,
+   "yardline_100": 85.0,
+   "score_diff": -3,
+   "outcome": null,
+   "description": "(2:15) (Shotgun) 11-J.Brissett pass incomplete short right to 43-J.Hill. Penalty on BAL-79-R.Stanley, Tripping, declined.",
+   "play_score": 0.5,
+   "process_score": 1.8,
+   "result_score": 7.9,
+   "execution_score": 10.0,
+   "game_id": "2026_15_BAL_PIT",
+   "play_id": 2888,
+   "win_prob_before": 0.306,
+   "result": {
+    "epa": -1.224,
+    "wpa": -0.028,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.037,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": -0.101
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": -0.113,
+    "over_expected_epa": -1.11,
+    "completion_prob": 0.834,
+    "air_yards": -2.0
+   }
+  },
+  {
+   "rank": 9,
+   "play_key": "2026_15_CLE_NYG_188",
+   "week": 15,
+   "team": "CLE",
+   "opponent": "NYG",
+   "clock": "Q1 11:59",
+   "down": 3,
+   "distance": 1,
+   "yardline_100": 1.0,
+   "score_diff": 0,
+   "outcome": "sack",
+   "description": "(11:59) 70-Z.Zinter reported in as eligible. 2-S.Sanders sacked at NYG 9 for -8 yards (5-K.Thibodeaux).",
+   "play_score": 0.5,
+   "process_score": 10.3,
+   "result_score": 1.3,
+   "execution_score": 2.2,
+   "game_id": "2026_15_CLE_NYG",
+   "play_id": 188,
+   "win_prob_before": 0.589,
+   "result": {
+    "epa": -2.692,
+    "wpa": -0.085,
+    "yards": -8.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "under center",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.044,
+    "key_player_role": "qb_no_target",
+    "key_player_fit_epa": -0.328
+   },
+   "execution": {
+    "kind": "dropback",
+    "expected_epa": -0.326,
+    "over_expected_epa": -2.366,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 10,
+   "play_key": "2026_15_SF_LAC_1389",
+   "week": 15,
+   "team": "LAC",
+   "opponent": "SF",
+   "clock": "Q2 8:45",
+   "down": 3,
+   "distance": 1,
+   "yardline_100": 71.0,
+   "score_diff": -14,
+   "outcome": null,
+   "description": "(8:45) (Shotgun) 10-J.Herbert pass incomplete short left to 86-O.Gadsden.",
+   "play_score": 0.5,
+   "process_score": 3.5,
+   "result_score": 8.2,
+   "execution_score": 4.4,
+   "game_id": "2026_15_SF_LAC",
+   "play_id": 1389,
+   "win_prob_before": 0.151,
+   "result": {
+    "epa": -1.386,
+    "wpa": -0.025,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.059,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.001
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.172,
+    "over_expected_epa": -1.557,
+    "completion_prob": 0.763,
+    "air_yards": 5.0
+   }
+  }
+ ]
+}

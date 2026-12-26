@@ -1,0 +1,437 @@
+{
+ "season": 2026,
+ "week": 12,
+ "output": "with_ftn",
+ "weeks_covered": [
+  1,
+  15
+ ],
+ "weights": {
+  "process": 0.45,
+  "result": 0.35,
+  "execution": 0.2
+ },
+ "generated": "2026-12-26T14:21:57+00:00",
+ "plays": [
+  {
+   "rank": 1,
+   "play_key": "2026_12_BAL_HOU_2860",
+   "week": 12,
+   "team": "HOU",
+   "opponent": "BAL",
+   "clock": "Q3 3:37",
+   "down": 3,
+   "distance": 4,
+   "yardline_100": 4.0,
+   "score_diff": -14,
+   "outcome": "touchdown",
+   "description": "(3:37) (Shotgun) 7-C.Stroud pass short left to 86-D.Schultz for 4 yards, TOUCHDOWN.",
+   "play_score": 99.9,
+   "process_score": 99.5,
+   "result_score": 96.0,
+   "execution_score": 96.9,
+   "game_id": "2026_12_BAL_HOU",
+   "play_id": 2860,
+   "win_prob_before": 0.163,
+   "result": {
+    "epa": 2.124,
+    "wpa": 0.054,
+    "yards": 4.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": 8.0,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.15,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.156
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.11,
+    "over_expected_epa": 2.013,
+    "completion_prob": 0.462,
+    "air_yards": 4.0
+   }
+  },
+  {
+   "rank": 2,
+   "play_key": "2026_12_PHI_DAL_896",
+   "week": 12,
+   "team": "DAL",
+   "opponent": "PHI",
+   "clock": "Q1 1:56",
+   "down": 3,
+   "distance": 16,
+   "yardline_100": 69.0,
+   "score_diff": 7,
+   "outcome": null,
+   "description": "(1:56) (Shotgun) 4-D.Prescott pass deep right to 3-G.Pickens to PHI 33 for 36 yards (2-T.Woolen).",
+   "play_score": 99.8,
+   "process_score": 95.6,
+   "result_score": 98.5,
+   "execution_score": 97.8,
+   "game_id": "2026_12_PHI_DAL",
+   "play_id": 896,
+   "win_prob_before": 0.722,
+   "result": {
+    "epa": 2.818,
+    "wpa": 0.079,
+    "yards": 36.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": 6.0,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.03,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.241
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.533,
+    "over_expected_epa": 2.285,
+    "completion_prob": 0.291,
+    "air_yards": 36.0
+   }
+  },
+  {
+   "rank": 3,
+   "play_key": "2026_12_ATL_MIN_2268",
+   "week": 12,
+   "team": "ATL",
+   "opponent": "MIN",
+   "clock": "Q3 13:47",
+   "down": 1,
+   "distance": 10,
+   "yardline_100": 47.0,
+   "score_diff": -7,
+   "outcome": null,
+   "description": "(13:47) 7-B.Robinson left end pushed ob at MIN 11 for 36 yards (29-Jac.Thomas).",
+   "play_score": 99.7,
+   "process_score": 97.8,
+   "result_score": 96.7,
+   "execution_score": 95.6,
+   "game_id": "2026_12_ATL_MIN",
+   "play_id": 2268,
+   "win_prob_before": 0.289,
+   "result": {
+    "epa": 1.737,
+    "wpa": 0.077,
+    "yards": 36.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "under center",
+    "box": 8.0,
+    "matchup_favours": "run",
+    "call_edge_epa": 0.079,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": 0.019
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": 0.018,
+    "over_expected_epa": 1.719,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 4,
+   "play_key": "2026_12_BAL_HOU_4507",
+   "week": 12,
+   "team": "HOU",
+   "opponent": "BAL",
+   "clock": "OT 6:52",
+   "down": 3,
+   "distance": 10,
+   "yardline_100": 84.0,
+   "score_diff": 0,
+   "outcome": null,
+   "description": "(6:52) (Shotgun) 7-C.Stroud pass deep left to 12-N.Collins to HOU 47 for 31 yards (27-T.Tampa) [14-K.Hamilton]. Penalty on BAL-27-T.Tampa, Defensive Pass Interference, declined.",
+   "play_score": 99.7,
+   "process_score": 93.3,
+   "result_score": 99.6,
+   "execution_score": 98.6,
+   "game_id": "2026_12_BAL_HOU",
+   "play_id": 4507,
+   "win_prob_before": 0.458,
+   "result": {
+    "epa": 2.822,
+    "wpa": 0.244,
+    "yards": 31.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": 8.0,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.028,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.187
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.14,
+    "over_expected_epa": 2.682,
+    "completion_prob": 0.277,
+    "air_yards": 31.0
+   }
+  },
+  {
+   "rank": 5,
+   "play_key": "2026_12_CHI_DET_3590",
+   "week": 12,
+   "team": "CHI",
+   "opponent": "DET",
+   "clock": "Q4 13:19",
+   "down": 4,
+   "distance": 3,
+   "yardline_100": 58.0,
+   "score_diff": -5,
+   "outcome": null,
+   "description": "(13:19) (Shotgun) 18-C.Williams pass short right to 15-R.Odunze to CHI 47 for 5 yards (23-R.Ya-Sin).",
+   "play_score": 99.6,
+   "process_score": 96.1,
+   "result_score": 98.1,
+   "execution_score": 93.9,
+   "game_id": "2026_12_CHI_DET",
+   "play_id": 3590,
+   "win_prob_before": 0.225,
+   "result": {
+    "epa": 2.222,
+    "wpa": 0.091,
+    "yards": 5.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": 6.0,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.046,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.153
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.785,
+    "over_expected_epa": 1.436,
+    "completion_prob": 0.718,
+    "air_yards": 5.0
+   }
+  },
+  {
+   "rank": 6,
+   "play_key": "2026_12_NE_LAC_1258",
+   "week": 12,
+   "team": "NE",
+   "opponent": "LAC",
+   "clock": "Q2 12:37",
+   "down": 3,
+   "distance": 3,
+   "yardline_100": 7.0,
+   "score_diff": 0,
+   "outcome": "touchdown",
+   "description": "(12:37) (Shotgun) 16-T.DeVito pass short right to 38-R.Stevenson for 7 yards, TOUCHDOWN.",
+   "play_score": 99.6,
+   "process_score": 94.0,
+   "result_score": 97.4,
+   "execution_score": 97.7,
+   "game_id": "2026_12_NE_LAC",
+   "play_id": 1258,
+   "win_prob_before": 0.603,
+   "result": {
+    "epa": 2.186,
+    "wpa": 0.071,
+    "yards": 7.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": 6.0,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.081,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.069
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": -0.096,
+    "over_expected_epa": 2.281,
+    "completion_prob": 0.853,
+    "air_yards": -4.0
+   }
+  },
+  {
+   "rank": 7,
+   "play_key": "2026_12_BAL_HOU_3566",
+   "week": 12,
+   "team": "BAL",
+   "opponent": "HOU",
+   "clock": "Q4 7:15",
+   "down": 4,
+   "distance": 1,
+   "yardline_100": 76.0,
+   "score_diff": 7,
+   "outcome": null,
+   "description": "(7:15) 11-J.Brissett up the middle to BAL 26 for 2 yards (72-T.Togiai; 98-S.Rankins).",
+   "play_score": 99.3,
+   "process_score": 95.7,
+   "result_score": 94.5,
+   "execution_score": 92.8,
+   "game_id": "2026_12_BAL_HOU",
+   "play_id": 3566,
+   "win_prob_before": 0.836,
+   "result": {
+    "epa": 1.697,
+    "wpa": 0.05,
+    "yards": 2.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "under center",
+    "box": 7.0,
+    "matchup_favours": "run",
+    "call_edge_epa": 0.032,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": 0.058
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": 0.389,
+    "over_expected_epa": 1.309,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 8,
+   "play_key": "2026_12_CAR_TB_3361",
+   "week": 12,
+   "team": "CAR",
+   "opponent": "TB",
+   "clock": "Q4 14:54",
+   "down": 2,
+   "distance": 10,
+   "yardline_100": 81.0,
+   "score_diff": 11,
+   "outcome": null,
+   "description": "(14:54) (Shotgun) 30-C.Hubbard right tackle to TB 10 for 71 yards (25-J.Parrish).",
+   "play_score": 99.3,
+   "process_score": 92.0,
+   "result_score": 96.1,
+   "execution_score": 99.7,
+   "game_id": "2026_12_CAR_TB",
+   "play_id": 3361,
+   "win_prob_before": 0.903,
+   "result": {
+    "epa": 4.168,
+    "wpa": 0.043,
+    "yards": 71.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "shotgun",
+    "box": 6.0,
+    "matchup_favours": "run",
+    "call_edge_epa": 0.024,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": 0.039
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": -0.043,
+    "over_expected_epa": 4.212,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 9,
+   "play_key": "2026_12_NYG_IND_183",
+   "week": 12,
+   "team": "IND",
+   "opponent": "NYG",
+   "clock": "Q1 12:05",
+   "down": 2,
+   "distance": 7,
+   "yardline_100": 30.0,
+   "score_diff": 0,
+   "outcome": "touchdown",
+   "description": "(12:05) 28-J.Taylor right end for 30 yards, TOUCHDOWN.",
+   "play_score": 99.3,
+   "process_score": 91.2,
+   "result_score": 97.6,
+   "execution_score": 98.7,
+   "game_id": "2026_12_NYG_IND",
+   "play_id": 183,
+   "win_prob_before": 0.691,
+   "result": {
+    "epa": 2.816,
+    "wpa": 0.063,
+    "yards": 30.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "under center",
+    "box": 6.0,
+    "matchup_favours": "run",
+    "call_edge_epa": 0.107,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": -0.009
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": 0.081,
+    "over_expected_epa": 2.735,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 10,
+   "play_key": "2026_12_NYG_IND_3860",
+   "week": 12,
+   "team": "NYG",
+   "opponent": "IND",
+   "clock": "Q4 2:24",
+   "down": 4,
+   "distance": 1,
+   "yardline_100": 56.0,
+   "score_diff": 4,
+   "outcome": null,
+   "description": "(2:24) 19-J.Winston left tackle to NYG 45 for 1 yard (74-K.Givens).",
+   "play_score": 99.3,
+   "process_score": 99.9,
+   "result_score": 92.1,
+   "execution_score": 88.4,
+   "game_id": "2026_12_NYG_IND",
+   "play_id": 3860,
+   "win_prob_before": 0.771,
+   "result": {
+    "epa": 0.788,
+    "wpa": 0.123,
+    "yards": 1.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "under center",
+    "box": 7.0,
+    "matchup_favours": "run",
+    "call_edge_epa": 0.087,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": 0.109
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": -0.16,
+    "over_expected_epa": 0.947,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  }
+ ]
+}

@@ -1,0 +1,437 @@
+{
+ "season": 2026,
+ "week": 1,
+ "output": "with_ftn",
+ "weeks_covered": [
+  1,
+  15
+ ],
+ "weights": {
+  "process": 0.45,
+  "result": 0.35,
+  "execution": 0.2
+ },
+ "generated": "2026-12-26T14:21:57+00:00",
+ "plays": [
+  {
+   "rank": 1,
+   "play_key": "2026_01_CLE_JAX_157",
+   "week": 1,
+   "team": "CLE",
+   "opponent": "JAX",
+   "clock": "Q1 12:17",
+   "down": 2,
+   "distance": 5,
+   "yardline_100": 28.0,
+   "score_diff": 0,
+   "outcome": "interception",
+   "description": "(12:17) 4-D.Watson pass short left intended for 3-J.Jeudy INTERCEPTED by 23-F.Oluokun [52-D.Hamilton] at JAX 19. 23-F.Oluokun to JAX 41 for 22 yards (74-E.Jenkins).",
+   "play_score": 0.0,
+   "process_score": 0.2,
+   "result_score": 0.1,
+   "execution_score": 0.2,
+   "game_id": "2026_01_CLE_JAX",
+   "play_id": 157,
+   "win_prob_before": 0.533,
+   "result": {
+    "epa": -4.846,
+    "wpa": -0.174,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "under center",
+    "box": 6.0,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.079,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": -0.061
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.122,
+    "over_expected_epa": -4.968,
+    "completion_prob": 0.456,
+    "air_yards": 9.0
+   }
+  },
+  {
+   "rank": 2,
+   "play_key": "2026_01_CLE_JAX_1352",
+   "week": 1,
+   "team": "CLE",
+   "opponent": "JAX",
+   "clock": "Q2 8:38",
+   "down": 2,
+   "distance": 9,
+   "yardline_100": 60.0,
+   "score_diff": -17,
+   "outcome": "fumble lost",
+   "description": "(8:38) 4-D.Watson pass short left to 1-K.Concepcion to CLE 45 for 5 yards (51-V.Miller) [44-T.Walker]. FUMBLES (51-V.Miller), touched at CLE 46, RECOVERED by JAX-41-J.Hines-Allen at CLE 44.",
+   "play_score": 0.1,
+   "process_score": 2.1,
+   "result_score": 3.1,
+   "execution_score": 1.3,
+   "game_id": "2026_01_CLE_JAX",
+   "play_id": 1352,
+   "win_prob_before": 0.089,
+   "result": {
+    "epa": -3.49,
+    "wpa": -0.037,
+    "yards": 5.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "under center",
+    "box": 7.0,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.076,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.0
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": -0.152,
+    "over_expected_epa": -3.338,
+    "completion_prob": 0.597,
+    "air_yards": -2.0
+   }
+  },
+  {
+   "rank": 3,
+   "play_key": "2026_01_GB_MIN_78",
+   "week": 1,
+   "team": "MIN",
+   "opponent": "GB",
+   "clock": "Q1 14:23",
+   "down": 2,
+   "distance": 11,
+   "yardline_100": 66.0,
+   "score_diff": 0,
+   "outcome": "interception",
+   "description": "(14:23) (Shotgun) 1-K.Murray pass deep right intended for 14-J.Jennings INTERCEPTED by 25-K.Nixon [44-Z.Franklin] at GB 36. 25-K.Nixon to GB 47 for 11 yards (87-T.Hockenson).",
+   "play_score": 0.1,
+   "process_score": 3.4,
+   "result_score": 1.4,
+   "execution_score": 1.5,
+   "game_id": "2026_01_GB_MIN",
+   "play_id": 78,
+   "win_prob_before": 0.54,
+   "result": {
+    "epa": -3.086,
+    "wpa": -0.07,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": 6.0,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.038,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": -0.018
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.063,
+    "over_expected_epa": -3.149,
+    "completion_prob": 0.307,
+    "air_yards": 30.0
+   }
+  },
+  {
+   "rank": 4,
+   "play_key": "2026_01_NO_DET_127",
+   "week": 1,
+   "team": "DET",
+   "opponent": "NO",
+   "clock": "Q1 13:42",
+   "down": 3,
+   "distance": 1,
+   "yardline_100": 73.0,
+   "score_diff": 0,
+   "outcome": null,
+   "description": "(13:42) 0-J.Gibbs left tackle to DET 24 for -3 yards (20-P.Werner).",
+   "play_score": 0.1,
+   "process_score": 2.6,
+   "result_score": 1.9,
+   "execution_score": 2.6,
+   "game_id": "2026_01_NO_DET",
+   "play_id": 127,
+   "win_prob_before": 0.536,
+   "result": {
+    "epa": -1.878,
+    "wpa": -0.068,
+    "yards": -3.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "under center",
+    "box": 7.0,
+    "matchup_favours": "pass",
+    "call_edge_epa": -0.091,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": -0.02
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": 0.107,
+    "over_expected_epa": -1.984,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 5,
+   "play_key": "2026_01_CHI_CAR_3570",
+   "week": 1,
+   "team": "CAR",
+   "opponent": "CHI",
+   "clock": "Q3 0:58",
+   "down": 3,
+   "distance": 3,
+   "yardline_100": 39.0,
+   "score_diff": -7,
+   "outcome": null,
+   "description": "(:58) (Shotgun) 9-B.Young pass incomplete short right to 25-J.Brooks.",
+   "play_score": 0.3,
+   "process_score": 3.9,
+   "result_score": 3.0,
+   "execution_score": 5.1,
+   "game_id": "2026_01_CHI_CAR",
+   "play_id": 3570,
+   "win_prob_before": 0.293,
+   "result": {
+    "epa": -1.233,
+    "wpa": -0.067,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": 6.0,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.047,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.0
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.245,
+    "over_expected_epa": -1.479,
+    "completion_prob": 0.612,
+    "air_yards": 8.0
+   }
+  },
+  {
+   "rank": 6,
+   "play_key": "2026_01_MIA_LV_2051",
+   "week": 1,
+   "team": "LV",
+   "opponent": "MIA",
+   "clock": "Q3 14:34",
+   "down": 2,
+   "distance": 7,
+   "yardline_100": 62.0,
+   "score_diff": 11,
+   "outcome": "interception",
+   "description": "(14:34) (No Huddle, Shotgun) 8-K.Cousins pass deep left intended for 18-J.Bech INTERCEPTED by 16-M.Taaffe at MIA 46. 16-M.Taaffe to MIA 48 for 2 yards (18-J.Bech).",
+   "play_score": 0.3,
+   "process_score": 7.1,
+   "result_score": 1.4,
+   "execution_score": 0.8,
+   "game_id": "2026_01_MIA_LV",
+   "play_id": 2051,
+   "win_prob_before": 0.886,
+   "result": {
+    "epa": -3.379,
+    "wpa": -0.069,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": 6.0,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.037,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.013
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.57,
+    "over_expected_epa": -3.949,
+    "completion_prob": 0.636,
+    "air_yards": 16.0
+   }
+  },
+  {
+   "rank": 7,
+   "play_key": "2026_01_NO_DET_1937",
+   "week": 1,
+   "team": "NO",
+   "opponent": "DET",
+   "clock": "Q2 5:31",
+   "down": 2,
+   "distance": 6,
+   "yardline_100": 40.0,
+   "score_diff": -7,
+   "outcome": "interception",
+   "description": "(5:31) (Shotgun) 6-T.Shough pass short left intended for 87-N.Fant INTERCEPTED by 36-C.Clark at DET 35. 36-C.Clark to DET 36 for 1 yard (87-N.Fant).",
+   "play_score": 0.3,
+   "process_score": 8.0,
+   "result_score": 0.6,
+   "execution_score": 0.7,
+   "game_id": "2026_01_NO_DET",
+   "play_id": 1937,
+   "win_prob_before": 0.332,
+   "result": {
+    "epa": -3.761,
+    "wpa": -0.115,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": 6.0,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.014,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": -0.074
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.282,
+    "over_expected_epa": -4.042,
+    "completion_prob": 0.769,
+    "air_yards": 5.0
+   }
+  },
+  {
+   "rank": 8,
+   "play_key": "2026_01_NE_SEA_3046",
+   "week": 1,
+   "team": "SEA",
+   "opponent": "NE",
+   "clock": "Q4 12:20",
+   "down": 3,
+   "distance": 1,
+   "yardline_100": 45.0,
+   "score_diff": -7,
+   "outcome": null,
+   "description": "(12:20) 74-J.Jones reported in as eligible. 23-E.Wilson right guard to NE 45 for no gain (97-M.Williams).",
+   "play_score": 0.4,
+   "process_score": 4.9,
+   "result_score": 3.6,
+   "execution_score": 7.3,
+   "game_id": "2026_01_NE_SEA",
+   "play_id": 3046,
+   "win_prob_before": 0.234,
+   "result": {
+    "epa": -1.15,
+    "wpa": -0.062,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "under center",
+    "box": 7.0,
+    "matchup_favours": "pass",
+    "call_edge_epa": -0.035,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": -0.031
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": 0.141,
+    "over_expected_epa": -1.291,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 9,
+   "play_key": "2026_01_NYJ_TEN_1621",
+   "week": 1,
+   "team": "NYJ",
+   "opponent": "TEN",
+   "clock": "Q2 4:17",
+   "down": 2,
+   "distance": 7,
+   "yardline_100": 35.0,
+   "score_diff": 7,
+   "outcome": null,
+   "description": "(4:17) 7-G.Smith pass short right to 85-M.Taylor to TEN 43 for -8 yards (7-O.Oladejo).",
+   "play_score": 0.5,
+   "process_score": 5.7,
+   "result_score": 4.1,
+   "execution_score": 7.1,
+   "game_id": "2026_01_NYJ_TEN",
+   "play_id": 1621,
+   "win_prob_before": 0.762,
+   "result": {
+    "epa": -1.416,
+    "wpa": -0.04,
+    "yards": -8.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "under center",
+    "box": 7.0,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.055,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.025
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": -0.112,
+    "over_expected_epa": -1.304,
+    "completion_prob": 0.821,
+    "air_yards": -7.0
+   }
+  },
+  {
+   "rank": 10,
+   "play_key": "2026_01_DEN_KC_2531",
+   "week": 1,
+   "team": "KC",
+   "opponent": "DEN",
+   "clock": "Q3 9:47",
+   "down": 1,
+   "distance": 10,
+   "yardline_100": 97.0,
+   "score_diff": 14,
+   "outcome": "interception",
+   "description": "(9:47) 15-P.Mahomes pass deep middle intended for 1-X.Worthy INTERCEPTED by 22-B.Jones at KC 29. 22-B.Jones to KC 5 for 24 yards (77-J.Moore).",
+   "play_score": 0.6,
+   "process_score": 13.1,
+   "result_score": 0.7,
+   "execution_score": 0.2,
+   "game_id": "2026_01_DEN_KC",
+   "play_id": 2531,
+   "win_prob_before": 0.918,
+   "result": {
+    "epa": -4.72,
+    "wpa": -0.084,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "under center",
+    "box": 7.0,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.017,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.001
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.596,
+    "over_expected_epa": -5.317,
+    "completion_prob": 0.443,
+    "air_yards": 26.0
+   }
+  }
+ ]
+}

@@ -1,0 +1,437 @@
+{
+ "season": 2026,
+ "week": 13,
+ "output": "no_ftn",
+ "weeks_covered": [
+  1,
+  16
+ ],
+ "weights": {
+  "process": 0.45,
+  "result": 0.35,
+  "execution": 0.2
+ },
+ "generated": "2026-12-26T14:22:04+00:00",
+ "plays": [
+  {
+   "rank": 1,
+   "play_key": "2026_13_BUF_NE_2718",
+   "week": 13,
+   "team": "BUF",
+   "opponent": "NE",
+   "clock": "Q3 5:22",
+   "down": 2,
+   "distance": 7,
+   "yardline_100": 7.0,
+   "score_diff": -13,
+   "outcome": "touchdown",
+   "description": "(5:22) (Shotgun) 17-J.Allen pass short middle to 86-D.Kincaid for 7 yards, TOUCHDOWN.",
+   "play_score": 99.8,
+   "process_score": 99.2,
+   "result_score": 96.2,
+   "execution_score": 94.8,
+   "game_id": "2026_13_BUF_NE",
+   "play_id": 2718,
+   "win_prob_before": 0.151,
+   "result": {
+    "epa": 1.929,
+    "wpa": 0.061,
+    "yards": 7.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.053,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.217
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.366,
+    "over_expected_epa": 1.563,
+    "completion_prob": 0.662,
+    "air_yards": 5.0
+   }
+  },
+  {
+   "rank": 2,
+   "play_key": "2026_13_GB_NO_2577",
+   "week": 13,
+   "team": "GB",
+   "opponent": "NO",
+   "clock": "Q3 6:23",
+   "down": 1,
+   "distance": 10,
+   "yardline_100": 57.0,
+   "score_diff": 0,
+   "outcome": "touchdown",
+   "description": "(6:23) 10-J.Love pass deep left to 9-C.Watson for 57 yards, TOUCHDOWN.",
+   "play_score": 99.8,
+   "process_score": 94.3,
+   "result_score": 99.8,
+   "execution_score": 99.5,
+   "game_id": "2026_13_GB_NO",
+   "play_id": 2577,
+   "win_prob_before": 0.504,
+   "result": {
+    "epa": 4.071,
+    "wpa": 0.2,
+    "yards": 57.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "under center",
+    "box": null,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.02,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.271
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.46,
+    "over_expected_epa": 3.611,
+    "completion_prob": 0.312,
+    "air_yards": 47.0
+   }
+  },
+  {
+   "rank": 3,
+   "play_key": "2026_13_SF_NYG_1453",
+   "week": 13,
+   "team": "SF",
+   "opponent": "NYG",
+   "clock": "Q2 10:17",
+   "down": 3,
+   "distance": 1,
+   "yardline_100": 4.0,
+   "score_diff": -4,
+   "outcome": "touchdown",
+   "description": "(10:17) (Shotgun) 13-B.Purdy pass short middle to 23-C.McCaffrey for 4 yards, TOUCHDOWN.",
+   "play_score": 99.7,
+   "process_score": 99.1,
+   "result_score": 94.8,
+   "execution_score": 93.5,
+   "game_id": "2026_13_SF_NYG",
+   "play_id": 1453,
+   "win_prob_before": 0.511,
+   "result": {
+    "epa": 1.587,
+    "wpa": 0.057,
+    "yards": 4.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.153,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.135
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.205,
+    "over_expected_epa": 1.381,
+    "completion_prob": 0.549,
+    "air_yards": 4.0
+   }
+  },
+  {
+   "rank": 4,
+   "play_key": "2026_13_SF_NYG_3972",
+   "week": 13,
+   "team": "SF",
+   "opponent": "NYG",
+   "clock": "Q4 4:29",
+   "down": 3,
+   "distance": 10,
+   "yardline_100": 17.0,
+   "score_diff": 3,
+   "outcome": null,
+   "description": "(4:29) (Shotgun) 13-B.Purdy pass short right to 5-M.Evans pushed ob at NYG 5 for 12 yards (22-A.Phillips). Penalty on NYG-96-D.Smoot, Defensive Holding, declined.",
+   "play_score": 99.7,
+   "process_score": 98.2,
+   "result_score": 93.9,
+   "execution_score": 96.2,
+   "game_id": "2026_13_SF_NYG",
+   "play_id": 3972,
+   "win_prob_before": 0.837,
+   "result": {
+    "epa": 2.175,
+    "wpa": 0.038,
+    "yards": 12.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.041,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.212
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.32,
+    "over_expected_epa": 1.855,
+    "completion_prob": 0.403,
+    "air_yards": 12.0
+   }
+  },
+  {
+   "rank": 5,
+   "play_key": "2026_13_BUF_NE_3871",
+   "week": 13,
+   "team": "BUF",
+   "opponent": "NE",
+   "clock": "Q4 3:48",
+   "down": 3,
+   "distance": 10,
+   "yardline_100": 21.0,
+   "score_diff": -2,
+   "outcome": null,
+   "description": "(3:48) (Shotgun) 17-J.Allen pass short left to 26-T.Johnson pushed ob at NE 10 for 11 yards (22-C.Woods).",
+   "play_score": 99.6,
+   "process_score": 95.1,
+   "result_score": 97.5,
+   "execution_score": 96.0,
+   "game_id": "2026_13_BUF_NE",
+   "play_id": 3871,
+   "win_prob_before": 0.537,
+   "result": {
+    "epa": 1.675,
+    "wpa": 0.124,
+    "yards": 11.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.031,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.173
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": -0.14,
+    "over_expected_epa": 1.814,
+    "completion_prob": 0.856,
+    "air_yards": -1.0
+   }
+  },
+  {
+   "rank": 6,
+   "play_key": "2026_13_BUF_NE_2365",
+   "week": 13,
+   "team": "NE",
+   "opponent": "BUF",
+   "clock": "Q3 12:22",
+   "down": 4,
+   "distance": 3,
+   "yardline_100": 46.0,
+   "score_diff": 10,
+   "outcome": null,
+   "description": "(12:22) (No Huddle, Shotgun) 16-T.DeVito pass short right to 85-H.Henry to BUF 38 for 8 yards (24-C.Bishop).",
+   "play_score": 99.5,
+   "process_score": 98.0,
+   "result_score": 94.4,
+   "execution_score": 92.2,
+   "game_id": "2026_13_BUF_NE",
+   "play_id": 2365,
+   "win_prob_before": 0.857,
+   "result": {
+    "epa": 2.228,
+    "wpa": 0.04,
+    "yards": 8.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.04,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.207
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.986,
+    "over_expected_epa": 1.243,
+    "completion_prob": 0.654,
+    "air_yards": 3.0
+   }
+  },
+  {
+   "rank": 7,
+   "play_key": "2026_13_WAS_TEN_2935",
+   "week": 13,
+   "team": "TEN",
+   "opponent": "WAS",
+   "clock": "Q3 0:28",
+   "down": 3,
+   "distance": 3,
+   "yardline_100": 3.0,
+   "score_diff": 3,
+   "outcome": "touchdown",
+   "description": "(:28) (Shotgun) 1-C.Ward scrambles up the middle for 3 yards, TOUCHDOWN.",
+   "play_score": 99.5,
+   "process_score": 99.3,
+   "result_score": 89.1,
+   "execution_score": 98.1,
+   "game_id": "2026_13_WAS_TEN",
+   "play_id": 2935,
+   "win_prob_before": 0.822,
+   "result": {
+    "epa": 1.997,
+    "wpa": 0.02,
+    "yards": 3.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.112,
+    "key_player_role": "qb_no_target",
+    "key_player_fit_epa": 0.0
+   },
+   "execution": {
+    "kind": "dropback",
+    "expected_epa": -0.396,
+    "over_expected_epa": 2.392,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 8,
+   "play_key": "2026_13_BUF_NE_3749",
+   "week": 13,
+   "team": "BUF",
+   "opponent": "NE",
+   "clock": "Q4 6:01",
+   "down": 3,
+   "distance": 3,
+   "yardline_100": 45.0,
+   "score_diff": -2,
+   "outcome": null,
+   "description": "(6:01) (Shotgun) 17-J.Allen scrambles right tackle to NE 33 for 12 yards (25-M.Jones; 22-C.Woods).",
+   "play_score": 99.4,
+   "process_score": 98.3,
+   "result_score": 94.5,
+   "execution_score": 88.3,
+   "game_id": "2026_13_BUF_NE",
+   "play_id": 3749,
+   "win_prob_before": 0.424,
+   "result": {
+    "epa": 1.081,
+    "wpa": 0.111,
+    "yards": 12.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.064,
+    "key_player_role": "qb_no_target",
+    "key_player_fit_epa": 0.0
+   },
+   "execution": {
+    "kind": "dropback",
+    "expected_epa": 0.14,
+    "over_expected_epa": 0.941,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 9,
+   "play_key": "2026_13_CIN_CLE_886",
+   "week": 13,
+   "team": "CIN",
+   "opponent": "CLE",
+   "clock": "Q1 2:03",
+   "down": 2,
+   "distance": 11,
+   "yardline_100": 90.0,
+   "score_diff": -7,
+   "outcome": null,
+   "description": "(2:03) (Shotgun) 9-J.Burrow pass short middle to 1-J.Chase ran ob at CIN 48 for 38 yards (7-T.Campbell).",
+   "play_score": 99.4,
+   "process_score": 92.0,
+   "result_score": 97.4,
+   "execution_score": 97.7,
+   "game_id": "2026_13_CIN_CLE",
+   "play_id": 886,
+   "win_prob_before": 0.208,
+   "result": {
+    "epa": 2.529,
+    "wpa": 0.065,
+    "yards": 38.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.02,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.18
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.27,
+    "over_expected_epa": 2.258,
+    "completion_prob": 0.722,
+    "air_yards": 10.0
+   }
+  },
+  {
+   "rank": 10,
+   "play_key": "2026_13_SF_NYG_4042",
+   "week": 13,
+   "team": "SF",
+   "opponent": "NYG",
+   "clock": "Q4 3:46",
+   "down": 2,
+   "distance": 5,
+   "yardline_100": 5.0,
+   "score_diff": 3,
+   "outcome": "touchdown",
+   "description": "(3:46) (Shotgun) 13-B.Purdy pass short left to 3-K.Allen for 5 yards, TOUCHDOWN.",
+   "play_score": 99.4,
+   "process_score": 95.9,
+   "result_score": 94.6,
+   "execution_score": 94.3,
+   "game_id": "2026_13_SF_NYG",
+   "play_id": 4042,
+   "win_prob_before": 0.871,
+   "result": {
+    "epa": 1.593,
+    "wpa": 0.055,
+    "yards": 5.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.138,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.073
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.099,
+    "over_expected_epa": 1.494,
+    "completion_prob": 0.417,
+    "air_yards": 5.0
+   }
+  }
+ ]
+}

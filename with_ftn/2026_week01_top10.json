@@ -1,0 +1,437 @@
+{
+ "season": 2026,
+ "week": 1,
+ "output": "with_ftn",
+ "weeks_covered": [
+  1,
+  15
+ ],
+ "weights": {
+  "process": 0.45,
+  "result": 0.35,
+  "execution": 0.2
+ },
+ "generated": "2026-12-26T14:21:57+00:00",
+ "plays": [
+  {
+   "rank": 1,
+   "play_key": "2026_01_BUF_HOU_3388",
+   "week": 1,
+   "team": "BUF",
+   "opponent": "HOU",
+   "clock": "Q4 12:44",
+   "down": 3,
+   "distance": 4,
+   "yardline_100": 60.0,
+   "score_diff": -1,
+   "outcome": null,
+   "description": "(12:44) (Shotgun) 17-J.Allen pass deep right to 86-D.Kincaid to HOU 20 for 40 yards (2-C.Bullock).",
+   "play_score": 99.9,
+   "process_score": 96.6,
+   "result_score": 99.4,
+   "execution_score": 98.4,
+   "game_id": "2026_01_BUF_HOU",
+   "play_id": 3388,
+   "win_prob_before": 0.442,
+   "result": {
+    "epa": 2.773,
+    "wpa": 0.17,
+    "yards": 40.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": 7.0,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.041,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.185
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.219,
+    "over_expected_epa": 2.555,
+    "completion_prob": 0.388,
+    "air_yards": 25.0
+   }
+  },
+  {
+   "rank": 2,
+   "play_key": "2026_01_BUF_HOU_4063",
+   "week": 1,
+   "team": "BUF",
+   "opponent": "HOU",
+   "clock": "Q4 2:00",
+   "down": 1,
+   "distance": 10,
+   "yardline_100": 68.0,
+   "score_diff": -1,
+   "outcome": null,
+   "description": "(2:00) 17-J.Allen pass short right to 86-D.Kincaid pushed ob at HOU 33 for 35 yards (5-J.Pitre).",
+   "play_score": 99.8,
+   "process_score": 99.6,
+   "result_score": 97.3,
+   "execution_score": 92.4,
+   "game_id": "2026_01_BUF_HOU",
+   "play_id": 4063,
+   "win_prob_before": 0.448,
+   "result": {
+    "epa": 1.527,
+    "wpa": 0.165,
+    "yards": 35.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "under center",
+    "box": 8.0,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.091,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.185
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.26,
+    "over_expected_epa": 1.266,
+    "completion_prob": 0.672,
+    "air_yards": 13.0
+   }
+  },
+  {
+   "rank": 3,
+   "play_key": "2026_01_DEN_KC_2252",
+   "week": 1,
+   "team": "KC",
+   "opponent": "DEN",
+   "clock": "Q3 12:53",
+   "down": 4,
+   "distance": 1,
+   "yardline_100": 60.0,
+   "score_diff": 7,
+   "outcome": "touchdown",
+   "description": "(12:53) 73-J.Ezeudu, 77-J.Moore and 92-K.Tonga reported in as eligible. 9-K.Walker left end for 60 yards, TOUCHDOWN.",
+   "play_score": 99.8,
+   "process_score": 94.5,
+   "result_score": 99.6,
+   "execution_score": 99.7,
+   "game_id": "2026_01_DEN_KC",
+   "play_id": 2252,
+   "win_prob_before": 0.786,
+   "result": {
+    "epa": 5.432,
+    "wpa": 0.111,
+    "yards": 60.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "under center",
+    "box": 10.0,
+    "matchup_favours": "run",
+    "call_edge_epa": 0.039,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": 0.023
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": 1.283,
+    "over_expected_epa": 4.15,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 4,
+   "play_key": "2026_01_GB_MIN_3523",
+   "week": 1,
+   "team": "MIN",
+   "opponent": "GB",
+   "clock": "Q4 9:09",
+   "down": 1,
+   "distance": 10,
+   "yardline_100": 39.0,
+   "score_diff": -5,
+   "outcome": null,
+   "description": "(9:09) 27-J.Mason left end to GB 11 for 28 yards (33-E.Williams).",
+   "play_score": 99.7,
+   "process_score": 98.4,
+   "result_score": 95.9,
+   "execution_score": 92.7,
+   "game_id": "2026_01_GB_MIN",
+   "play_id": 3523,
+   "win_prob_before": 0.36,
+   "result": {
+    "epa": 1.324,
+    "wpa": 0.11,
+    "yards": 28.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "under center",
+    "box": 6.0,
+    "matchup_favours": "run",
+    "call_edge_epa": 0.073,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": 0.024
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": 0.025,
+    "over_expected_epa": 1.299,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 5,
+   "play_key": "2026_01_GB_MIN_531",
+   "week": 1,
+   "team": "GB",
+   "opponent": "MIN",
+   "clock": "Q1 7:54",
+   "down": 2,
+   "distance": 10,
+   "yardline_100": 81.0,
+   "score_diff": 3,
+   "outcome": "touchdown",
+   "description": "(7:54) (Shotgun) 10-J.Love pass deep middle to 9-C.Watson for 81 yards, TOUCHDOWN. MIN-2-I.Rodgers was injured during the play.",
+   "play_score": 99.6,
+   "process_score": 91.0,
+   "result_score": 99.8,
+   "execution_score": 100.0,
+   "game_id": "2026_01_GB_MIN",
+   "play_id": 531,
+   "win_prob_before": 0.599,
+   "result": {
+    "epa": 5.8,
+    "wpa": 0.135,
+    "yards": 81.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": 7.0,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.036,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.105
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.609,
+    "over_expected_epa": 5.191,
+    "completion_prob": 0.713,
+    "air_yards": 16.0
+   }
+  },
+  {
+   "rank": 6,
+   "play_key": "2026_01_GB_MIN_2184",
+   "week": 1,
+   "team": "GB",
+   "opponent": "MIN",
+   "clock": "Q2 0:18",
+   "down": 2,
+   "distance": 2,
+   "yardline_100": 2.0,
+   "score_diff": 2,
+   "outcome": "touchdown",
+   "description": "(:18) 10-J.Love pass short right to 9-C.Watson for 2 yards, TOUCHDOWN.",
+   "play_score": 99.5,
+   "process_score": 97.1,
+   "result_score": 95.3,
+   "execution_score": 92.0,
+   "game_id": "2026_01_GB_MIN",
+   "play_id": 2184,
+   "win_prob_before": 0.73,
+   "result": {
+    "epa": 1.671,
+    "wpa": 0.059,
+    "yards": 2.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "under center",
+    "box": 8.0,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.089,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.105
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.44,
+    "over_expected_epa": 1.231,
+    "completion_prob": 0.573,
+    "air_yards": 2.0
+   }
+  },
+  {
+   "rank": 7,
+   "play_key": "2026_01_MIA_LV_2227",
+   "week": 1,
+   "team": "MIA",
+   "opponent": "LV",
+   "clock": "Q3 12:52",
+   "down": 2,
+   "distance": 10,
+   "yardline_100": 14.0,
+   "score_diff": -11,
+   "outcome": "touchdown",
+   "description": "(12:52) (Shotgun) 2-M.Willis scrambles right end for 14 yards, TOUCHDOWN.",
+   "play_score": 99.5,
+   "process_score": 93.2,
+   "result_score": 97.5,
+   "execution_score": 98.1,
+   "game_id": "2026_01_MIA_LV",
+   "play_id": 2227,
+   "win_prob_before": 0.216,
+   "result": {
+    "epa": 2.463,
+    "wpa": 0.068,
+    "yards": 14.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": 7.0,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.034,
+    "key_player_role": "qb_no_target",
+    "key_player_fit_epa": 0.0
+   },
+   "execution": {
+    "kind": "dropback",
+    "expected_epa": 0.064,
+    "over_expected_epa": 2.398,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 8,
+   "play_key": "2026_01_BUF_HOU_1828",
+   "week": 1,
+   "team": "BUF",
+   "opponent": "HOU",
+   "clock": "Q2 2:10",
+   "down": 1,
+   "distance": 10,
+   "yardline_100": 96.0,
+   "score_diff": 3,
+   "outcome": null,
+   "description": "(2:10) 17-J.Allen pass deep right to 86-D.Kincaid to BUF 42 for 38 yards (24-D.Stingley).",
+   "play_score": 99.4,
+   "process_score": 98.9,
+   "result_score": 94.7,
+   "execution_score": 87.1,
+   "game_id": "2026_01_BUF_HOU",
+   "play_id": 1828,
+   "win_prob_before": 0.525,
+   "result": {
+    "epa": 1.495,
+    "wpa": 0.06,
+    "yards": 38.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "under center",
+    "box": 8.0,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.066,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.185
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.628,
+    "over_expected_epa": 0.867,
+    "completion_prob": 0.335,
+    "air_yards": 38.0
+   }
+  },
+  {
+   "rank": 9,
+   "play_key": "2026_01_NO_DET_5097",
+   "week": 1,
+   "team": "DET",
+   "opponent": "NO",
+   "clock": "OT 5:07",
+   "down": 2,
+   "distance": 4,
+   "yardline_100": 4.0,
+   "score_diff": 0,
+   "outcome": "touchdown",
+   "description": "(5:07) (Shotgun) 16-J.Goff pass short left to 14-A.St. Brown for 4 yards, TOUCHDOWN.",
+   "play_score": 99.4,
+   "process_score": 96.3,
+   "result_score": 95.6,
+   "execution_score": 91.7,
+   "game_id": "2026_01_NO_DET",
+   "play_id": 5097,
+   "win_prob_before": 0.811,
+   "result": {
+    "epa": 1.381,
+    "wpa": 0.085,
+    "yards": 4.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": 6.0,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.097,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.087
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.183,
+    "over_expected_epa": 1.198,
+    "completion_prob": 0.692,
+    "air_yards": 2.0
+   }
+  },
+  {
+   "rank": 10,
+   "play_key": "2026_01_CHI_CAR_678",
+   "week": 1,
+   "team": "CHI",
+   "opponent": "CAR",
+   "clock": "Q1 6:03",
+   "down": 3,
+   "distance": 6,
+   "yardline_100": 9.0,
+   "score_diff": -7,
+   "outcome": "touchdown",
+   "description": "(6:03) (Shotgun) 18-C.Williams scrambles left end for 9 yards, TOUCHDOWN.",
+   "play_score": 99.2,
+   "process_score": 90.6,
+   "result_score": 96.8,
+   "execution_score": 98.6,
+   "game_id": "2026_01_CHI_CAR",
+   "play_id": 678,
+   "win_prob_before": 0.323,
+   "result": {
+    "epa": 2.735,
+    "wpa": 0.054,
+    "yards": 9.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": 6.0,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.026,
+    "key_player_role": "qb_no_target",
+    "key_player_fit_epa": 0.0
+   },
+   "execution": {
+    "kind": "dropback",
+    "expected_epa": 0.031,
+    "over_expected_epa": 2.704,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  }
+ ]
+}

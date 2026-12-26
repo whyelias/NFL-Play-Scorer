@@ -1,0 +1,437 @@
+{
+ "season": 2026,
+ "week": 12,
+ "output": "no_ftn",
+ "weeks_covered": [
+  1,
+  16
+ ],
+ "weights": {
+  "process": 0.45,
+  "result": 0.35,
+  "execution": 0.2
+ },
+ "generated": "2026-12-26T14:22:04+00:00",
+ "plays": [
+  {
+   "rank": 1,
+   "play_key": "2026_12_NYG_IND_840",
+   "week": 12,
+   "team": "IND",
+   "opponent": "NYG",
+   "clock": "Q1 1:08",
+   "down": 1,
+   "distance": 10,
+   "yardline_100": 70.0,
+   "score_diff": 1,
+   "outcome": "interception",
+   "description": "(1:08) 5-A.Richardson pass short left intended for 85-A.Ogletree INTERCEPTED by 8-J.Holland [3-A.Carter] at IND 39. 8-J.Holland ran ob at IND 33 for 6 yards (84-T.Warren).",
+   "play_score": 0.0,
+   "process_score": 0.0,
+   "result_score": 0.2,
+   "execution_score": 0.6,
+   "game_id": "2026_12_NYG_IND",
+   "play_id": 840,
+   "win_prob_before": 0.674,
+   "result": {
+    "epa": -4.174,
+    "wpa": -0.203,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "under center",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.096,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": -0.128
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.004,
+    "over_expected_epa": -4.178,
+    "completion_prob": 0.525,
+    "air_yards": 9.0
+   }
+  },
+  {
+   "rank": 2,
+   "play_key": "2026_12_ATL_MIN_2664",
+   "week": 12,
+   "team": "MIN",
+   "opponent": "ATL",
+   "clock": "Q3 5:50",
+   "down": 1,
+   "distance": 10,
+   "yardline_100": 44.0,
+   "score_diff": 0,
+   "outcome": "interception",
+   "description": "(5:50) (Shotgun) 8-K.Cousins pass short middle intended for 4-M.Price INTERCEPTED by 34-J.Robinson [47-C.Snowden] at ATL 31. 34-J.Robinson pushed ob at MIN 30 for 39 yards (4-M.Price). The Replay Official reviewed the runner was not down by contact ruling, and the play was REVERSED. (Shotgun) 8-K.Cousins pass short middle intended for 4-M.Price INTERCEPTED by 34-J.Robinson [47-C.Snowden] at ATL 31. 34-J.Robinson to ATL 31 for no gain (4-M.Price).",
+   "play_score": 0.1,
+   "process_score": 2.1,
+   "result_score": 1.2,
+   "execution_score": 0.7,
+   "game_id": "2026_12_ATL_MIN",
+   "play_id": 2664,
+   "win_prob_before": 0.602,
+   "result": {
+    "epa": -3.622,
+    "wpa": -0.076,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.044,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": -0.039
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.421,
+    "over_expected_epa": -4.044,
+    "completion_prob": 0.601,
+    "air_yards": 13.0
+   }
+  },
+  {
+   "rank": 3,
+   "play_key": "2026_12_ATL_MIN_3406",
+   "week": 12,
+   "team": "ATL",
+   "opponent": "MIN",
+   "clock": "Q4 10:18",
+   "down": 1,
+   "distance": 10,
+   "yardline_100": 69.0,
+   "score_diff": -7,
+   "outcome": "fumble lost",
+   "description": "(10:18) 9-M.Penix sacked at ATL 22 for -9 yards (sack split by 43-A.Van Ginkel and 61-J.Redmond). FUMBLES (43-A.Van Ginkel) [61-J.Redmond], RECOVERED by MIN-90-T.Ingram-Dawkins at ATL 22. 90-T.Ingram-Dawkins to ATL 22 for no gain (68-K.Hinton).",
+   "play_score": 0.1,
+   "process_score": 4.7,
+   "result_score": 0.4,
+   "execution_score": 0.3,
+   "game_id": "2026_12_ATL_MIN",
+   "play_id": 3406,
+   "win_prob_before": 0.184,
+   "result": {
+    "epa": -4.628,
+    "wpa": -0.109,
+    "yards": -9.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "under center",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.088,
+    "key_player_role": "qb_no_target",
+    "key_player_fit_epa": -0.381
+   },
+   "execution": {
+    "kind": "dropback",
+    "expected_epa": 0.033,
+    "over_expected_epa": -4.662,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 4,
+   "play_key": "2026_12_PHI_DAL_782",
+   "week": 12,
+   "team": "PHI",
+   "opponent": "DAL",
+   "clock": "Q1 3:19",
+   "down": 4,
+   "distance": 1,
+   "yardline_100": 36.0,
+   "score_diff": -7,
+   "outcome": "turnover on downs",
+   "description": "(3:19) 26-S.Barkley up the middle to DAL 37 for -1 yards (92-Q.Williams).",
+   "play_score": 0.1,
+   "process_score": 2.0,
+   "result_score": 1.4,
+   "execution_score": 1.4,
+   "game_id": "2026_12_PHI_DAL",
+   "play_id": 782,
+   "win_prob_before": 0.293,
+   "result": {
+    "epa": -3.073,
+    "wpa": -0.07,
+    "yards": -1.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "under center",
+    "box": null,
+    "matchup_favours": "pass",
+    "call_edge_epa": -0.06,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": -0.035
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": 0.166,
+    "over_expected_epa": -3.239,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 5,
+   "play_key": "2026_12_SEA_SF_1399",
+   "week": 12,
+   "team": "SEA",
+   "opponent": "SF",
+   "clock": "Q2 7:41",
+   "down": 4,
+   "distance": 1,
+   "yardline_100": 43.0,
+   "score_diff": 4,
+   "outcome": "turnover on downs",
+   "description": "(7:41) (Shotgun) 14-S.Darnold sacked at SEA 46 for -11 yards (90-C.West).",
+   "play_score": 0.1,
+   "process_score": 1.4,
+   "result_score": 0.8,
+   "execution_score": 1.4,
+   "game_id": "2026_12_SEA_SF",
+   "play_id": 1399,
+   "win_prob_before": 0.687,
+   "result": {
+    "epa": -3.128,
+    "wpa": -0.118,
+    "yards": -11.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.064,
+    "key_player_role": "qb_no_target",
+    "key_player_fit_epa": -0.558
+   },
+   "execution": {
+    "kind": "dropback",
+    "expected_epa": 0.119,
+    "over_expected_epa": -3.247,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 6,
+   "play_key": "2026_12_GB_LA_3763",
+   "week": 12,
+   "team": "GB",
+   "opponent": "LA",
+   "clock": "Q4 3:46",
+   "down": 1,
+   "distance": 10,
+   "yardline_100": 50.0,
+   "score_diff": -10,
+   "outcome": "interception",
+   "description": "(3:46) (No Huddle, Shotgun) 10-J.Love pass deep right intended for 16-B.Melton INTERCEPTED by 1-E.Forbes at LA 27. 1-E.Forbes ran ob at LA 27 for no gain.",
+   "play_score": 0.2,
+   "process_score": 4.8,
+   "result_score": 1.8,
+   "execution_score": 1.5,
+   "game_id": "2026_12_GB_LA",
+   "play_id": 3763,
+   "win_prob_before": 0.074,
+   "result": {
+    "epa": -2.903,
+    "wpa": -0.058,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.023,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": -0.072
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.291,
+    "over_expected_epa": -3.193,
+    "completion_prob": 0.474,
+    "air_yards": 23.0
+   }
+  },
+  {
+   "rank": 7,
+   "play_key": "2026_12_KC_BUF_1294",
+   "week": 12,
+   "team": "BUF",
+   "opponent": "KC",
+   "clock": "Q2 7:55",
+   "down": 2,
+   "distance": 8,
+   "yardline_100": 9.0,
+   "score_diff": 7,
+   "outcome": "interception",
+   "description": "(7:55) 17-J.Allen pass short left intended for 88-D.Knox INTERCEPTED by 17-A.Gilman (56-G.Karlaftis) at KC -2. Touchback.",
+   "play_score": 0.3,
+   "process_score": 8.0,
+   "result_score": 0.5,
+   "execution_score": 0.3,
+   "game_id": "2026_12_KC_BUF",
+   "play_id": 1294,
+   "win_prob_before": 0.832,
+   "result": {
+    "epa": -4.275,
+    "wpa": -0.12,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "under center",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.031,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.004
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.373,
+    "over_expected_epa": -4.648,
+    "completion_prob": 0.405,
+    "air_yards": 9.0
+   }
+  },
+  {
+   "rank": 8,
+   "play_key": "2026_12_WAS_ARI_2682",
+   "week": 12,
+   "team": "WAS",
+   "opponent": "ARI",
+   "clock": "Q3 1:34",
+   "down": 3,
+   "distance": 1,
+   "yardline_100": 34.0,
+   "score_diff": 0,
+   "outcome": null,
+   "description": "(1:34) 5-J.Daniels pass incomplete short right to 22-J.Croskey-Merritt [1-Ma.Wilson].",
+   "play_score": 0.3,
+   "process_score": 3.6,
+   "result_score": 2.7,
+   "execution_score": 5.6,
+   "game_id": "2026_12_WAS_ARI",
+   "play_id": 2682,
+   "win_prob_before": 0.553,
+   "result": {
+    "epa": -1.53,
+    "wpa": -0.053,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "under center",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.04,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": -0.018
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": -0.105,
+    "over_expected_epa": -1.425,
+    "completion_prob": 0.565,
+    "air_yards": 4.0
+   }
+  },
+  {
+   "rank": 9,
+   "play_key": "2026_12_BAL_HOU_1344",
+   "week": 12,
+   "team": "BAL",
+   "opponent": "HOU",
+   "clock": "Q2 11:40",
+   "down": 2,
+   "distance": 1,
+   "yardline_100": 1.0,
+   "score_diff": 4,
+   "outcome": null,
+   "description": "(11:40) 22-D.Henry left end to HOU 4 for -3 yards (33-J.Hummel, 3-K.Lassiter).",
+   "play_score": 0.4,
+   "process_score": 4.3,
+   "result_score": 5.2,
+   "execution_score": 3.3,
+   "game_id": "2026_12_BAL_HOU",
+   "play_id": 1344,
+   "win_prob_before": 0.765,
+   "result": {
+    "epa": -1.517,
+    "wpa": -0.033,
+    "yards": -3.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "under center",
+    "box": null,
+    "matchup_favours": "pass",
+    "call_edge_epa": -0.048,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": -0.025
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": 0.236,
+    "over_expected_epa": -1.753,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 10,
+   "play_key": "2026_12_CAR_TB_730",
+   "week": 12,
+   "team": "TB",
+   "opponent": "CAR",
+   "clock": "Q1 2:11",
+   "down": 1,
+   "distance": 10,
+   "yardline_100": 66.0,
+   "score_diff": -3,
+   "outcome": "sack",
+   "description": "(2:11) 6-B.Mayfield sacked at TB 26 for -8 yards (5-J.Phillips).",
+   "play_score": 0.4,
+   "process_score": 1.1,
+   "result_score": 4.9,
+   "execution_score": 10.4,
+   "game_id": "2026_12_CAR_TB",
+   "play_id": 730,
+   "win_prob_before": 0.533,
+   "result": {
+    "epa": -1.043,
+    "wpa": -0.053,
+    "yards": -8.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "under center",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.07,
+    "key_player_role": "qb_no_target",
+    "key_player_fit_epa": -0.564
+   },
+   "execution": {
+    "kind": "dropback",
+    "expected_epa": 0.044,
+    "over_expected_epa": -1.086,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  }
+ ]
+}

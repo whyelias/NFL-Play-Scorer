@@ -1,0 +1,437 @@
+{
+ "season": 2026,
+ "week": 11,
+ "output": "no_ftn",
+ "weeks_covered": [
+  1,
+  16
+ ],
+ "weights": {
+  "process": 0.45,
+  "result": 0.35,
+  "execution": 0.2
+ },
+ "generated": "2026-12-26T14:22:04+00:00",
+ "plays": [
+  {
+   "rank": 1,
+   "play_key": "2026_11_NO_CHI_999",
+   "week": 11,
+   "team": "NO",
+   "opponent": "CHI",
+   "clock": "Q2 14:28",
+   "down": 3,
+   "distance": 4,
+   "yardline_100": 64.0,
+   "score_diff": -3,
+   "outcome": "fumble lost",
+   "description": "(14:28) (Shotgun) 6-T.Shough pass short middle to 43-C.Donaldson to NO 39 for 3 yards (20-C.Phillips). FUMBLES (20-C.Phillips), RECOVERED by CHI-94-A.Booker at NO 41. The Replay Official reviewed the pass completion ruling, and the play was Upheld. The ruling on the field stands.",
+   "play_score": 0.2,
+   "process_score": 4.4,
+   "result_score": 1.0,
+   "execution_score": 1.3,
+   "game_id": "2026_11_NO_CHI",
+   "play_id": 999,
+   "win_prob_before": 0.412,
+   "result": {
+    "epa": -3.225,
+    "wpa": -0.091,
+    "yards": 3.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.033,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": -0.024
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.139,
+    "over_expected_epa": -3.364,
+    "completion_prob": 0.74,
+    "air_yards": 3.0
+   }
+  },
+  {
+   "rank": 2,
+   "play_key": "2026_11_PIT_PHI_1075",
+   "week": 11,
+   "team": "PIT",
+   "opponent": "PHI",
+   "clock": "Q2 12:26",
+   "down": 2,
+   "distance": 10,
+   "yardline_100": 50.0,
+   "score_diff": -13,
+   "outcome": "sack",
+   "description": "(12:26) (No Huddle, Shotgun) 8-A.Rodgers sacked at PIT 41 for -9 yards (94-B.Young).",
+   "play_score": 0.2,
+   "process_score": 0.6,
+   "result_score": 6.0,
+   "execution_score": 4.3,
+   "game_id": "2026_11_PIT_PHI",
+   "play_id": 1075,
+   "win_prob_before": 0.136,
+   "result": {
+    "epa": -1.513,
+    "wpa": -0.03,
+    "yards": -9.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.064,
+    "key_player_role": "qb_no_target",
+    "key_player_fit_epa": -0.609
+   },
+   "execution": {
+    "kind": "dropback",
+    "expected_epa": 0.066,
+    "over_expected_epa": -1.579,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 3,
+   "play_key": "2026_11_PIT_PHI_2840",
+   "week": 11,
+   "team": "PIT",
+   "opponent": "PHI",
+   "clock": "Q3 2:29",
+   "down": 1,
+   "distance": 10,
+   "yardline_100": 54.0,
+   "score_diff": -7,
+   "outcome": "sack",
+   "description": "(2:29) 8-A.Rodgers sacked at PIT 39 for -7 yards (94-B.Young).",
+   "play_score": 0.2,
+   "process_score": 0.2,
+   "result_score": 3.8,
+   "execution_score": 8.7,
+   "game_id": "2026_11_PIT_PHI",
+   "play_id": 2840,
+   "win_prob_before": 0.256,
+   "result": {
+    "epa": -1.118,
+    "wpa": -0.064,
+    "yards": -7.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "under center",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.085,
+    "key_player_role": "qb_no_target",
+    "key_player_fit_epa": -0.609
+   },
+   "execution": {
+    "kind": "dropback",
+    "expected_epa": 0.07,
+    "over_expected_epa": -1.188,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 4,
+   "play_key": "2026_11_TB_DET_628",
+   "week": 11,
+   "team": "TB",
+   "opponent": "DET",
+   "clock": "Q1 3:05",
+   "down": 4,
+   "distance": 1,
+   "yardline_100": 9.0,
+   "score_diff": 0,
+   "outcome": "turnover on downs",
+   "description": "(3:05) 77-J.Skule reported in as eligible. 7-B.Irving up the middle to DET 10 for -1 yards (40-K.Britt).",
+   "play_score": 0.2,
+   "process_score": 5.5,
+   "result_score": 0.6,
+   "execution_score": 0.8,
+   "game_id": "2026_11_TB_DET",
+   "play_id": 628,
+   "win_prob_before": 0.538,
+   "result": {
+    "epa": -3.472,
+    "wpa": -0.133,
+    "yards": -1.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "under center",
+    "box": null,
+    "matchup_favours": "pass",
+    "call_edge_epa": -0.06,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": -0.012
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": 0.335,
+    "over_expected_epa": -3.807,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 5,
+   "play_key": "2026_11_LV_DEN_3395",
+   "week": 11,
+   "team": "LV",
+   "opponent": "DEN",
+   "clock": "Q4 12:16",
+   "down": 4,
+   "distance": 2,
+   "yardline_100": 45.0,
+   "score_diff": -7,
+   "outcome": "turnover on downs",
+   "description": "(12:16) (Shotgun) 15-F.Mendoza pass incomplete short left to 9-J.Nailor.",
+   "play_score": 0.3,
+   "process_score": 5.0,
+   "result_score": 4.3,
+   "execution_score": 1.8,
+   "game_id": "2026_11_LV_DEN",
+   "play_id": 3395,
+   "win_prob_before": 0.146,
+   "result": {
+    "epa": -2.253,
+    "wpa": -0.034,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.059,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.018
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.586,
+    "over_expected_epa": -2.839,
+    "completion_prob": 0.521,
+    "air_yards": 15.0
+   }
+  },
+  {
+   "rank": 6,
+   "play_key": "2026_11_MIN_SF_2282",
+   "week": 11,
+   "team": "MIN",
+   "opponent": "SF",
+   "clock": "Q3 12:52",
+   "down": 1,
+   "distance": 10,
+   "yardline_100": 50.0,
+   "score_diff": -18,
+   "outcome": "fumble lost",
+   "description": "(12:52) 8-K.Cousins pass deep left to 18-J.Jefferson to SF 25 for 25 yards (2-D.Lenoir). FUMBLES (2-D.Lenoir), RECOVERED by SF-2-D.Lenoir at SF 25. 2-D.Lenoir to SF 42 for 17 yards (71-C.Darrisaw).",
+   "play_score": 0.3,
+   "process_score": 5.4,
+   "result_score": 1.9,
+   "execution_score": 0.7,
+   "game_id": "2026_11_MIN_SF",
+   "play_id": 2282,
+   "win_prob_before": 0.093,
+   "result": {
+    "epa": -3.559,
+    "wpa": -0.052,
+    "yards": 25.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "under center",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.067,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.031
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.415,
+    "over_expected_epa": -3.974,
+    "completion_prob": 0.588,
+    "air_yards": 16.0
+   }
+  },
+  {
+   "rank": 7,
+   "play_key": "2026_11_NO_CHI_3246",
+   "week": 11,
+   "team": "NO",
+   "opponent": "CHI",
+   "clock": "Q4 13:01",
+   "down": 2,
+   "distance": 10,
+   "yardline_100": 93.0,
+   "score_diff": -9,
+   "outcome": "sack",
+   "description": "(13:01) (Shotgun) 6-T.Shough sacked in End Zone for -7 yards, SAFETY (98-M.Sweat).",
+   "play_score": 0.3,
+   "process_score": 5.0,
+   "result_score": 2.8,
+   "execution_score": 2.0,
+   "game_id": "2026_11_NO_CHI",
+   "play_id": 3246,
+   "win_prob_before": 0.108,
+   "result": {
+    "epa": -2.537,
+    "wpa": -0.043,
+    "yards": -7.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.028,
+    "key_player_role": "qb_no_target",
+    "key_player_fit_epa": -0.585
+   },
+   "execution": {
+    "kind": "dropback",
+    "expected_epa": 0.054,
+    "over_expected_epa": -2.591,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 8,
+   "play_key": "2026_11_NO_CHI_3531",
+   "week": 11,
+   "team": "NO",
+   "opponent": "CHI",
+   "clock": "Q4 8:57",
+   "down": 3,
+   "distance": 2,
+   "yardline_100": 10.0,
+   "score_diff": -11,
+   "outcome": null,
+   "description": "(8:57) 6-T.Shough pass incomplete short left to 87-N.Fant [98-M.Sweat].",
+   "play_score": 0.3,
+   "process_score": 0.9,
+   "result_score": 5.3,
+   "execution_score": 5.5,
+   "game_id": "2026_11_NO_CHI",
+   "play_id": 3531,
+   "win_prob_before": 0.126,
+   "result": {
+    "epa": -1.298,
+    "wpa": -0.036,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "under center",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.048,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": -0.089
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.135,
+    "over_expected_epa": -1.433,
+    "completion_prob": 0.372,
+    "air_yards": 8.0
+   }
+  },
+  {
+   "rank": 9,
+   "play_key": "2026_11_NYJ_LAC_1919",
+   "week": 11,
+   "team": "LAC",
+   "opponent": "NYJ",
+   "clock": "Q2 0:12",
+   "down": 2,
+   "distance": 5,
+   "yardline_100": 5.0,
+   "score_diff": -14,
+   "outcome": "sack",
+   "description": "(:12) (Shotgun) 10-J.Herbert sacked at NYJ 10 for -5 yards (97-H.Phillips).",
+   "play_score": 0.3,
+   "process_score": 0.5,
+   "result_score": 6.7,
+   "execution_score": 6.9,
+   "game_id": "2026_11_NYJ_LAC",
+   "play_id": 1919,
+   "win_prob_before": 0.225,
+   "result": {
+    "epa": -1.094,
+    "wpa": -0.036,
+    "yards": -5.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.055,
+    "key_player_role": "qb_no_target",
+    "key_player_fit_epa": -0.67
+   },
+   "execution": {
+    "kind": "dropback",
+    "expected_epa": 0.225,
+    "over_expected_epa": -1.319,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 10,
+   "play_key": "2026_11_PIT_PHI_3192",
+   "week": 11,
+   "team": "PIT",
+   "opponent": "PHI",
+   "clock": "Q4 10:25",
+   "down": 1,
+   "distance": 10,
+   "yardline_100": 69.0,
+   "score_diff": -7,
+   "outcome": "sack",
+   "description": "(10:25) 8-A.Rodgers sacked at PIT 22 for -9 yards (96-G.Hall). PHI-31-J.Jones was injured during the play.",
+   "play_score": 0.3,
+   "process_score": 0.2,
+   "result_score": 5.7,
+   "execution_score": 8.9,
+   "game_id": "2026_11_PIT_PHI",
+   "play_id": 3192,
+   "win_prob_before": 0.184,
+   "result": {
+    "epa": -1.091,
+    "wpa": -0.041,
+    "yards": -9.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "under center",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.085,
+    "key_player_role": "qb_no_target",
+    "key_player_fit_epa": -0.609
+   },
+   "execution": {
+    "kind": "dropback",
+    "expected_epa": 0.083,
+    "over_expected_epa": -1.175,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  }
+ ]
+}

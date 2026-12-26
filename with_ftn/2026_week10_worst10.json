@@ -1,0 +1,437 @@
+{
+ "season": 2026,
+ "week": 10,
+ "output": "with_ftn",
+ "weeks_covered": [
+  1,
+  15
+ ],
+ "weights": {
+  "process": 0.45,
+  "result": 0.35,
+  "execution": 0.2
+ },
+ "generated": "2026-12-26T14:21:57+00:00",
+ "plays": [
+  {
+   "rank": 1,
+   "play_key": "2026_10_BUF_NYJ_1059",
+   "week": 10,
+   "team": "NYJ",
+   "opponent": "BUF",
+   "clock": "Q2 13:39",
+   "down": 2,
+   "distance": 8,
+   "yardline_100": 25.0,
+   "score_diff": -7,
+   "outcome": "sack",
+   "description": "(13:39) 7-G.Smith sacked at BUF 31 for -6 yards (42-D.Williams). NYJ-64-D.Parham was injured during the play.",
+   "play_score": 0.1,
+   "process_score": 0.9,
+   "result_score": 3.2,
+   "execution_score": 5.6,
+   "game_id": "2026_10_BUF_NYJ",
+   "play_id": 1059,
+   "win_prob_before": 0.455,
+   "result": {
+    "epa": -1.319,
+    "wpa": -0.053,
+    "yards": -6.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "under center",
+    "box": 6.0,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.044,
+    "key_player_role": "qb_no_target",
+    "key_player_fit_epa": -0.659
+   },
+   "execution": {
+    "kind": "dropback",
+    "expected_epa": 0.11,
+    "over_expected_epa": -1.429,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 2,
+   "play_key": "2026_10_HOU_CLE_3818",
+   "week": 10,
+   "team": "CLE",
+   "opponent": "HOU",
+   "clock": "Q4 5:19",
+   "down": 1,
+   "distance": 10,
+   "yardline_100": 28.0,
+   "score_diff": -4,
+   "outcome": "interception",
+   "description": "(5:19) 4-D.Watson pass short middle intended for 86-B.Whiteheart INTERCEPTED by 2-C.Bullock at HOU 23. 2-C.Bullock to HOU 26 for 3 yards (86-B.Whiteheart).",
+   "play_score": 0.1,
+   "process_score": 4.4,
+   "result_score": 0.2,
+   "execution_score": 0.6,
+   "game_id": "2026_10_HOU_CLE",
+   "play_id": 3818,
+   "win_prob_before": 0.503,
+   "result": {
+    "epa": -3.983,
+    "wpa": -0.262,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "under center",
+    "box": 7.0,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.053,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.011
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.208,
+    "over_expected_epa": -4.192,
+    "completion_prob": 0.79,
+    "air_yards": 5.0
+   }
+  },
+  {
+   "rank": 3,
+   "play_key": "2026_10_LA_ARI_2515",
+   "week": 10,
+   "team": "ARI",
+   "opponent": "LA",
+   "clock": "Q3 8:59",
+   "down": 1,
+   "distance": 10,
+   "yardline_100": 46.0,
+   "score_diff": -18,
+   "outcome": "interception",
+   "description": "(8:59) (Shotgun) 19-C.Beck pass short middle intended for 22-T.Allgeier INTERCEPTED by 47-W.Bailey at LA 41. 47-W.Bailey to ARI 48 for 11 yards (89-H.Long; 7-Z.Jones).",
+   "play_score": 0.1,
+   "process_score": 4.1,
+   "result_score": 2.1,
+   "execution_score": 0.3,
+   "game_id": "2026_10_LA_ARI",
+   "play_id": 2515,
+   "win_prob_before": 0.086,
+   "result": {
+    "epa": -4.571,
+    "wpa": -0.044,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": 6.0,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.047,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.0
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.141,
+    "over_expected_epa": -4.713,
+    "completion_prob": 0.814,
+    "air_yards": 5.0
+   }
+  },
+  {
+   "rank": 4,
+   "play_key": "2026_10_MIA_IND_2604",
+   "week": 10,
+   "team": "IND",
+   "opponent": "MIA",
+   "clock": "Q3 9:07",
+   "down": 1,
+   "distance": 10,
+   "yardline_100": 48.0,
+   "score_diff": 11,
+   "outcome": "interception returned for a touchdown",
+   "description": "(9:07) 17-D.Jones pass short right intended for 85-A.Ogletree INTERCEPTED by 3-C.Johnson at MIA 41. 3-C.Johnson for 59 yards, TOUCHDOWN.",
+   "play_score": 0.1,
+   "process_score": 4.8,
+   "result_score": 0.1,
+   "execution_score": 0.0,
+   "game_id": "2026_10_MIA_IND",
+   "play_id": 2604,
+   "win_prob_before": 0.904,
+   "result": {
+    "epa": -8.188,
+    "wpa": -0.176,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "under center",
+    "box": 7.0,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.035,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": -0.006
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.237,
+    "over_expected_epa": -8.425,
+    "completion_prob": 0.746,
+    "air_yards": 7.0
+   }
+  },
+  {
+   "rank": 5,
+   "play_key": "2026_10_JAX_TEN_2688",
+   "week": 10,
+   "team": "JAX",
+   "opponent": "TEN",
+   "clock": "Q3 7:18",
+   "down": 3,
+   "distance": 1,
+   "yardline_100": 2.0,
+   "score_diff": 3,
+   "outcome": null,
+   "description": "(7:18) 33-B.Tuten left guard to TEN 3 for -1 yards (23-K.Winston).",
+   "play_score": 0.3,
+   "process_score": 5.6,
+   "result_score": 3.3,
+   "execution_score": 2.4,
+   "game_id": "2026_10_JAX_TEN",
+   "play_id": 2688,
+   "win_prob_before": 0.756,
+   "result": {
+    "epa": -2.006,
+    "wpa": -0.04,
+    "yards": -1.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "under center",
+    "box": 7.0,
+    "matchup_favours": "pass",
+    "call_edge_epa": -0.119,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": -0.004
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": 0.22,
+    "over_expected_epa": -2.226,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 6,
+   "play_key": "2026_10_HOU_CLE_3637",
+   "week": 10,
+   "team": "CLE",
+   "opponent": "HOU",
+   "clock": "Q4 9:12",
+   "down": 1,
+   "distance": 10,
+   "yardline_100": 68.0,
+   "score_diff": -4,
+   "outcome": "sack",
+   "description": "(9:12) 4-D.Watson sacked at CLE 23 for -9 yards (51-W.Anderson).",
+   "play_score": 0.5,
+   "process_score": 4.4,
+   "result_score": 4.3,
+   "execution_score": 10.7,
+   "game_id": "2026_10_HOU_CLE",
+   "play_id": 3637,
+   "win_prob_before": 0.37,
+   "result": {
+    "epa": -1.047,
+    "wpa": -0.066,
+    "yards": -9.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "under center",
+    "box": 6.0,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.071,
+    "key_player_role": "qb_no_target",
+    "key_player_fit_epa": -0.41
+   },
+   "execution": {
+    "kind": "dropback",
+    "expected_epa": 0.026,
+    "over_expected_epa": -1.073,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 7,
+   "play_key": "2026_10_JAX_TEN_3078",
+   "week": 10,
+   "team": "TEN",
+   "opponent": "JAX",
+   "clock": "Q3 2:59",
+   "down": 3,
+   "distance": 5,
+   "yardline_100": 23.0,
+   "score_diff": -10,
+   "outcome": "sack",
+   "description": "(2:59) (No Huddle, Shotgun) 1-C.Ward sacked at JAX 32 for -9 yards (6-A.Johnson).",
+   "play_score": 0.5,
+   "process_score": 9.3,
+   "result_score": 1.5,
+   "execution_score": 3.4,
+   "game_id": "2026_10_JAX_TEN",
+   "play_id": 3078,
+   "win_prob_before": 0.263,
+   "result": {
+    "epa": -1.817,
+    "wpa": -0.114,
+    "yards": -9.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": 8.0,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.014,
+    "key_player_role": "qb_no_target",
+    "key_player_fit_epa": -0.596
+   },
+   "execution": {
+    "kind": "dropback",
+    "expected_epa": -0.097,
+    "over_expected_epa": -1.72,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 8,
+   "play_key": "2026_10_SEA_LV_332",
+   "week": 10,
+   "team": "LV",
+   "opponent": "SEA",
+   "clock": "Q1 8:29",
+   "down": 2,
+   "distance": 6,
+   "yardline_100": 6.0,
+   "score_diff": 0,
+   "outcome": null,
+   "description": "(8:29) 2-A.Jeanty up the middle to SEA 10 for -4 yards (58-D.Hall). ** Injury Update: LV-89-B.Bowers has returned to the game.",
+   "play_score": 0.6,
+   "process_score": 2.2,
+   "result_score": 9.5,
+   "execution_score": 8.1,
+   "game_id": "2026_10_SEA_LV",
+   "play_id": 332,
+   "win_prob_before": 0.714,
+   "result": {
+    "epa": -1.318,
+    "wpa": -0.022,
+    "yards": -4.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "under center",
+    "box": 7.0,
+    "matchup_favours": "pass",
+    "call_edge_epa": -0.03,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": -0.09
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": -0.085,
+    "over_expected_epa": -1.234,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 9,
+   "play_key": "2026_10_SEA_LV_3475",
+   "week": 10,
+   "team": "LV",
+   "opponent": "SEA",
+   "clock": "Q4 3:54",
+   "down": 3,
+   "distance": 1,
+   "yardline_100": 60.0,
+   "score_diff": -11,
+   "outcome": null,
+   "description": "(3:54) (Shotgun) 15-F.Mendoza pass incomplete short left to 18-J.Bech (3-N.Emmanwori).",
+   "play_score": 0.6,
+   "process_score": 3.4,
+   "result_score": 10.3,
+   "execution_score": 4.2,
+   "game_id": "2026_10_SEA_LV",
+   "play_id": 3475,
+   "win_prob_before": 0.055,
+   "result": {
+    "epa": -1.176,
+    "wpa": -0.022,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": 6.0,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.082,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.018
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.411,
+    "over_expected_epa": -1.587,
+    "completion_prob": 0.66,
+    "air_yards": 13.0
+   }
+  },
+  {
+   "rank": 10,
+   "play_key": "2026_10_LAC_BAL_538",
+   "week": 10,
+   "team": "LAC",
+   "opponent": "BAL",
+   "clock": "Q1 7:30",
+   "down": 3,
+   "distance": 6,
+   "yardline_100": 47.0,
+   "score_diff": 7,
+   "outcome": null,
+   "description": "(7:30) (Shotgun) 10-J.Herbert pass incomplete short right to 88-C.Kolar [32-T.Simpson].",
+   "play_score": 0.8,
+   "process_score": 6.8,
+   "result_score": 6.8,
+   "execution_score": 6.7,
+   "game_id": "2026_10_LAC_BAL",
+   "play_id": 538,
+   "win_prob_before": 0.729,
+   "result": {
+    "epa": -1.248,
+    "wpa": -0.031,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": 6.0,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.016,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": -0.082
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.09,
+    "over_expected_epa": -1.338,
+    "completion_prob": 0.383,
+    "air_yards": 12.0
+   }
+  }
+ ]
+}

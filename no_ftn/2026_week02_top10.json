@@ -1,0 +1,437 @@
+{
+ "season": 2026,
+ "week": 2,
+ "output": "no_ftn",
+ "weeks_covered": [
+  1,
+  16
+ ],
+ "weights": {
+  "process": 0.45,
+  "result": 0.35,
+  "execution": 0.2
+ },
+ "generated": "2026-12-26T14:22:04+00:00",
+ "plays": [
+  {
+   "rank": 1,
+   "play_key": "2026_02_IND_KC_2035",
+   "week": 2,
+   "team": "IND",
+   "opponent": "KC",
+   "clock": "Q2 1:04",
+   "down": 1,
+   "distance": 10,
+   "yardline_100": 24.0,
+   "score_diff": -4,
+   "outcome": "touchdown",
+   "description": "(1:04) 28-J.Taylor right end for 24 yards, TOUCHDOWN.",
+   "play_score": 99.9,
+   "process_score": 98.1,
+   "result_score": 98.7,
+   "execution_score": 98.7,
+   "game_id": "2026_02_IND_KC",
+   "play_id": 2035,
+   "win_prob_before": 0.426,
+   "result": {
+    "epa": 2.957,
+    "wpa": 0.084,
+    "yards": 24.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "under center",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": 0.053,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": 0.03
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": 0.165,
+    "over_expected_epa": 2.792,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 2,
+   "play_key": "2026_02_SEA_ARI_2310",
+   "week": 2,
+   "team": "SEA",
+   "opponent": "ARI",
+   "clock": "Q3 12:31",
+   "down": 3,
+   "distance": 7,
+   "yardline_100": 7.0,
+   "score_diff": 0,
+   "outcome": "touchdown",
+   "description": "(12:31) (Shotgun) 2-D.Lock pass short middle to 11-J.Smith-Njigba for 7 yards, TOUCHDOWN.",
+   "play_score": 99.8,
+   "process_score": 95.0,
+   "result_score": 99.1,
+   "execution_score": 98.6,
+   "game_id": "2026_02_SEA_ARI",
+   "play_id": 2310,
+   "win_prob_before": 0.586,
+   "result": {
+    "epa": 2.789,
+    "wpa": 0.113,
+    "yards": 7.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.024,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.208
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.119,
+    "over_expected_epa": 2.669,
+    "completion_prob": 0.467,
+    "air_yards": 7.0
+   }
+  },
+  {
+   "rank": 3,
+   "play_key": "2026_02_MIA_SF_807",
+   "week": 2,
+   "team": "MIA",
+   "opponent": "SF",
+   "clock": "Q1 0:49",
+   "down": 4,
+   "distance": 1,
+   "yardline_100": 31.0,
+   "score_diff": -7,
+   "outcome": null,
+   "description": "(:49) 2-M.Willis up the middle to SF 29 for 2 yards (96-J.Thompson).",
+   "play_score": 99.7,
+   "process_score": 99.6,
+   "result_score": 94.8,
+   "execution_score": 93.8,
+   "game_id": "2026_02_MIA_SF",
+   "play_id": 807,
+   "win_prob_before": 0.242,
+   "result": {
+    "epa": 1.513,
+    "wpa": 0.06,
+    "yards": 2.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "under center",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": 0.079,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": 0.038
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": 0.096,
+    "over_expected_epa": 1.418,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 4,
+   "play_key": "2026_02_PHI_TEN_3060",
+   "week": 2,
+   "team": "TEN",
+   "opponent": "PHI",
+   "clock": "Q4 14:26",
+   "down": 2,
+   "distance": 8,
+   "yardline_100": 79.0,
+   "score_diff": 0,
+   "outcome": null,
+   "description": "(14:26) 20-T.Pollard left tackle to TEN 39 for 18 yards (27-Q.Mitchell).",
+   "play_score": 99.5,
+   "process_score": 98.9,
+   "result_score": 93.1,
+   "execution_score": 92.8,
+   "game_id": "2026_02_PHI_TEN",
+   "play_id": 3060,
+   "win_prob_before": 0.541,
+   "result": {
+    "epa": 1.29,
+    "wpa": 0.054,
+    "yards": 18.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "under center",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": 0.092,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": 0.019
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": -0.02,
+    "over_expected_epa": 1.311,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 5,
+   "play_key": "2026_02_SEA_ARI_3178",
+   "week": 2,
+   "team": "SEA",
+   "opponent": "ARI",
+   "clock": "Q4 12:44",
+   "down": 3,
+   "distance": 6,
+   "yardline_100": 12.0,
+   "score_diff": 10,
+   "outcome": "touchdown",
+   "description": "(12:44) (Shotgun) 2-D.Lock pass short middle to 11-J.Smith-Njigba for 12 yards, TOUCHDOWN.",
+   "play_score": 99.3,
+   "process_score": 93.0,
+   "result_score": 95.3,
+   "execution_score": 98.0,
+   "game_id": "2026_02_SEA_ARI",
+   "play_id": 3178,
+   "win_prob_before": 0.923,
+   "result": {
+    "epa": 2.758,
+    "wpa": 0.041,
+    "yards": 12.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.019,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.208
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.395,
+    "over_expected_epa": 2.364,
+    "completion_prob": 0.469,
+    "air_yards": 12.0
+   }
+  },
+  {
+   "rank": 6,
+   "play_key": "2026_02_IND_KC_3427",
+   "week": 2,
+   "team": "IND",
+   "opponent": "KC",
+   "clock": "Q4 9:07",
+   "down": 4,
+   "distance": 1,
+   "yardline_100": 25.0,
+   "score_diff": -7,
+   "outcome": null,
+   "description": "(9:07) 17-D.Jones up the middle to KC 22 for 3 yards (56-G.Karlaftis; 95-C.Jones).",
+   "play_score": 99.2,
+   "process_score": 93.0,
+   "result_score": 95.6,
+   "execution_score": 95.9,
+   "game_id": "2026_02_IND_KC",
+   "play_id": 3427,
+   "win_prob_before": 0.217,
+   "result": {
+    "epa": 1.4,
+    "wpa": 0.082,
+    "yards": 3.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "under center",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": 0.019,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": 0.049
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": -0.381,
+    "over_expected_epa": 1.782,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 7,
+   "play_key": "2026_02_MIN_CHI_2453",
+   "week": 2,
+   "team": "MIN",
+   "opponent": "CHI",
+   "clock": "Q3 9:03",
+   "down": 2,
+   "distance": 7,
+   "yardline_100": 96.0,
+   "score_diff": 3,
+   "outcome": null,
+   "description": "(9:03) 33-A.Jones right tackle to MIN 24 for 20 yards (29-T.Stevenson; 32-X.Woods).",
+   "play_score": 99.1,
+   "process_score": 96.1,
+   "result_score": 91.8,
+   "execution_score": 92.9,
+   "game_id": "2026_02_MIN_CHI",
+   "play_id": 2453,
+   "win_prob_before": 0.563,
+   "result": {
+    "epa": 1.274,
+    "wpa": 0.044,
+    "yards": 20.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "under center",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": 0.06,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": 0.014
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": -0.048,
+    "over_expected_epa": 1.323,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 8,
+   "play_key": "2026_02_PHI_TEN_3676",
+   "week": 2,
+   "team": "TEN",
+   "opponent": "PHI",
+   "clock": "Q4 2:44",
+   "down": 3,
+   "distance": 22,
+   "yardline_100": 36.0,
+   "score_diff": 0,
+   "outcome": null,
+   "description": "(2:44) (Shotgun) 2-T.Spears left end pushed ob at PHI 9 for 27 yards (58-J.Hunt). PHI-58-J.Hunt was injured during the play.",
+   "play_score": 99.0,
+   "process_score": 86.6,
+   "result_score": 99.5,
+   "execution_score": 98.8,
+   "game_id": "2026_02_PHI_TEN",
+   "play_id": 3676,
+   "win_prob_before": 0.594,
+   "result": {
+    "epa": 2.82,
+    "wpa": 0.186,
+    "yards": 27.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": 0.022,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": 0.01
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": -0.038,
+    "over_expected_epa": 2.858,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 9,
+   "play_key": "2026_02_NYG_LA_1419",
+   "week": 2,
+   "team": "NYG",
+   "opponent": "LA",
+   "clock": "Q2 7:46",
+   "down": 4,
+   "distance": 1,
+   "yardline_100": 22.0,
+   "score_diff": -14,
+   "outcome": null,
+   "description": "(7:46) 19-J.Winston right guard to LA 21 for 1 yard (99-A.Donald; 0-B.Young). (Virtual Measurement). Los Angeles Rams challenged the first down ruling, and the play was Upheld. The ruling on the field stands. (Timeout #2.)",
+   "play_score": 98.8,
+   "process_score": 96.5,
+   "result_score": 89.2,
+   "execution_score": 91.8,
+   "game_id": "2026_02_NYG_LA",
+   "play_id": 1419,
+   "win_prob_before": 0.137,
+   "result": {
+    "epa": 1.167,
+    "wpa": 0.033,
+    "yards": 1.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "under center",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": 0.119,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": 0.005
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": -0.042,
+    "over_expected_epa": 1.209,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 10,
+   "play_key": "2026_02_GB_NYJ_2960",
+   "week": 2,
+   "team": "NYJ",
+   "opponent": "GB",
+   "clock": "Q3 2:35",
+   "down": 1,
+   "distance": 5,
+   "yardline_100": 5.0,
+   "score_diff": 0,
+   "outcome": "touchdown",
+   "description": "(2:35) (Shotgun) 7-G.Smith pass short right to 5-G.Wilson for 5 yards, TOUCHDOWN [90-L.Van Ness]. PENALTY on NYJ-7-G.Smith, Unsportsmanlike Conduct, 15 yards, enforced between downs.",
+   "play_score": 98.7,
+   "process_score": 93.2,
+   "result_score": 92.4,
+   "execution_score": 92.0,
+   "game_id": "2026_02_GB_NYJ",
+   "play_id": 2960,
+   "win_prob_before": 0.711,
+   "result": {
+    "epa": 1.029,
+    "wpa": 0.066,
+    "yards": 5.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.131,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.047
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": -0.195,
+    "over_expected_epa": 1.224,
+    "completion_prob": 0.388,
+    "air_yards": 4.0
+   }
+  }
+ ]
+}

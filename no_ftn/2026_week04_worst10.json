@@ -1,0 +1,437 @@
+{
+ "season": 2026,
+ "week": 4,
+ "output": "no_ftn",
+ "weeks_covered": [
+  1,
+  16
+ ],
+ "weights": {
+  "process": 0.45,
+  "result": 0.35,
+  "execution": 0.2
+ },
+ "generated": "2026-12-26T14:22:04+00:00",
+ "plays": [
+  {
+   "rank": 1,
+   "play_key": "2026_04_GB_TB_3426",
+   "week": 4,
+   "team": "GB",
+   "opponent": "TB",
+   "clock": "Q4 9:13",
+   "down": 1,
+   "distance": 3,
+   "yardline_100": 3.0,
+   "score_diff": 3,
+   "outcome": "fumble lost",
+   "description": "(9:13) (Shotgun) 26-K.Johnson up the middle to TB 3 for no gain (23-T.Smith). FUMBLES (23-T.Smith), touched at TB 3, RECOVERED by TB-27-Z.McCollum at TB 4.",
+   "play_score": 0.0,
+   "process_score": 0.5,
+   "result_score": 0.1,
+   "execution_score": 0.2,
+   "game_id": "2026_04_GB_TB",
+   "play_id": 3426,
+   "win_prob_before": 0.837,
+   "result": {
+    "epa": -5.046,
+    "wpa": -0.193,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "pass",
+    "call_edge_epa": -0.11,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": -0.043
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": 0.168,
+    "over_expected_epa": -5.214,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 2,
+   "play_key": "2026_04_TEN_BAL_93",
+   "week": 4,
+   "team": "TEN",
+   "opponent": "BAL",
+   "clock": "Q1 14:18",
+   "down": 1,
+   "distance": 10,
+   "yardline_100": 43.0,
+   "score_diff": 0,
+   "outcome": "interception",
+   "description": "(14:18) 1-C.Ward pass short middle intended for 20-T.Pollard INTERCEPTED by 32-T.Simpson [15-M.Green] at BAL 39. 32-T.Simpson pushed ob at TEN 37 for 24 yards (51-A.Schlottmann).",
+   "play_score": 0.0,
+   "process_score": 0.2,
+   "result_score": 0.1,
+   "execution_score": 0.2,
+   "game_id": "2026_04_TEN_BAL",
+   "play_id": 93,
+   "win_prob_before": 0.48,
+   "result": {
+    "epa": -5.057,
+    "wpa": -0.179,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "under center",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.073,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": -0.065
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.001,
+    "over_expected_epa": -5.058,
+    "completion_prob": 0.582,
+    "air_yards": 4.0
+   }
+  },
+  {
+   "rank": 3,
+   "play_key": "2026_04_ARI_NYG_505",
+   "week": 4,
+   "team": "NYG",
+   "opponent": "ARI",
+   "clock": "Q1 7:23",
+   "down": 3,
+   "distance": 2,
+   "yardline_100": 19.0,
+   "score_diff": -7,
+   "outcome": null,
+   "description": "(7:23) (Shotgun) 44-C.Skattebo left tackle to ARI 21 for -2 yards (51-R.Lopez).",
+   "play_score": 0.2,
+   "process_score": 4.0,
+   "result_score": 2.0,
+   "execution_score": 2.6,
+   "game_id": "2026_04_ARI_NYG",
+   "play_id": 505,
+   "win_prob_before": 0.475,
+   "result": {
+    "epa": -1.808,
+    "wpa": -0.063,
+    "yards": -2.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "pass",
+    "call_edge_epa": -0.034,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": -0.04
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": 0.181,
+    "over_expected_epa": -1.99,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 4,
+   "play_key": "2026_04_GB_TB_461",
+   "week": 4,
+   "team": "TB",
+   "opponent": "GB",
+   "clock": "Q1 7:15",
+   "down": 1,
+   "distance": 10,
+   "yardline_100": 49.0,
+   "score_diff": 0,
+   "outcome": "interception",
+   "description": "(7:15) (Shotgun) 10-J.Daniels pass deep left intended for 2-E.Egbuka INTERCEPTED by 33-E.Williams [57-B.Cox] at GB 32. 33-E.Williams ran ob at GB 32 for no gain. The interception was assisted by replay.",
+   "play_score": 0.2,
+   "process_score": 5.2,
+   "result_score": 1.0,
+   "execution_score": 1.1,
+   "game_id": "2026_04_GB_TB",
+   "play_id": 461,
+   "win_prob_before": 0.584,
+   "result": {
+    "epa": -3.318,
+    "wpa": -0.093,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.048,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.008
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.254,
+    "over_expected_epa": -3.572,
+    "completion_prob": 0.444,
+    "air_yards": 17.0
+   }
+  },
+  {
+   "rank": 5,
+   "play_key": "2026_04_PIT_CLE_514",
+   "week": 4,
+   "team": "PIT",
+   "opponent": "CLE",
+   "clock": "Q1 6:31",
+   "down": 2,
+   "distance": 9,
+   "yardline_100": 37.0,
+   "score_diff": 0,
+   "outcome": "sack",
+   "description": "(6:31) (Shotgun) 8-A.Rodgers sacked at CLE 44 for -7 yards (96-M.Collins).",
+   "play_score": 0.2,
+   "process_score": 3.2,
+   "result_score": 2.0,
+   "execution_score": 5.3,
+   "game_id": "2026_04_PIT_CLE",
+   "play_id": 514,
+   "win_prob_before": 0.59,
+   "result": {
+    "epa": -1.421,
+    "wpa": -0.091,
+    "yards": -7.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.052,
+    "key_player_role": "qb_no_target",
+    "key_player_fit_epa": -0.518
+   },
+   "execution": {
+    "kind": "dropback",
+    "expected_epa": 0.035,
+    "over_expected_epa": -1.457,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 6,
+   "play_key": "2026_04_GB_TB_1976",
+   "week": 4,
+   "team": "TB",
+   "opponent": "GB",
+   "clock": "Q2 0:41",
+   "down": 2,
+   "distance": 10,
+   "yardline_100": 41.0,
+   "score_diff": 0,
+   "outcome": "interception",
+   "description": "(:41) (Shotgun) 10-J.Daniels pass short left intended for 19-K.Johnson INTERCEPTED by 56-E.Cooper at GB 38. 56-E.Cooper pushed ob at TB 44 for 18 yards (10-J.Daniels).",
+   "play_score": 0.4,
+   "process_score": 10.0,
+   "result_score": 0.6,
+   "execution_score": 0.9,
+   "game_id": "2026_04_GB_TB",
+   "play_id": 1976,
+   "win_prob_before": 0.583,
+   "result": {
+    "epa": -3.587,
+    "wpa": -0.135,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.024,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.0
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.114,
+    "over_expected_epa": -3.7,
+    "completion_prob": 0.78,
+    "air_yards": 3.0
+   }
+  },
+  {
+   "rank": 7,
+   "play_key": "2026_04_IND_WAS_1473",
+   "week": 4,
+   "team": "WAS",
+   "opponent": "IND",
+   "clock": "Q2 8:34",
+   "down": 4,
+   "distance": 1,
+   "yardline_100": 54.0,
+   "score_diff": 6,
+   "outcome": "turnover on downs",
+   "description": "(8:34) 32-C.Reynolds up the middle to WAS 46 for no gain (94-J.Tillery; 57-J.Carlies).",
+   "play_score": 0.4,
+   "process_score": 8.9,
+   "result_score": 1.8,
+   "execution_score": 1.6,
+   "game_id": "2026_04_IND_WAS",
+   "play_id": 1473,
+   "win_prob_before": 0.757,
+   "result": {
+    "epa": -2.35,
+    "wpa": -0.062,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "under center",
+    "box": null,
+    "matchup_favours": "pass",
+    "call_edge_epa": -0.04,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": -0.01
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": 0.743,
+    "over_expected_epa": -3.093,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 8,
+   "play_key": "2026_04_GB_TB_868",
+   "week": 4,
+   "team": "GB",
+   "opponent": "TB",
+   "clock": "Q2 14:19",
+   "down": 2,
+   "distance": 3,
+   "yardline_100": 3.0,
+   "score_diff": 0,
+   "outcome": null,
+   "description": "(14:19) (Shotgun) 32-M.Lloyd up the middle to TB 6 for -3 yards (25-J.Parrish).",
+   "play_score": 0.5,
+   "process_score": 3.2,
+   "result_score": 8.0,
+   "execution_score": 4.8,
+   "game_id": "2026_04_GB_TB",
+   "play_id": 868,
+   "win_prob_before": 0.624,
+   "result": {
+    "epa": -1.386,
+    "wpa": -0.025,
+    "yards": -3.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "pass",
+    "call_edge_epa": -0.029,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": -0.076
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": 0.119,
+    "over_expected_epa": -1.506,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 9,
+   "play_key": "2026_04_LAC_SEA_1243",
+   "week": 4,
+   "team": "LAC",
+   "opponent": "SEA",
+   "clock": "Q2 15:00",
+   "down": 3,
+   "distance": 4,
+   "yardline_100": 73.0,
+   "score_diff": -4,
+   "outcome": "sack",
+   "description": "(15:00) (Shotgun) 10-J.Herbert sacked at LAC 20 for -7 yards (91-B.Murphy).",
+   "play_score": 0.5,
+   "process_score": 8.2,
+   "result_score": 2.4,
+   "execution_score": 5.5,
+   "game_id": "2026_04_LAC_SEA",
+   "play_id": 1243,
+   "win_prob_before": 0.282,
+   "result": {
+    "epa": -1.653,
+    "wpa": -0.055,
+    "yards": -7.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.025,
+    "key_player_role": "qb_no_target",
+    "key_player_fit_epa": -0.522
+   },
+   "execution": {
+    "kind": "dropback",
+    "expected_epa": -0.214,
+    "over_expected_epa": -1.438,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 10,
+   "play_key": "2026_04_PIT_CLE_981",
+   "week": 4,
+   "team": "PIT",
+   "opponent": "CLE",
+   "clock": "Q2 14:17",
+   "down": 1,
+   "distance": 10,
+   "yardline_100": 71.0,
+   "score_diff": 7,
+   "outcome": "interception",
+   "description": "(14:17) (Shotgun) 8-A.Rodgers pass deep right intended for 11-M.Pittman INTERCEPTED by 21-D.Ward (54-S.Williams) at CLE 44. 21-D.Ward to CLE 44 for no gain (11-M.Pittman).",
+   "play_score": 0.5,
+   "process_score": 10.3,
+   "result_score": 1.4,
+   "execution_score": 1.4,
+   "game_id": "2026_04_PIT_CLE",
+   "play_id": 981,
+   "win_prob_before": 0.722,
+   "result": {
+    "epa": -2.82,
+    "wpa": -0.078,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.051,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.059
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.418,
+    "over_expected_epa": -3.238,
+    "completion_prob": 0.388,
+    "air_yards": 27.0
+   }
+  }
+ ]
+}

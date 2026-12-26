@@ -1,0 +1,437 @@
+{
+ "season": 2026,
+ "week": 12,
+ "output": "no_ftn",
+ "weeks_covered": [
+  1,
+  16
+ ],
+ "weights": {
+  "process": 0.45,
+  "result": 0.35,
+  "execution": 0.2
+ },
+ "generated": "2026-12-26T14:22:04+00:00",
+ "plays": [
+  {
+   "rank": 1,
+   "play_key": "2026_12_BAL_HOU_2860",
+   "week": 12,
+   "team": "HOU",
+   "opponent": "BAL",
+   "clock": "Q3 3:37",
+   "down": 3,
+   "distance": 4,
+   "yardline_100": 4.0,
+   "score_diff": -14,
+   "outcome": "touchdown",
+   "description": "(3:37) (Shotgun) 7-C.Stroud pass short left to 86-D.Schultz for 4 yards, TOUCHDOWN.",
+   "play_score": 99.9,
+   "process_score": 99.0,
+   "result_score": 95.9,
+   "execution_score": 97.5,
+   "game_id": "2026_12_BAL_HOU",
+   "play_id": 2860,
+   "win_prob_before": 0.163,
+   "result": {
+    "epa": 2.124,
+    "wpa": 0.054,
+    "yards": 4.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.073,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.153
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": -0.068,
+    "over_expected_epa": 2.191,
+    "completion_prob": 0.462,
+    "air_yards": 4.0
+   }
+  },
+  {
+   "rank": 2,
+   "play_key": "2026_12_CAR_TB_3361",
+   "week": 12,
+   "team": "CAR",
+   "opponent": "TB",
+   "clock": "Q4 14:54",
+   "down": 2,
+   "distance": 10,
+   "yardline_100": 81.0,
+   "score_diff": 11,
+   "outcome": null,
+   "description": "(14:54) (Shotgun) 30-C.Hubbard right tackle to TB 10 for 71 yards (25-J.Parrish).",
+   "play_score": 99.9,
+   "process_score": 97.9,
+   "result_score": 96.1,
+   "execution_score": 99.8,
+   "game_id": "2026_12_CAR_TB",
+   "play_id": 3361,
+   "win_prob_before": 0.903,
+   "result": {
+    "epa": 4.168,
+    "wpa": 0.043,
+    "yards": 71.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": 0.045,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": 0.039
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": -0.08,
+    "over_expected_epa": 4.249,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 3,
+   "play_key": "2026_12_ATL_MIN_2268",
+   "week": 12,
+   "team": "ATL",
+   "opponent": "MIN",
+   "clock": "Q3 13:47",
+   "down": 1,
+   "distance": 10,
+   "yardline_100": 47.0,
+   "score_diff": -7,
+   "outcome": null,
+   "description": "(13:47) 7-B.Robinson left end pushed ob at MIN 11 for 36 yards (29-Jac.Thomas).",
+   "play_score": 99.8,
+   "process_score": 98.6,
+   "result_score": 96.7,
+   "execution_score": 95.7,
+   "game_id": "2026_12_ATL_MIN",
+   "play_id": 2268,
+   "win_prob_before": 0.289,
+   "result": {
+    "epa": 1.737,
+    "wpa": 0.077,
+    "yards": 36.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "under center",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": 0.075,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": 0.02
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": 0.005,
+    "over_expected_epa": 1.732,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 4,
+   "play_key": "2026_12_PHI_DAL_896",
+   "week": 12,
+   "team": "DAL",
+   "opponent": "PHI",
+   "clock": "Q1 1:56",
+   "down": 3,
+   "distance": 16,
+   "yardline_100": 69.0,
+   "score_diff": 7,
+   "outcome": null,
+   "description": "(1:56) (Shotgun) 4-D.Prescott pass deep right to 3-G.Pickens to PHI 33 for 36 yards (2-T.Woolen).",
+   "play_score": 99.8,
+   "process_score": 95.3,
+   "result_score": 98.5,
+   "execution_score": 97.8,
+   "game_id": "2026_12_PHI_DAL",
+   "play_id": 896,
+   "win_prob_before": 0.722,
+   "result": {
+    "epa": 2.818,
+    "wpa": 0.079,
+    "yards": 36.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.024,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.236
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.515,
+    "over_expected_epa": 2.304,
+    "completion_prob": 0.291,
+    "air_yards": 36.0
+   }
+  },
+  {
+   "rank": 5,
+   "play_key": "2026_12_NE_LAC_1258",
+   "week": 12,
+   "team": "NE",
+   "opponent": "LAC",
+   "clock": "Q2 12:37",
+   "down": 3,
+   "distance": 3,
+   "yardline_100": 7.0,
+   "score_diff": 0,
+   "outcome": "touchdown",
+   "description": "(12:37) (Shotgun) 16-T.DeVito pass short right to 38-R.Stevenson for 7 yards, TOUCHDOWN.",
+   "play_score": 99.6,
+   "process_score": 93.9,
+   "result_score": 97.4,
+   "execution_score": 97.7,
+   "game_id": "2026_12_NE_LAC",
+   "play_id": 1258,
+   "win_prob_before": 0.603,
+   "result": {
+    "epa": 2.186,
+    "wpa": 0.071,
+    "yards": 7.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.077,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.064
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": -0.081,
+    "over_expected_epa": 2.267,
+    "completion_prob": 0.853,
+    "air_yards": -4.0
+   }
+  },
+  {
+   "rank": 6,
+   "play_key": "2026_12_WAS_ARI_3149",
+   "week": 12,
+   "team": "WAS",
+   "opponent": "ARI",
+   "clock": "Q4 8:15",
+   "down": 2,
+   "distance": 9,
+   "yardline_100": 16.0,
+   "score_diff": 3,
+   "outcome": null,
+   "description": "(8:15) (Shotgun) 5-J.Daniels pass short left to 3-S.Diggs to ARI 2 for 14 yards (31-W.Williams; 50-J.Gibbens).",
+   "play_score": 99.5,
+   "process_score": 96.8,
+   "result_score": 93.5,
+   "execution_score": 95.0,
+   "game_id": "2026_12_WAS_ARI",
+   "play_id": 3149,
+   "win_prob_before": 0.815,
+   "result": {
+    "epa": 1.772,
+    "wpa": 0.041,
+    "yards": 14.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.044,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.155
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.17,
+    "over_expected_epa": 1.602,
+    "completion_prob": 0.775,
+    "air_yards": 4.0
+   }
+  },
+  {
+   "rank": 7,
+   "play_key": "2026_12_BAL_HOU_3831",
+   "week": 12,
+   "team": "HOU",
+   "opponent": "BAL",
+   "clock": "Q4 3:07",
+   "down": 1,
+   "distance": 10,
+   "yardline_100": 32.0,
+   "score_diff": -7,
+   "outcome": "touchdown",
+   "description": "(3:07) (Shotgun) 7-C.Stroud pass deep left to 18-M.Harrison for 32 yards, TOUCHDOWN.",
+   "play_score": 99.4,
+   "process_score": 90.4,
+   "result_score": 99.6,
+   "execution_score": 98.5,
+   "game_id": "2026_12_BAL_HOU",
+   "play_id": 3831,
+   "win_prob_before": 0.236,
+   "result": {
+    "epa": 2.959,
+    "wpa": 0.274,
+    "yards": 32.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.036,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.086
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.384,
+    "over_expected_epa": 2.575,
+    "completion_prob": 0.319,
+    "air_yards": 32.0
+   }
+  },
+  {
+   "rank": 8,
+   "play_key": "2026_12_CAR_TB_2292",
+   "week": 12,
+   "team": "TB",
+   "opponent": "CAR",
+   "clock": "Q3 14:55",
+   "down": 1,
+   "distance": 10,
+   "yardline_100": 69.0,
+   "score_diff": -10,
+   "outcome": "touchdown",
+   "description": "(14:55) 7-B.Irving right guard for 69 yards, TOUCHDOWN.",
+   "play_score": 99.3,
+   "process_score": 88.5,
+   "result_score": 99.8,
+   "execution_score": 99.8,
+   "game_id": "2026_12_CAR_TB",
+   "play_id": 2292,
+   "win_prob_before": 0.231,
+   "result": {
+    "epa": 4.367,
+    "wpa": 0.178,
+    "yards": 69.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "under center",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": 0.081,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": -0.017
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": -0.046,
+    "over_expected_epa": 4.413,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 9,
+   "play_key": "2026_12_PHI_DAL_3420",
+   "week": 12,
+   "team": "DAL",
+   "opponent": "PHI",
+   "clock": "Q4 13:04",
+   "down": 2,
+   "distance": 16,
+   "yardline_100": 71.0,
+   "score_diff": 7,
+   "outcome": null,
+   "description": "(13:04) (Shotgun) 4-D.Prescott pass deep left to 88-C.Lamb ran ob at PHI 32 for 39 yards (54-J.Trotter).",
+   "play_score": 99.3,
+   "process_score": 91.3,
+   "result_score": 97.9,
+   "execution_score": 96.3,
+   "game_id": "2026_12_PHI_DAL",
+   "play_id": 3420,
+   "win_prob_before": 0.828,
+   "result": {
+    "epa": 2.359,
+    "wpa": 0.076,
+    "yards": 39.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.037,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.094
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.485,
+    "over_expected_epa": 1.874,
+    "completion_prob": 0.543,
+    "air_yards": 18.0
+   }
+  },
+  {
+   "rank": 10,
+   "play_key": "2026_12_CHI_DET_3906",
+   "week": 12,
+   "team": "CHI",
+   "opponent": "DET",
+   "clock": "Q4 7:27",
+   "down": 1,
+   "distance": 10,
+   "yardline_100": 41.0,
+   "score_diff": -11,
+   "outcome": "touchdown",
+   "description": "(7:27) (No Huddle, Shotgun) 18-C.Williams pass deep right to 15-R.Odunze for 41 yards, TOUCHDOWN.",
+   "play_score": 99.2,
+   "process_score": 88.3,
+   "result_score": 99.2,
+   "execution_score": 98.8,
+   "game_id": "2026_12_CHI_DET",
+   "play_id": 3906,
+   "win_prob_before": 0.094,
+   "result": {
+    "epa": 3.217,
+    "wpa": 0.099,
+    "yards": 41.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.017,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.15
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.381,
+    "over_expected_epa": 2.836,
+    "completion_prob": 0.335,
+    "air_yards": 36.0
+   }
+  }
+ ]
+}

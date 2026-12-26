@@ -1,0 +1,437 @@
+{
+ "season": 2026,
+ "week": 9,
+ "output": "no_ftn",
+ "weeks_covered": [
+  1,
+  16
+ ],
+ "weights": {
+  "process": 0.45,
+  "result": 0.35,
+  "execution": 0.2
+ },
+ "generated": "2026-12-26T14:22:04+00:00",
+ "plays": [
+  {
+   "rank": 1,
+   "play_key": "2026_09_CIN_ATL_441",
+   "week": 9,
+   "team": "CIN",
+   "opponent": "ATL",
+   "clock": "Q1 8:55",
+   "down": 3,
+   "distance": 2,
+   "yardline_100": 47.0,
+   "score_diff": -7,
+   "outcome": "touchdown",
+   "description": "(8:55) (Shotgun) 9-J.Burrow pass deep right to 1-J.Chase for 47 yards, TOUCHDOWN.",
+   "play_score": 100.0,
+   "process_score": 99.4,
+   "result_score": 99.7,
+   "execution_score": 99.6,
+   "game_id": "2026_09_CIN_ATL",
+   "play_id": 441,
+   "win_prob_before": 0.318,
+   "result": {
+    "epa": 4.307,
+    "wpa": 0.127,
+    "yards": 47.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.095,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.154
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.622,
+    "over_expected_epa": 3.685,
+    "completion_prob": 0.336,
+    "air_yards": 42.0
+   }
+  },
+  {
+   "rank": 2,
+   "play_key": "2026_09_LA_WAS_3542",
+   "week": 9,
+   "team": "LA",
+   "opponent": "WAS",
+   "clock": "Q4 12:57",
+   "down": 2,
+   "distance": 7,
+   "yardline_100": 7.0,
+   "score_diff": 0,
+   "outcome": "touchdown",
+   "description": "(12:57) (Shotgun) 9-M.Stafford pass short left to 12-P.Nacua for 7 yards, TOUCHDOWN.",
+   "play_score": 99.9,
+   "process_score": 99.8,
+   "result_score": 98.4,
+   "execution_score": 96.3,
+   "game_id": "2026_09_LA_WAS",
+   "play_id": 3542,
+   "win_prob_before": 0.635,
+   "result": {
+    "epa": 1.935,
+    "wpa": 0.156,
+    "yards": 7.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.119,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.183
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.076,
+    "over_expected_epa": 1.859,
+    "completion_prob": 0.364,
+    "air_yards": 7.0
+   }
+  },
+  {
+   "rank": 3,
+   "play_key": "2026_09_GB_NE_152",
+   "week": 9,
+   "team": "GB",
+   "opponent": "NE",
+   "clock": "Q1 13:29",
+   "down": 2,
+   "distance": 9,
+   "yardline_100": 13.0,
+   "score_diff": 0,
+   "outcome": "touchdown",
+   "description": "(13:29) (Shotgun) 10-J.Love scrambles up the middle for 13 yards, TOUCHDOWN.",
+   "play_score": 99.8,
+   "process_score": 97.2,
+   "result_score": 96.9,
+   "execution_score": 98.0,
+   "game_id": "2026_09_GB_NE",
+   "play_id": 152,
+   "win_prob_before": 0.609,
+   "result": {
+    "epa": 2.465,
+    "wpa": 0.058,
+    "yards": 13.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.05,
+    "key_player_role": "qb_no_target",
+    "key_player_fit_epa": 0.0
+   },
+   "execution": {
+    "kind": "dropback",
+    "expected_epa": 0.094,
+    "over_expected_epa": 2.372,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 4,
+   "play_key": "2026_09_GB_NE_1826",
+   "week": 9,
+   "team": "GB",
+   "opponent": "NE",
+   "clock": "Q2 5:05",
+   "down": 1,
+   "distance": 10,
+   "yardline_100": 45.0,
+   "score_diff": 10,
+   "outcome": null,
+   "description": "(5:05) 10-J.Love pass deep left to 9-C.Watson to NE 2 for 43 yards (7-C.Davis). Penalty on NE-7-C.Davis, Defensive Pass Interference, declined. New England challenged the pass completion ruling, and the play was Upheld. The ruling on the field stands. (Timeout #1.)",
+   "play_score": 99.8,
+   "process_score": 97.1,
+   "result_score": 96.4,
+   "execution_score": 98.2,
+   "game_id": "2026_09_GB_NE",
+   "play_id": 1826,
+   "win_prob_before": 0.849,
+   "result": {
+    "epa": 3.07,
+    "wpa": 0.047,
+    "yards": 43.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "under center",
+    "box": null,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.038,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.183
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.616,
+    "over_expected_epa": 2.455,
+    "completion_prob": 0.278,
+    "air_yards": 40.0
+   }
+  },
+  {
+   "rank": 5,
+   "play_key": "2026_09_BUF_MIN_696",
+   "week": 9,
+   "team": "BUF",
+   "opponent": "MIN",
+   "clock": "Q1 4:08",
+   "down": 3,
+   "distance": 5,
+   "yardline_100": 39.0,
+   "score_diff": 0,
+   "outcome": null,
+   "description": "(4:08) (Shotgun) 17-J.Allen pass short right to 86-D.Kincaid to MIN 27 for 12 yards (55-E.Wilson; 44-J.Metellus).",
+   "play_score": 99.7,
+   "process_score": 97.8,
+   "result_score": 95.6,
+   "execution_score": 95.4,
+   "game_id": "2026_09_BUF_MIN",
+   "play_id": 696,
+   "win_prob_before": 0.484,
+   "result": {
+    "epa": 1.522,
+    "wpa": 0.07,
+    "yards": 12.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.041,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.201
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": -0.147,
+    "over_expected_epa": 1.67,
+    "completion_prob": 0.854,
+    "air_yards": -1.0
+   }
+  },
+  {
+   "rank": 6,
+   "play_key": "2026_09_CIN_ATL_1117",
+   "week": 9,
+   "team": "CIN",
+   "opponent": "ATL",
+   "clock": "Q2 14:19",
+   "down": 2,
+   "distance": 10,
+   "yardline_100": 14.0,
+   "score_diff": -3,
+   "outcome": null,
+   "description": "(14:19) (Shotgun) 9-J.Burrow pass short middle to 1-J.Chase to ATL 1 for 13 yards (31-X.Watts; 24-A.Terrell).",
+   "play_score": 99.7,
+   "process_score": 98.5,
+   "result_score": 95.2,
+   "execution_score": 95.0,
+   "game_id": "2026_09_CIN_ATL",
+   "play_id": 1117,
+   "win_prob_before": 0.532,
+   "result": {
+    "epa": 1.868,
+    "wpa": 0.052,
+    "yards": 13.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.063,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.154
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.277,
+    "over_expected_epa": 1.591,
+    "completion_prob": 0.796,
+    "air_yards": 5.0
+   }
+  },
+  {
+   "rank": 7,
+   "play_key": "2026_09_LV_SF_719",
+   "week": 9,
+   "team": "SF",
+   "opponent": "LV",
+   "clock": "Q1 5:27",
+   "down": 3,
+   "distance": 15,
+   "yardline_100": 36.0,
+   "score_diff": 7,
+   "outcome": null,
+   "description": "(5:27) (Shotgun) 13-B.Purdy scrambles left tackle to LV 18 for 18 yards (17-N.Dean).",
+   "play_score": 99.7,
+   "process_score": 95.3,
+   "result_score": 97.4,
+   "execution_score": 97.8,
+   "game_id": "2026_09_LV_SF",
+   "play_id": 719,
+   "win_prob_before": 0.747,
+   "result": {
+    "epa": 2.353,
+    "wpa": 0.067,
+    "yards": 18.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.038,
+    "key_player_role": "qb_no_target",
+    "key_player_fit_epa": 0.0
+   },
+   "execution": {
+    "kind": "dropback",
+    "expected_epa": 0.068,
+    "over_expected_epa": 2.285,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 8,
+   "play_key": "2026_09_CIN_ATL_1349",
+   "week": 9,
+   "team": "CIN",
+   "opponent": "ATL",
+   "clock": "Q2 10:46",
+   "down": 1,
+   "distance": 10,
+   "yardline_100": 88.0,
+   "score_diff": 4,
+   "outcome": null,
+   "description": "(10:46) (Shotgun) 9-J.Burrow pass short right to 1-J.Chase pushed ob at CIN 43 for 31 yards (3-J.Bates).",
+   "play_score": 99.5,
+   "process_score": 96.7,
+   "result_score": 94.9,
+   "execution_score": 94.3,
+   "game_id": "2026_09_CIN_ATL",
+   "play_id": 1349,
+   "win_prob_before": 0.632,
+   "result": {
+    "epa": 1.646,
+    "wpa": 0.056,
+    "yards": 31.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.044,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.154
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.151,
+    "over_expected_epa": 1.495,
+    "completion_prob": 0.793,
+    "air_yards": 5.0
+   }
+  },
+  {
+   "rank": 9,
+   "play_key": "2026_09_NYG_PHI_3124",
+   "week": 9,
+   "team": "NYG",
+   "opponent": "PHI",
+   "clock": "Q3 2:30",
+   "down": 2,
+   "distance": 5,
+   "yardline_100": 5.0,
+   "score_diff": -2,
+   "outcome": "touchdown",
+   "description": "(2:30) (Shotgun) 19-J.Winston pass short middle to 9-I.Likely for 5 yards, TOUCHDOWN.",
+   "play_score": 99.5,
+   "process_score": 96.1,
+   "result_score": 95.5,
+   "execution_score": 93.9,
+   "game_id": "2026_09_NYG_PHI",
+   "play_id": 3124,
+   "win_prob_before": 0.587,
+   "result": {
+    "epa": 1.538,
+    "wpa": 0.069,
+    "yards": 5.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.096,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.077
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.108,
+    "over_expected_epa": 1.43,
+    "completion_prob": 0.487,
+    "air_yards": 5.0
+   }
+  },
+  {
+   "rank": 10,
+   "play_key": "2026_09_CIN_ATL_172",
+   "week": 9,
+   "team": "ATL",
+   "opponent": "CIN",
+   "clock": "Q1 12:31",
+   "down": 3,
+   "distance": 1,
+   "yardline_100": 40.0,
+   "score_diff": 0,
+   "outcome": null,
+   "description": "(12:31) 7-B.Robinson left end to CIN 19 for 21 yards (99-M.Murphy; 49-B.Carter).",
+   "play_score": 99.4,
+   "process_score": 96.1,
+   "result_score": 94.5,
+   "execution_score": 93.2,
+   "game_id": "2026_09_CIN_ATL",
+   "play_id": 172,
+   "win_prob_before": 0.605,
+   "result": {
+    "epa": 1.563,
+    "wpa": 0.055,
+    "yards": 21.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "under center",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": 0.064,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": 0.012
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": 0.213,
+    "over_expected_epa": 1.35,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  }
+ ]
+}

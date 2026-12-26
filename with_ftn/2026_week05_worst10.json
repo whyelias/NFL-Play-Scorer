@@ -1,0 +1,437 @@
+{
+ "season": 2026,
+ "week": 5,
+ "output": "with_ftn",
+ "weeks_covered": [
+  1,
+  15
+ ],
+ "weights": {
+  "process": 0.45,
+  "result": 0.35,
+  "execution": 0.2
+ },
+ "generated": "2026-12-26T14:21:57+00:00",
+ "plays": [
+  {
+   "rank": 1,
+   "play_key": "2026_05_BAL_ATL_2667",
+   "week": 5,
+   "team": "ATL",
+   "opponent": "BAL",
+   "clock": "Q3 3:47",
+   "down": 4,
+   "distance": 2,
+   "yardline_100": 39.0,
+   "score_diff": 2,
+   "outcome": "turnover on downs",
+   "description": "(3:47) 62-C.Levin reported in as eligible. 9-M.Penix pass short left to 89-C.Woerner to BAL 41 for -2 yards (9-Z.Young) [44-M.Humphrey]. The Replay Official reviewed the pass completion ruling, and the play was REVERSED. 62-C.Levin reported in as eligible. 9-M.Penix pass incomplete short left to 89-C.Woerner [44-M.Humphrey]. ** Injury Update: BAL-14-K.Hamilton has returned to the game.",
+   "play_score": 0.0,
+   "process_score": 0.7,
+   "result_score": 1.0,
+   "execution_score": 1.6,
+   "game_id": "2026_05_BAL_ATL",
+   "play_id": 2667,
+   "win_prob_before": 0.688,
+   "result": {
+    "epa": -2.556,
+    "wpa": -0.128,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "under center",
+    "box": 9.0,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.08,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": -0.027
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.464,
+    "over_expected_epa": -3.02,
+    "completion_prob": 0.58,
+    "air_yards": -2.0
+   }
+  },
+  {
+   "rank": 2,
+   "play_key": "2026_05_HOU_TEN_1156",
+   "week": 5,
+   "team": "TEN",
+   "opponent": "HOU",
+   "clock": "Q2 12:17",
+   "down": 1,
+   "distance": 10,
+   "yardline_100": 50.0,
+   "score_diff": -3,
+   "outcome": "interception",
+   "description": "(12:17) 1-C.Ward pass short middle intended for 20-T.Pollard INTERCEPTED by 35-J.Hansen (55-D.Hunter) [55-D.Hunter] at HOU 40. 35-J.Hansen pushed ob at TEN 41 for 19 yards (84-G.Helm).",
+   "play_score": 0.0,
+   "process_score": 0.4,
+   "result_score": 0.2,
+   "execution_score": 0.4,
+   "game_id": "2026_05_HOU_TEN",
+   "play_id": 1156,
+   "win_prob_before": 0.47,
+   "result": {
+    "epa": -4.542,
+    "wpa": -0.165,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "under center",
+    "box": 7.0,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.053,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": -0.129
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.009,
+    "over_expected_epa": -4.551,
+    "completion_prob": 0.54,
+    "air_yards": 10.0
+   }
+  },
+  {
+   "rank": 3,
+   "play_key": "2026_05_CIN_MIA_1361",
+   "week": 5,
+   "team": "MIA",
+   "opponent": "CIN",
+   "clock": "Q2 10:32",
+   "down": 2,
+   "distance": 10,
+   "yardline_100": 50.0,
+   "score_diff": -7,
+   "outcome": "interception",
+   "description": "(10:32) (Shotgun) 2-M.Willis pass short left intended for 21-K.Coleman INTERCEPTED by 27-J.Battle (53-B.Mafe) at CIN 42. 27-J.Battle to CIN 49 for 7 yards (55-A.Brewer; 71-J.Savaiinaea).",
+   "play_score": 0.1,
+   "process_score": 2.7,
+   "result_score": 0.8,
+   "execution_score": 0.8,
+   "game_id": "2026_05_CIN_MIA",
+   "play_id": 1361,
+   "win_prob_before": 0.391,
+   "result": {
+    "epa": -3.646,
+    "wpa": -0.099,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": 6.0,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.028,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": -0.104
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.221,
+    "over_expected_epa": -3.868,
+    "completion_prob": 0.692,
+    "air_yards": 8.0
+   }
+  },
+  {
+   "rank": 4,
+   "play_key": "2026_05_DEN_LAC_3675",
+   "week": 5,
+   "team": "LAC",
+   "opponent": "DEN",
+   "clock": "Q4 8:06",
+   "down": 2,
+   "distance": 10,
+   "yardline_100": 68.0,
+   "score_diff": 0,
+   "outcome": "fumble lost",
+   "description": "(8:06) (Shotgun) 10-J.Herbert sacked at LAC 24 for -8 yards (99-Z.Allen). FUMBLES (99-Z.Allen) [99-Z.Allen], RECOVERED by DEN-51-Q.Robinson at LAC 23.",
+   "play_score": 0.1,
+   "process_score": 3.7,
+   "result_score": 0.1,
+   "execution_score": 0.5,
+   "game_id": "2026_05_DEN_LAC",
+   "play_id": 3675,
+   "win_prob_before": 0.55,
+   "result": {
+    "epa": -4.381,
+    "wpa": -0.206,
+    "yards": -9.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": 6.0,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.031,
+    "key_player_role": "qb_no_target",
+    "key_player_fit_epa": -0.572
+   },
+   "execution": {
+    "kind": "dropback",
+    "expected_epa": 0.007,
+    "over_expected_epa": -4.388,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 5,
+   "play_key": "2026_05_MIN_NO_2643",
+   "week": 5,
+   "team": "MIN",
+   "opponent": "NO",
+   "clock": "Q3 2:49",
+   "down": 3,
+   "distance": 15,
+   "yardline_100": 19.0,
+   "score_diff": 6,
+   "outcome": "fumble returned for a touchdown",
+   "description": "(2:49) (Shotgun) 1-K.Murray pass short left to 4-M.Price to NO 12 for 7 yards (22-M.Emerson; 20-P.Werner). FUMBLES (22-M.Emerson), RECOVERED by NO-7-J.Sanker at NO 13. 7-J.Sanker for 87 yards, TOUCHDOWN.",
+   "play_score": 0.1,
+   "process_score": 6.0,
+   "result_score": 0.0,
+   "execution_score": 0.0,
+   "game_id": "2026_05_MIN_NO",
+   "play_id": 2643,
+   "win_prob_before": 0.825,
+   "result": {
+    "epa": -7.793,
+    "wpa": -0.363,
+    "yards": 6.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": 5.0,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.027,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": -0.016
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": -0.183,
+    "over_expected_epa": -7.61,
+    "completion_prob": 0.876,
+    "air_yards": -2.0
+   }
+  },
+  {
+   "rank": 6,
+   "play_key": "2026_05_DEN_LAC_3873",
+   "week": 5,
+   "team": "LAC",
+   "opponent": "DEN",
+   "clock": "Q4 4:57",
+   "down": 2,
+   "distance": 7,
+   "yardline_100": 70.0,
+   "score_diff": -3,
+   "outcome": "sack",
+   "description": "(4:57) (Shotgun) 10-J.Herbert sacked at LAC 21 for -9 yards (93-D.Jones). FUMBLES (93-D.Jones) [93-D.Jones], and recovers at LAC 19.",
+   "play_score": 0.2,
+   "process_score": 2.1,
+   "result_score": 2.2,
+   "execution_score": 5.9,
+   "game_id": "2026_05_DEN_LAC",
+   "play_id": 3873,
+   "win_prob_before": 0.378,
+   "result": {
+    "epa": -1.393,
+    "wpa": -0.078,
+    "yards": -11.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": 6.0,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.042,
+    "key_player_role": "qb_no_target",
+    "key_player_fit_epa": -0.572
+   },
+   "execution": {
+    "kind": "dropback",
+    "expected_epa": 0.011,
+    "over_expected_epa": -1.403,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 7,
+   "play_key": "2026_05_NYG_WAS_3057",
+   "week": 5,
+   "team": "NYG",
+   "opponent": "WAS",
+   "clock": "Q3 1:28",
+   "down": 2,
+   "distance": 1,
+   "yardline_100": 1.0,
+   "score_diff": -13,
+   "outcome": null,
+   "description": "(1:28) 23-N.Harris left guard to WAS 3 for -2 yards (52-S.Styles).",
+   "play_score": 0.2,
+   "process_score": 0.5,
+   "result_score": 4.7,
+   "execution_score": 5.3,
+   "game_id": "2026_05_NYG_WAS",
+   "play_id": 3057,
+   "win_prob_before": 0.173,
+   "result": {
+    "epa": -1.321,
+    "wpa": -0.039,
+    "yards": -2.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "under center",
+    "box": 9.0,
+    "matchup_favours": "pass",
+    "call_edge_epa": -0.076,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": -0.051
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": 0.141,
+    "over_expected_epa": -1.462,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 8,
+   "play_key": "2026_05_SF_SEA_1482",
+   "week": 5,
+   "team": "SEA",
+   "opponent": "SF",
+   "clock": "Q2 8:31",
+   "down": 1,
+   "distance": 10,
+   "yardline_100": 91.0,
+   "score_diff": 3,
+   "outcome": "fumble lost",
+   "description": "(8:31) 23-E.Wilson right end to SEA 11 for 2 yards (54-F.Warner). FUMBLES (54-F.Warner), RECOVERED by SF-6-M.Mustapha at SEA 12. 6-M.Mustapha to SEA 11 for 1 yard (67-C.Cross).",
+   "play_score": 0.2,
+   "process_score": 6.9,
+   "result_score": 0.2,
+   "execution_score": 0.6,
+   "game_id": "2026_05_SF_SEA",
+   "play_id": 1482,
+   "win_prob_before": 0.7,
+   "result": {
+    "epa": -4.19,
+    "wpa": -0.196,
+    "yards": 2.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "under center",
+    "box": 7.0,
+    "matchup_favours": "pass",
+    "call_edge_epa": -0.022,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": -0.042
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": -0.012,
+    "over_expected_epa": -4.178,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 9,
+   "play_key": "2026_05_SF_SEA_2147",
+   "week": 5,
+   "team": "SEA",
+   "opponent": "SF",
+   "clock": "Q2 0:18",
+   "down": 1,
+   "distance": 10,
+   "yardline_100": 96.0,
+   "score_diff": -1,
+   "outcome": "fumble returned for a touchdown",
+   "description": "(:18) 36-G.Holani left guard to SEA 0 for -4 yards (93-G.Halton). FUMBLES (93-G.Halton), touched at SEA 0, RECOVERED by SF-93-G.Halton at SEA -4. TOUCHDOWN.",
+   "play_score": 0.2,
+   "process_score": 6.8,
+   "result_score": 0.0,
+   "execution_score": 0.1,
+   "game_id": "2026_05_SF_SEA",
+   "play_id": 2147,
+   "win_prob_before": 0.535,
+   "result": {
+    "epa": -6.597,
+    "wpa": -0.295,
+    "yards": -4.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "under center",
+    "box": 7.0,
+    "matchup_favours": "pass",
+    "call_edge_epa": -0.021,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": -0.046
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": -0.141,
+    "over_expected_epa": -6.455,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 10,
+   "play_key": "2026_05_PHI_JAX_3097",
+   "week": 5,
+   "team": "PHI",
+   "opponent": "JAX",
+   "clock": "Q3 3:51",
+   "down": 4,
+   "distance": 3,
+   "yardline_100": 43.0,
+   "score_diff": 4,
+   "outcome": "turnover on downs",
+   "description": "(3:51) (Shotgun) 1-J.Hurts pass incomplete short right to 9-M.Lemon (12-T.Hunter).",
+   "play_score": 0.3,
+   "process_score": 7.4,
+   "result_score": 1.8,
+   "execution_score": 2.0,
+   "game_id": "2026_05_PHI_JAX",
+   "play_id": 3097,
+   "win_prob_before": 0.665,
+   "result": {
+    "epa": -1.752,
+    "wpa": -0.078,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": 6.0,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.024,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": -0.014
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.825,
+    "over_expected_epa": -2.577,
+    "completion_prob": 0.666,
+    "air_yards": 3.0
+   }
+  }
+ ]
+}

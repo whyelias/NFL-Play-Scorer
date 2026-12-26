@@ -1,0 +1,437 @@
+{
+ "season": 2026,
+ "week": 5,
+ "output": "with_ftn",
+ "weeks_covered": [
+  1,
+  15
+ ],
+ "weights": {
+  "process": 0.45,
+  "result": 0.35,
+  "execution": 0.2
+ },
+ "generated": "2026-12-26T14:21:57+00:00",
+ "plays": [
+  {
+   "rank": 1,
+   "play_key": "2026_05_SF_SEA_2821",
+   "week": 5,
+   "team": "SEA",
+   "opponent": "SF",
+   "clock": "Q3 5:59",
+   "down": 3,
+   "distance": 3,
+   "yardline_100": 16.0,
+   "score_diff": -5,
+   "outcome": "touchdown",
+   "description": "(5:59) (Shotgun) 14-S.Darnold pass short right to 11-J.Smith-Njigba for 16 yards, TOUCHDOWN.",
+   "play_score": 100.0,
+   "process_score": 99.9,
+   "result_score": 98.7,
+   "execution_score": 97.8,
+   "game_id": "2026_05_SF_SEA",
+   "play_id": 2821,
+   "win_prob_before": 0.473,
+   "result": {
+    "epa": 2.452,
+    "wpa": 0.107,
+    "yards": 16.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": 7.0,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.089,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.285
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.153,
+    "over_expected_epa": 2.299,
+    "completion_prob": 0.75,
+    "air_yards": 2.0
+   }
+  },
+  {
+   "rank": 2,
+   "play_key": "2026_05_BAL_ATL_2215",
+   "week": 5,
+   "team": "ATL",
+   "opponent": "BAL",
+   "clock": "Q3 11:33",
+   "down": 1,
+   "distance": 10,
+   "yardline_100": 41.0,
+   "score_diff": 5,
+   "outcome": null,
+   "description": "(11:33) 7-Bi.Robinson left tackle to BAL 3 for 38 yards (24-M.Starks).",
+   "play_score": 99.9,
+   "process_score": 99.8,
+   "result_score": 97.0,
+   "execution_score": 97.7,
+   "game_id": "2026_05_BAL_ATL",
+   "play_id": 2215,
+   "win_prob_before": 0.789,
+   "result": {
+    "epa": 2.24,
+    "wpa": 0.065,
+    "yards": 38.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "under center",
+    "box": 6.0,
+    "matchup_favours": "run",
+    "call_edge_epa": 0.094,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": 0.044
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": -0.01,
+    "over_expected_epa": 2.25,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 3,
+   "play_key": "2026_05_CHI_GB_423",
+   "week": 5,
+   "team": "GB",
+   "opponent": "CHI",
+   "clock": "Q1 5:57",
+   "down": 1,
+   "distance": 10,
+   "yardline_100": 42.0,
+   "score_diff": 0,
+   "outcome": "touchdown",
+   "description": "(5:57) 10-J.Love pass deep left to 9-C.Watson for 42 yards, TOUCHDOWN.",
+   "play_score": 99.9,
+   "process_score": 97.9,
+   "result_score": 99.1,
+   "execution_score": 98.7,
+   "game_id": "2026_05_CHI_GB",
+   "play_id": 423,
+   "win_prob_before": 0.655,
+   "result": {
+    "epa": 3.139,
+    "wpa": 0.098,
+    "yards": 42.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "under center",
+    "box": 8.0,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.08,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.131
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.381,
+    "over_expected_epa": 2.758,
+    "completion_prob": 0.283,
+    "air_yards": 42.0
+   }
+  },
+  {
+   "rank": 4,
+   "play_key": "2026_05_DET_ARI_1946",
+   "week": 5,
+   "team": "DET",
+   "opponent": "ARI",
+   "clock": "Q2 4:55",
+   "down": 4,
+   "distance": 4,
+   "yardline_100": 8.0,
+   "score_diff": 7,
+   "outcome": "touchdown",
+   "description": "(4:55) (Shotgun) 16-J.Goff pass short left to 1-J.Williams for 8 yards, TOUCHDOWN.",
+   "play_score": 99.9,
+   "process_score": 97.9,
+   "result_score": 98.3,
+   "execution_score": 99.3,
+   "game_id": "2026_05_DET_ARI",
+   "play_id": 1946,
+   "win_prob_before": 0.759,
+   "result": {
+    "epa": 3.822,
+    "wpa": 0.068,
+    "yards": 8.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": 6.0,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.056,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.172
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.481,
+    "over_expected_epa": 3.341,
+    "completion_prob": 0.441,
+    "air_yards": 8.0
+   }
+  },
+  {
+   "rank": 5,
+   "play_key": "2026_05_IND_PIT_2676",
+   "week": 5,
+   "team": "PIT",
+   "opponent": "IND",
+   "clock": "Q3 7:16",
+   "down": 1,
+   "distance": 10,
+   "yardline_100": 50.0,
+   "score_diff": 1,
+   "outcome": "touchdown",
+   "description": "(7:16) 30-J.Warren left guard for 50 yards, TOUCHDOWN.",
+   "play_score": 99.9,
+   "process_score": 97.4,
+   "result_score": 99.5,
+   "execution_score": 99.5,
+   "game_id": "2026_05_IND_PIT",
+   "play_id": 2676,
+   "win_prob_before": 0.677,
+   "result": {
+    "epa": 3.46,
+    "wpa": 0.122,
+    "yards": 50.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "under center",
+    "box": 7.0,
+    "matchup_favours": "run",
+    "call_edge_epa": 0.058,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": 0.025
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": -0.078,
+    "over_expected_epa": 3.537,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 6,
+   "play_key": "2026_05_BUF_LA_4065",
+   "week": 5,
+   "team": "BUF",
+   "opponent": "LA",
+   "clock": "Q4 2:00",
+   "down": 2,
+   "distance": 17,
+   "yardline_100": 26.0,
+   "score_diff": 0,
+   "outcome": null,
+   "description": "(2:00) (Shotgun) 17-J.Allen scrambles right guard to LA 5 for 21 yards (30-J.Wallace; 3-K.Curl).",
+   "play_score": 99.8,
+   "process_score": 96.9,
+   "result_score": 98.8,
+   "execution_score": 97.5,
+   "game_id": "2026_05_BUF_LA",
+   "play_id": 4065,
+   "win_prob_before": 0.668,
+   "result": {
+    "epa": 2.337,
+    "wpa": 0.117,
+    "yards": 21.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": 5.0,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.053,
+    "key_player_role": "qb_no_target",
+    "key_player_fit_epa": 0.0
+   },
+   "execution": {
+    "kind": "dropback",
+    "expected_epa": 0.166,
+    "over_expected_epa": 2.172,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 7,
+   "play_key": "2026_05_TB_DAL_2389",
+   "week": 5,
+   "team": "DAL",
+   "opponent": "TB",
+   "clock": "Q3 12:45",
+   "down": 3,
+   "distance": 3,
+   "yardline_100": 61.0,
+   "score_diff": -4,
+   "outcome": null,
+   "description": "(12:45) (Shotgun) 4-D.Prescott pass short left to 3-G.Pickens to TB 34 for 27 yards (5-I.Melifonwu).",
+   "play_score": 99.8,
+   "process_score": 99.8,
+   "result_score": 96.9,
+   "execution_score": 93.2,
+   "game_id": "2026_05_TB_DAL",
+   "play_id": 2389,
+   "win_prob_before": 0.409,
+   "result": {
+    "epa": 1.697,
+    "wpa": 0.086,
+    "yards": 27.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": 8.0,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.095,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.202
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.34,
+    "over_expected_epa": 1.357,
+    "completion_prob": 0.649,
+    "air_yards": 8.0
+   }
+  },
+  {
+   "rank": 8,
+   "play_key": "2026_05_CIN_MIA_116",
+   "week": 5,
+   "team": "CIN",
+   "opponent": "MIA",
+   "clock": "Q1 14:08",
+   "down": 3,
+   "distance": 4,
+   "yardline_100": 4.0,
+   "score_diff": 0,
+   "outcome": "touchdown",
+   "description": "(14:08) (Shotgun) 9-J.Burrow pass short left to 88-M.Gesicki for 4 yards, TOUCHDOWN.",
+   "play_score": 99.7,
+   "process_score": 99.2,
+   "result_score": 91.9,
+   "execution_score": 98.6,
+   "game_id": "2026_05_CIN_MIA",
+   "play_id": 116,
+   "win_prob_before": 0.571,
+   "result": {
+    "epa": 2.484,
+    "wpa": 0.026,
+    "yards": 4.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": 6.0,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.131,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.15
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": -0.203,
+    "over_expected_epa": 2.688,
+    "completion_prob": 0.421,
+    "air_yards": 4.0
+   }
+  },
+  {
+   "rank": 9,
+   "play_key": "2026_05_IND_PIT_1270",
+   "week": 5,
+   "team": "IND",
+   "opponent": "PIT",
+   "clock": "Q2 11:44",
+   "down": 4,
+   "distance": 1,
+   "yardline_100": 25.0,
+   "score_diff": -8,
+   "outcome": null,
+   "description": "(11:44) 17-D.Jones up the middle to PIT 23 for 2 yards (23-D.Everette).",
+   "play_score": 99.7,
+   "process_score": 100.0,
+   "result_score": 94.2,
+   "execution_score": 95.3,
+   "game_id": "2026_05_IND_PIT",
+   "play_id": 1270,
+   "win_prob_before": 0.237,
+   "result": {
+    "epa": 1.408,
+    "wpa": 0.058,
+    "yards": 2.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "under center",
+    "box": 7.0,
+    "matchup_favours": "run",
+    "call_edge_epa": 0.094,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": 0.105
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": -0.234,
+    "over_expected_epa": 1.642,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 10,
+   "play_key": "2026_05_MIN_NO_954",
+   "week": 5,
+   "team": "NO",
+   "opponent": "MIN",
+   "clock": "Q2 13:01",
+   "down": 4,
+   "distance": 2,
+   "yardline_100": 41.0,
+   "score_diff": -3,
+   "outcome": null,
+   "description": "(13:01) (Shotgun) 6-T.Shough pass short right to 12-C.Olave to MIN 36 for 5 yards (51-B.Cashman).",
+   "play_score": 99.7,
+   "process_score": 99.5,
+   "result_score": 96.4,
+   "execution_score": 90.9,
+   "game_id": "2026_05_MIN_NO",
+   "play_id": 954,
+   "win_prob_before": 0.532,
+   "result": {
+    "epa": 1.791,
+    "wpa": 0.07,
+    "yards": 5.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": 7.0,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.061,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.233
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.662,
+    "over_expected_epa": 1.129,
+    "completion_prob": 0.746,
+    "air_yards": 2.0
+   }
+  }
+ ]
+}

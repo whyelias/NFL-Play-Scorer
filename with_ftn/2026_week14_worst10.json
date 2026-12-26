@@ -1,0 +1,437 @@
+{
+ "season": 2026,
+ "week": 14,
+ "output": "with_ftn",
+ "weeks_covered": [
+  1,
+  15
+ ],
+ "weights": {
+  "process": 0.45,
+  "result": 0.35,
+  "execution": 0.2
+ },
+ "generated": "2026-12-26T14:21:57+00:00",
+ "plays": [
+  {
+   "rank": 1,
+   "play_key": "2026_14_IND_PHI_1047",
+   "week": 14,
+   "team": "IND",
+   "opponent": "PHI",
+   "clock": "Q2 12:12",
+   "down": 2,
+   "distance": 10,
+   "yardline_100": 51.0,
+   "score_diff": 3,
+   "outcome": "fumble lost",
+   "description": "(12:12) (No Huddle, Shotgun) 5-A.Richardson pass short middle to 80-D.Burks to PHI 38 for 13 yards (29-M.Epps). Philadelphia challenged the runner was down by contact ruling, and the play was REVERSED. (No Huddle, Shotgun) 5-A.Richardson pass short middle to 80-D.Burks to PHI 38 for 13 yards (29-M.Epps). FUMBLES (29-M.Epps), RECOVERED by PHI-27-Q.Mitchell at PHI 37.",
+   "play_score": 0.0,
+   "process_score": 0.3,
+   "result_score": 0.8,
+   "execution_score": 1.1,
+   "game_id": "2026_14_IND_PHI",
+   "play_id": 1047,
+   "win_prob_before": 0.682,
+   "result": {
+    "epa": -3.008,
+    "wpa": -0.14,
+    "yards": 13.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": 6.0,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.079,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": -0.049
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.53,
+    "over_expected_epa": -3.538,
+    "completion_prob": 0.713,
+    "air_yards": 12.0
+   }
+  },
+  {
+   "rank": 2,
+   "play_key": "2026_14_PIT_JAX_3064",
+   "week": 14,
+   "team": "PIT",
+   "opponent": "JAX",
+   "clock": "Q4 13:31",
+   "down": 3,
+   "distance": 2,
+   "yardline_100": 52.0,
+   "score_diff": -11,
+   "outcome": null,
+   "description": "(13:31) (Shotgun) 2-M.Rudolph pass short right to 17-G.Bernard pushed ob at PIT 47 for -1 yards (1-M.Brown).",
+   "play_score": 0.2,
+   "process_score": 2.4,
+   "result_score": 2.4,
+   "execution_score": 6.4,
+   "game_id": "2026_14_PIT_JAX",
+   "play_id": 3064,
+   "win_prob_before": 0.144,
+   "result": {
+    "epa": -1.537,
+    "wpa": -0.06,
+    "yards": -1.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": 5.0,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.039,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": -0.029
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": -0.176,
+    "over_expected_epa": -1.361,
+    "completion_prob": 0.71,
+    "air_yards": 0.0
+   }
+  },
+  {
+   "rank": 3,
+   "play_key": "2026_14_CHI_MIA_1255",
+   "week": 14,
+   "team": "MIA",
+   "opponent": "CHI",
+   "clock": "Q2 11:46",
+   "down": 2,
+   "distance": 6,
+   "yardline_100": 64.0,
+   "score_diff": -13,
+   "outcome": null,
+   "description": "(11:46) 62-J.Kingston reported in as eligible. 14-K.McCord pass incomplete short left. PENALTY on MIA-14-K.McCord, Intentional Grounding, 19 yards, enforced at MIA 36.",
+   "play_score": 0.3,
+   "process_score": 6.2,
+   "result_score": 3.2,
+   "execution_score": 2.5,
+   "game_id": "2026_14_CHI_MIA",
+   "play_id": 1255,
+   "win_prob_before": 0.197,
+   "result": {
+    "epa": -2.051,
+    "wpa": -0.041,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "under center",
+    "box": 5.0,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.096,
+    "key_player_role": "qb_no_target",
+    "key_player_fit_epa": -0.319
+   },
+   "execution": {
+    "kind": "dropback",
+    "expected_epa": 0.0,
+    "over_expected_epa": -2.051,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 4,
+   "play_key": "2026_14_PIT_JAX_3321",
+   "week": 14,
+   "team": "PIT",
+   "opponent": "JAX",
+   "clock": "Q4 9:05",
+   "down": 2,
+   "distance": 9,
+   "yardline_100": 66.0,
+   "score_diff": -11,
+   "outcome": "interception",
+   "description": "(9:05) (Shotgun) 2-M.Rudolph pass short right intended for 17-G.Bernard INTERCEPTED by 12-T.Hunter at PIT 35. 12-T.Hunter ran ob at PIT 7 for 28 yards (13-R.Dowdle; 2-M.Rudolph).",
+   "play_score": 0.3,
+   "process_score": 8.3,
+   "result_score": 2.1,
+   "execution_score": 0.2,
+   "game_id": "2026_14_PIT_JAX",
+   "play_id": 3321,
+   "win_prob_before": 0.072,
+   "result": {
+    "epa": -5.246,
+    "wpa": -0.044,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": 7.0,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.018,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": -0.029
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": -0.021,
+    "over_expected_epa": -5.225,
+    "completion_prob": 0.813,
+    "air_yards": 1.0
+   }
+  },
+  {
+   "rank": 5,
+   "play_key": "2026_14_TB_BAL_3251",
+   "week": 14,
+   "team": "TB",
+   "opponent": "BAL",
+   "clock": "Q4 13:59",
+   "down": 1,
+   "distance": 10,
+   "yardline_100": 69.0,
+   "score_diff": -2,
+   "outcome": "sack",
+   "description": "(13:59) (Shotgun) 6-B.Mayfield sacked at TB 25 for -6 yards (9-Z.Young).",
+   "play_score": 0.4,
+   "process_score": 1.8,
+   "result_score": 5.7,
+   "execution_score": 12.4,
+   "game_id": "2026_14_TB_BAL",
+   "play_id": 3251,
+   "win_prob_before": 0.415,
+   "result": {
+    "epa": -0.966,
+    "wpa": -0.049,
+    "yards": -6.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": 6.0,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.042,
+    "key_player_role": "qb_no_target",
+    "key_player_fit_epa": -0.587
+   },
+   "execution": {
+    "kind": "dropback",
+    "expected_epa": 0.022,
+    "over_expected_epa": -0.989,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 6,
+   "play_key": "2026_14_LAC_LV_2656",
+   "week": 14,
+   "team": "LAC",
+   "opponent": "LV",
+   "clock": "Q3 10:37",
+   "down": 2,
+   "distance": 11,
+   "yardline_100": 61.0,
+   "score_diff": 12,
+   "outcome": "sack",
+   "description": "(10:37) (Shotgun) 10-J.Herbert sacked at LAC 33 for -6 yards (sack split by 97-T.Hemingway and 7-Q.Walker).",
+   "play_score": 0.6,
+   "process_score": 1.2,
+   "result_score": 9.3,
+   "execution_score": 10.5,
+   "game_id": "2026_14_LAC_LV",
+   "play_id": 2656,
+   "win_prob_before": 0.867,
+   "result": {
+    "epa": -1.11,
+    "wpa": -0.026,
+    "yards": -6.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": 6.0,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.037,
+    "key_player_role": "qb_no_target",
+    "key_player_fit_epa": -0.689
+   },
+   "execution": {
+    "kind": "dropback",
+    "expected_epa": -0.027,
+    "over_expected_epa": -1.083,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 7,
+   "play_key": "2026_14_LA_SF_345",
+   "week": 14,
+   "team": "LA",
+   "opponent": "SF",
+   "clock": "Q1 8:29",
+   "down": 1,
+   "distance": 5,
+   "yardline_100": 5.0,
+   "score_diff": 0,
+   "outcome": null,
+   "description": "(8:29) 9-M.Stafford up the middle to SF 9 for -4 yards (65-M.Jackson).",
+   "play_score": 0.7,
+   "process_score": 2.0,
+   "result_score": 11.3,
+   "execution_score": 9.2,
+   "game_id": "2026_14_LA_SF",
+   "play_id": 345,
+   "win_prob_before": 0.595,
+   "result": {
+    "epa": -1.054,
+    "wpa": -0.022,
+    "yards": -4.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "under center",
+    "box": 7.0,
+    "matchup_favours": "pass",
+    "call_edge_epa": -0.034,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": -0.076
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": 0.106,
+    "over_expected_epa": -1.16,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 8,
+   "play_key": "2026_14_TB_BAL_2630",
+   "week": 14,
+   "team": "TB",
+   "opponent": "BAL",
+   "clock": "Q3 4:55",
+   "down": 4,
+   "distance": 3,
+   "yardline_100": 43.0,
+   "score_diff": -2,
+   "outcome": "turnover on downs",
+   "description": "(4:55) (Shotgun) 6-B.Mayfield sacked at TB 49 for -8 yards (32-T.Simpson).",
+   "play_score": 0.7,
+   "process_score": 12.9,
+   "result_score": 0.9,
+   "execution_score": 1.9,
+   "game_id": "2026_14_TB_BAL",
+   "play_id": 2630,
+   "win_prob_before": 0.421,
+   "result": {
+    "epa": -2.488,
+    "wpa": -0.164,
+    "yards": -8.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": 6.0,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.01,
+    "key_player_role": "qb_no_target",
+    "key_player_fit_epa": -0.587
+   },
+   "execution": {
+    "kind": "dropback",
+    "expected_epa": 0.323,
+    "over_expected_epa": -2.81,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 9,
+   "play_key": "2026_14_CHI_MIA_2809",
+   "week": 14,
+   "team": "MIA",
+   "opponent": "CHI",
+   "clock": "Q3 8:04",
+   "down": 2,
+   "distance": 7,
+   "yardline_100": 36.0,
+   "score_diff": -6,
+   "outcome": null,
+   "description": "(8:04) 14-K.McCord pass incomplete short right to 18-C.Bell.",
+   "play_score": 0.8,
+   "process_score": 0.2,
+   "result_score": 13.3,
+   "execution_score": 12.3,
+   "game_id": "2026_14_CHI_MIA",
+   "play_id": 2809,
+   "win_prob_before": 0.379,
+   "result": {
+    "epa": -0.567,
+    "wpa": -0.034,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "under center",
+    "box": 5.0,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.079,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": -0.055
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.425,
+    "over_expected_epa": -0.993,
+    "completion_prob": 0.611,
+    "air_yards": 13.0
+   }
+  },
+  {
+   "rank": 10,
+   "play_key": "2026_14_LAC_LV_2945",
+   "week": 14,
+   "team": "LV",
+   "opponent": "LAC",
+   "clock": "Q3 4:49",
+   "down": 3,
+   "distance": 4,
+   "yardline_100": 35.0,
+   "score_diff": -12,
+   "outcome": "sack",
+   "description": "(4:49) (Shotgun) 15-F.Mendoza sacked at LAC 38 for -3 yards (52-K.Mack). FUMBLES (52-K.Mack) [52-K.Mack], touched at LAC 37, and recovers at LAC 36.",
+   "play_score": 0.8,
+   "process_score": 11.6,
+   "result_score": 2.8,
+   "execution_score": 5.0,
+   "game_id": "2026_14_LAC_LV",
+   "play_id": 2945,
+   "win_prob_before": 0.162,
+   "result": {
+    "epa": -1.562,
+    "wpa": -0.051,
+    "yards": -1.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": 5.0,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.045,
+    "key_player_role": "qb_no_target",
+    "key_player_fit_epa": -0.234
+   },
+   "execution": {
+    "kind": "dropback",
+    "expected_epa": -0.069,
+    "over_expected_epa": -1.493,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  }
+ ]
+}

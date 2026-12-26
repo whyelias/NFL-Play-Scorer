@@ -1,0 +1,437 @@
+{
+ "season": 2026,
+ "week": 2,
+ "output": "with_ftn",
+ "weeks_covered": [
+  1,
+  15
+ ],
+ "weights": {
+  "process": 0.45,
+  "result": 0.35,
+  "execution": 0.2
+ },
+ "generated": "2026-12-26T14:21:57+00:00",
+ "plays": [
+  {
+   "rank": 1,
+   "play_key": "2026_02_IND_KC_2035",
+   "week": 2,
+   "team": "IND",
+   "opponent": "KC",
+   "clock": "Q2 1:04",
+   "down": 1,
+   "distance": 10,
+   "yardline_100": 24.0,
+   "score_diff": -4,
+   "outcome": "touchdown",
+   "description": "(1:04) 28-J.Taylor right end for 24 yards, TOUCHDOWN.",
+   "play_score": 100.0,
+   "process_score": 99.2,
+   "result_score": 98.7,
+   "execution_score": 98.8,
+   "game_id": "2026_02_IND_KC",
+   "play_id": 2035,
+   "win_prob_before": 0.426,
+   "result": {
+    "epa": 2.957,
+    "wpa": 0.084,
+    "yards": 24.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "under center",
+    "box": 6.0,
+    "matchup_favours": "run",
+    "call_edge_epa": 0.085,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": 0.029
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": 0.171,
+    "over_expected_epa": 2.785,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 2,
+   "play_key": "2026_02_NO_BAL_3928",
+   "week": 2,
+   "team": "NO",
+   "opponent": "BAL",
+   "clock": "Q4 1:32",
+   "down": 4,
+   "distance": 1,
+   "yardline_100": 1.0,
+   "score_diff": 0,
+   "outcome": "touchdown",
+   "description": "(1:32) 6-T.Shough up the middle for 1 yard, TOUCHDOWN. The Replay Official reviewed the runner broke the plane ruling, and the play was Upheld. The ruling on the field stands.",
+   "play_score": 100.0,
+   "process_score": 99.7,
+   "result_score": 98.9,
+   "execution_score": 98.4,
+   "game_id": "2026_02_NO_BAL",
+   "play_id": 3928,
+   "win_prob_before": 0.768,
+   "result": {
+    "epa": 2.306,
+    "wpa": 0.136,
+    "yards": 1.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "under center",
+    "box": 7.0,
+    "matchup_favours": "run",
+    "call_edge_epa": 0.143,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": 0.033
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": -0.283,
+    "over_expected_epa": 2.589,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 3,
+   "play_key": "2026_02_JAX_DEN_1101",
+   "week": 2,
+   "team": "JAX",
+   "opponent": "DEN",
+   "clock": "Q2 13:06",
+   "down": 2,
+   "distance": 18,
+   "yardline_100": 33.0,
+   "score_diff": 0,
+   "outcome": null,
+   "description": "(13:06) (Shotgun) 16-T.Lawrence pass deep middle to 11-P.Washington to DEN 1 for 32 yards (22-B.Jones).",
+   "play_score": 99.9,
+   "process_score": 97.7,
+   "result_score": 98.8,
+   "execution_score": 98.2,
+   "game_id": "2026_02_JAX_DEN",
+   "play_id": 1101,
+   "win_prob_before": 0.571,
+   "result": {
+    "epa": 3.387,
+    "wpa": 0.082,
+    "yards": 32.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": 7.0,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.061,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.153
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.926,
+    "over_expected_epa": 2.461,
+    "completion_prob": 0.361,
+    "air_yards": 28.0
+   }
+  },
+  {
+   "rank": 4,
+   "play_key": "2026_02_SEA_ARI_2310",
+   "week": 2,
+   "team": "SEA",
+   "opponent": "ARI",
+   "clock": "Q3 12:31",
+   "down": 3,
+   "distance": 7,
+   "yardline_100": 7.0,
+   "score_diff": 0,
+   "outcome": "touchdown",
+   "description": "(12:31) (Shotgun) 2-D.Lock pass short middle to 11-J.Smith-Njigba for 7 yards, TOUCHDOWN.",
+   "play_score": 99.9,
+   "process_score": 97.0,
+   "result_score": 99.1,
+   "execution_score": 98.7,
+   "game_id": "2026_02_SEA_ARI",
+   "play_id": 2310,
+   "win_prob_before": 0.586,
+   "result": {
+    "epa": 2.789,
+    "wpa": 0.113,
+    "yards": 7.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": 7.0,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.038,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.22
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.042,
+    "over_expected_epa": 2.747,
+    "completion_prob": 0.467,
+    "air_yards": 7.0
+   }
+  },
+  {
+   "rank": 5,
+   "play_key": "2026_02_IND_KC_3427",
+   "week": 2,
+   "team": "IND",
+   "opponent": "KC",
+   "clock": "Q4 9:07",
+   "down": 4,
+   "distance": 1,
+   "yardline_100": 25.0,
+   "score_diff": -7,
+   "outcome": null,
+   "description": "(9:07) 17-D.Jones up the middle to KC 22 for 3 yards (56-G.Karlaftis; 95-C.Jones).",
+   "play_score": 99.8,
+   "process_score": 99.9,
+   "result_score": 95.6,
+   "execution_score": 95.7,
+   "game_id": "2026_02_IND_KC",
+   "play_id": 3427,
+   "win_prob_before": 0.217,
+   "result": {
+    "epa": 1.4,
+    "wpa": 0.082,
+    "yards": 3.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "under center",
+    "box": 7.0,
+    "matchup_favours": "run",
+    "call_edge_epa": 0.154,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": 0.049
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": -0.326,
+    "over_expected_epa": 1.726,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 6,
+   "play_key": "2026_02_NO_BAL_3590",
+   "week": 2,
+   "team": "NO",
+   "opponent": "BAL",
+   "clock": "Q4 5:41",
+   "down": 4,
+   "distance": 1,
+   "yardline_100": 44.0,
+   "score_diff": 0,
+   "outcome": null,
+   "description": "(5:41) (No Huddle) 6-T.Shough up the middle to BAL 43 for 1 yard (14-K.Hamilton).",
+   "play_score": 99.7,
+   "process_score": 99.7,
+   "result_score": 96.5,
+   "execution_score": 89.9,
+   "game_id": "2026_02_NO_BAL",
+   "play_id": 3590,
+   "win_prob_before": 0.461,
+   "result": {
+    "epa": 1.481,
+    "wpa": 0.104,
+    "yards": 1.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "under center",
+    "box": 6.0,
+    "matchup_favours": "run",
+    "call_edge_epa": 0.161,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": 0.033
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": 0.421,
+    "over_expected_epa": 1.061,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 7,
+   "play_key": "2026_02_PHI_TEN_2839",
+   "week": 2,
+   "team": "TEN",
+   "opponent": "PHI",
+   "clock": "Q3 1:03",
+   "down": 3,
+   "distance": 1,
+   "yardline_100": 1.0,
+   "score_diff": -7,
+   "outcome": "touchdown",
+   "description": "(1:03) 1-C.Ward scrambles left end for 1 yard, TOUCHDOWN.",
+   "play_score": 99.6,
+   "process_score": 99.3,
+   "result_score": 94.7,
+   "execution_score": 91.6,
+   "game_id": "2026_02_PHI_TEN",
+   "play_id": 2839,
+   "win_prob_before": 0.413,
+   "result": {
+    "epa": 1.115,
+    "wpa": 0.106,
+    "yards": 1.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "under center",
+    "box": 11.0,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.2,
+    "key_player_role": "qb_no_target",
+    "key_player_fit_epa": 0.0
+   },
+   "execution": {
+    "kind": "dropback",
+    "expected_epa": -0.072,
+    "over_expected_epa": 1.188,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 8,
+   "play_key": "2026_02_PHI_TEN_3060",
+   "week": 2,
+   "team": "TEN",
+   "opponent": "PHI",
+   "clock": "Q4 14:26",
+   "down": 2,
+   "distance": 8,
+   "yardline_100": 79.0,
+   "score_diff": 0,
+   "outcome": null,
+   "description": "(14:26) 20-T.Pollard left tackle to TEN 39 for 18 yards (27-Q.Mitchell).",
+   "play_score": 99.6,
+   "process_score": 99.3,
+   "result_score": 93.1,
+   "execution_score": 92.6,
+   "game_id": "2026_02_PHI_TEN",
+   "play_id": 3060,
+   "win_prob_before": 0.541,
+   "result": {
+    "epa": 1.29,
+    "wpa": 0.054,
+    "yards": 18.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "under center",
+    "box": 6.0,
+    "matchup_favours": "run",
+    "call_edge_epa": 0.091,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": 0.029
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": 0.001,
+    "over_expected_epa": 1.29,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 9,
+   "play_key": "2026_02_IND_KC_813",
+   "week": 2,
+   "team": "IND",
+   "opponent": "KC",
+   "clock": "Q1 2:27",
+   "down": 4,
+   "distance": 1,
+   "yardline_100": 49.0,
+   "score_diff": -3,
+   "outcome": null,
+   "description": "(2:27) 67-L.Tenuta reported in as eligible. 28-J.Taylor left guard to KC 46 for 3 yards (95-C.Jones).",
+   "play_score": 99.2,
+   "process_score": 93.8,
+   "result_score": 96.7,
+   "execution_score": 92.7,
+   "game_id": "2026_02_IND_KC",
+   "play_id": 813,
+   "win_prob_before": 0.319,
+   "result": {
+    "epa": 1.725,
+    "wpa": 0.078,
+    "yards": 3.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "under center",
+    "box": 7.0,
+    "matchup_favours": "run",
+    "call_edge_epa": 0.032,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": 0.029
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": 0.424,
+    "over_expected_epa": 1.301,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 10,
+   "play_key": "2026_02_DET_BUF_570",
+   "week": 2,
+   "team": "BUF",
+   "opponent": "DET",
+   "clock": "Q1 5:14",
+   "down": 2,
+   "distance": 9,
+   "yardline_100": 67.0,
+   "score_diff": 7,
+   "outcome": null,
+   "description": "(5:14) (Shotgun) 17-J.Allen pass deep middle to 86-D.Kincaid to DET 42 for 25 yards (29-A.Maddox; 4-D.Reed).",
+   "play_score": 99.1,
+   "process_score": 99.2,
+   "result_score": 91.2,
+   "execution_score": 88.3,
+   "game_id": "2026_02_DET_BUF",
+   "play_id": 570,
+   "win_prob_before": 0.759,
+   "result": {
+    "epa": 1.549,
+    "wpa": 0.033,
+    "yards": 25.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": 7.0,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.056,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.23
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.609,
+    "over_expected_epa": 0.94,
+    "completion_prob": 0.692,
+    "air_yards": 16.0
+   }
+  }
+ ]
+}

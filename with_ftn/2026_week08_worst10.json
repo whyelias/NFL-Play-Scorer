@@ -1,0 +1,437 @@
+{
+ "season": 2026,
+ "week": 8,
+ "output": "with_ftn",
+ "weeks_covered": [
+  1,
+  15
+ ],
+ "weights": {
+  "process": 0.45,
+  "result": 0.35,
+  "execution": 0.2
+ },
+ "generated": "2026-12-26T14:21:57+00:00",
+ "plays": [
+  {
+   "rank": 1,
+   "play_key": "2026_08_TEN_CIN_2532",
+   "week": 8,
+   "team": "TEN",
+   "opponent": "CIN",
+   "clock": "Q3 12:40",
+   "down": 2,
+   "distance": 7,
+   "yardline_100": 62.0,
+   "score_diff": -1,
+   "outcome": "fumble lost",
+   "description": "(12:40) (No Huddle, Shotgun) 1-C.Ward sacked at TEN 29 for -9 yards (53-B.Mafe). FUMBLES (53-B.Mafe) [53-B.Mafe], touched at TEN 29, RECOVERED by CIN-97-D.Lawrence at TEN 25. 97-D.Lawrence to TEN 17 for 8 yards (70-A.Mafi).",
+   "play_score": 0.0,
+   "process_score": 1.6,
+   "result_score": 0.1,
+   "execution_score": 0.3,
+   "game_id": "2026_08_TEN_CIN",
+   "play_id": 2532,
+   "win_prob_before": 0.467,
+   "result": {
+    "epa": -4.761,
+    "wpa": -0.188,
+    "yards": -9.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": 6.0,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.05,
+    "key_player_role": "qb_no_target",
+    "key_player_fit_epa": -0.56
+   },
+   "execution": {
+    "kind": "dropback",
+    "expected_epa": 0.01,
+    "over_expected_epa": -4.771,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 2,
+   "play_key": "2026_08_ARI_DAL_572",
+   "week": 8,
+   "team": "ARI",
+   "opponent": "DAL",
+   "clock": "Q1 6:17",
+   "down": 4,
+   "distance": 1,
+   "yardline_100": 1.0,
+   "score_diff": 0,
+   "outcome": "turnover on downs",
+   "description": "(6:17) (Shotgun) 4-J.Love up the middle to DAL 1 for no gain (13-C.Downs; 97-K.Clark).",
+   "play_score": 0.1,
+   "process_score": 4.1,
+   "result_score": 0.6,
+   "execution_score": 1.3,
+   "game_id": "2026_08_ARI_DAL",
+   "play_id": 572,
+   "win_prob_before": 0.556,
+   "result": {
+    "epa": -3.305,
+    "wpa": -0.141,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "shotgun",
+    "box": 7.0,
+    "matchup_favours": "pass",
+    "call_edge_epa": -0.158,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": -0.008
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": 0.118,
+    "over_expected_epa": -3.424,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 3,
+   "play_key": "2026_08_ATL_TB_2789",
+   "week": 8,
+   "team": "ATL",
+   "opponent": "TB",
+   "clock": "Q4 13:35",
+   "down": 2,
+   "distance": 6,
+   "yardline_100": 24.0,
+   "score_diff": -16,
+   "outcome": "interception",
+   "description": "(13:35) (Shotgun) 9-M.Penix pass short right intended for 89-C.Woerner INTERCEPTED by 27-Z.McCollum at TB 14. 27-Z.McCollum ran ob at TB 14 for no gain.",
+   "play_score": 0.1,
+   "process_score": 0.4,
+   "result_score": 4.5,
+   "execution_score": 0.8,
+   "game_id": "2026_08_ATL_TB",
+   "play_id": 2789,
+   "win_prob_before": 0.051,
+   "result": {
+    "epa": -3.616,
+    "wpa": -0.031,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": 6.0,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.064,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": -0.056
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.202,
+    "over_expected_epa": -3.818,
+    "completion_prob": 0.57,
+    "air_yards": 10.0
+   }
+  },
+  {
+   "rank": 4,
+   "play_key": "2026_08_NE_MIA_2768",
+   "week": 8,
+   "team": "NE",
+   "opponent": "MIA",
+   "clock": "Q3 5:33",
+   "down": 3,
+   "distance": 1,
+   "yardline_100": 22.0,
+   "score_diff": -3,
+   "outcome": null,
+   "description": "(5:33) 9-C.Kiner left end to MIA 23 for -1 yards (16-M.Taaffe, 20-J.Brooks).",
+   "play_score": 0.1,
+   "process_score": 1.0,
+   "result_score": 2.4,
+   "execution_score": 4.3,
+   "game_id": "2026_08_NE_MIA",
+   "play_id": 2768,
+   "win_prob_before": 0.507,
+   "result": {
+    "epa": -1.432,
+    "wpa": -0.062,
+    "yards": -1.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "under center",
+    "box": 7.0,
+    "matchup_favours": "pass",
+    "call_edge_epa": -0.105,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": -0.032
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": 0.145,
+    "over_expected_epa": -1.577,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 5,
+   "play_key": "2026_08_LAC_LA_567",
+   "week": 8,
+   "team": "LAC",
+   "opponent": "LA",
+   "clock": "Q1 7:22",
+   "down": 3,
+   "distance": 5,
+   "yardline_100": 38.0,
+   "score_diff": 0,
+   "outcome": "interception",
+   "description": "(7:22) (Shotgun) 10-J.Herbert pass short right intended for 88-C.Kolar INTERCEPTED by 37-Q.Lake at LA 36. 37-Q.Lake to LAC 19 for 45 yards (1-Q.Johnston). Penalty on LAC-15-L.McConkey, Offensive Pass Interference, declined.",
+   "play_score": 0.2,
+   "process_score": 7.3,
+   "result_score": 0.1,
+   "execution_score": 0.2,
+   "game_id": "2026_08_LAC_LA",
+   "play_id": 567,
+   "win_prob_before": 0.491,
+   "result": {
+    "epa": -5.379,
+    "wpa": -0.211,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": 6.0,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.031,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.002
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.008,
+    "over_expected_epa": -5.387,
+    "completion_prob": 0.764,
+    "air_yards": 2.0
+   }
+  },
+  {
+   "rank": 6,
+   "play_key": "2026_08_MIN_DET_795",
+   "week": 8,
+   "team": "DET",
+   "opponent": "MIN",
+   "clock": "Q1 3:08",
+   "down": 2,
+   "distance": 2,
+   "yardline_100": 4.0,
+   "score_diff": 0,
+   "outcome": null,
+   "description": "(3:08) (Shotgun) 0-J.Gibbs left tackle to MIN 7 for -3 yards (51-B.Cashman).",
+   "play_score": 0.2,
+   "process_score": 2.0,
+   "result_score": 4.3,
+   "execution_score": 5.9,
+   "game_id": "2026_08_MIN_DET",
+   "play_id": 795,
+   "win_prob_before": 0.735,
+   "result": {
+    "epa": -1.256,
+    "wpa": -0.044,
+    "yards": -3.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "shotgun",
+    "box": 6.0,
+    "matchup_favours": "pass",
+    "call_edge_epa": -0.089,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": -0.025
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": 0.144,
+    "over_expected_epa": -1.401,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 7,
+   "play_key": "2026_08_MIN_DET_1560",
+   "week": 8,
+   "team": "DET",
+   "opponent": "MIN",
+   "clock": "Q2 7:26",
+   "down": 3,
+   "distance": 1,
+   "yardline_100": 72.0,
+   "score_diff": -4,
+   "outcome": null,
+   "description": "(7:26) 0-J.Gibbs up the middle to DET 26 for -2 yards (26-T.Jackson).",
+   "play_score": 0.2,
+   "process_score": 4.1,
+   "result_score": 2.3,
+   "execution_score": 3.0,
+   "game_id": "2026_08_MIN_DET",
+   "play_id": 1560,
+   "win_prob_before": 0.438,
+   "result": {
+    "epa": -1.835,
+    "wpa": -0.055,
+    "yards": -2.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "under center",
+    "box": 7.0,
+    "matchup_favours": "pass",
+    "call_edge_epa": -0.047,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": -0.025
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": -0.007,
+    "over_expected_epa": -1.828,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 8,
+   "play_key": "2026_08_IND_JAX_139",
+   "week": 8,
+   "team": "IND",
+   "opponent": "JAX",
+   "clock": "Q1 13:27",
+   "down": 3,
+   "distance": 4,
+   "yardline_100": 42.0,
+   "score_diff": 0,
+   "outcome": null,
+   "description": "(13:27) (Shotgun) 17-D.Jones pass short left to 28-J.Taylor to JAX 49 for -7 yards (23-F.Oluokun).",
+   "play_score": 0.3,
+   "process_score": 4.3,
+   "result_score": 2.1,
+   "execution_score": 8.7,
+   "game_id": "2026_08_IND_JAX",
+   "play_id": 139,
+   "win_prob_before": 0.446,
+   "result": {
+    "epa": -1.718,
+    "wpa": -0.061,
+    "yards": -7.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": 6.0,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.039,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": -0.004
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": -0.523,
+    "over_expected_epa": -1.195,
+    "completion_prob": 0.815,
+    "air_yards": -7.0
+   }
+  },
+  {
+   "rank": 9,
+   "play_key": "2026_08_MIN_DET_1919",
+   "week": 8,
+   "team": "MIN",
+   "opponent": "DET",
+   "clock": "Q2 1:51",
+   "down": 1,
+   "distance": 10,
+   "yardline_100": 53.0,
+   "score_diff": 4,
+   "outcome": "interception",
+   "description": "(1:51) 1-K.Murray pass short left intended for 3-J.Addison INTERCEPTED by 4-D.Reed [93-T.Lacy] at DET 38. 4-D.Reed pushed ob at MIN 30 for 32 yards (75-B.O'Neill). The Replay Official reviewed the runner was not down by contact ruling, and the play was REVERSED. 1-K.Murray pass short left intended for 3-J.Addison INTERCEPTED by 4-D.Reed [93-T.Lacy] at DET 38. 4-D.Reed to DET 38 for no gain (3-J.Addison).",
+   "play_score": 0.4,
+   "process_score": 9.4,
+   "result_score": 1.1,
+   "execution_score": 1.0,
+   "game_id": "2026_08_MIN_DET",
+   "play_id": 1919,
+   "win_prob_before": 0.628,
+   "result": {
+    "epa": -3.336,
+    "wpa": -0.088,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "under center",
+    "box": 7.0,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.038,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.036
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.329,
+    "over_expected_epa": -3.665,
+    "completion_prob": 0.467,
+    "air_yards": 15.0
+   }
+  },
+  {
+   "rank": 10,
+   "play_key": "2026_08_PHI_WAS_511",
+   "week": 8,
+   "team": "WAS",
+   "opponent": "PHI",
+   "clock": "Q1 9:53",
+   "down": 3,
+   "distance": 3,
+   "yardline_100": 81.0,
+   "score_diff": 0,
+   "outcome": null,
+   "description": "(9:53) (Shotgun) 5-J.Daniels pass incomplete short middle to 13-T.Burks.",
+   "play_score": 0.4,
+   "process_score": 5.7,
+   "result_score": 3.2,
+   "execution_score": 4.3,
+   "game_id": "2026_08_PHI_WAS",
+   "play_id": 511,
+   "win_prob_before": 0.524,
+   "result": {
+    "epa": -1.28,
+    "wpa": -0.056,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": 5.0,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.025,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": -0.026
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.3,
+    "over_expected_epa": -1.58,
+    "completion_prob": 0.734,
+    "air_yards": 4.0
+   }
+  }
+ ]
+}

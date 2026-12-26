@@ -1,0 +1,437 @@
+{
+ "season": 2026,
+ "week": 7,
+ "output": "no_ftn",
+ "weeks_covered": [
+  1,
+  16
+ ],
+ "weights": {
+  "process": 0.45,
+  "result": 0.35,
+  "execution": 0.2
+ },
+ "generated": "2026-12-26T14:22:04+00:00",
+ "plays": [
+  {
+   "rank": 1,
+   "play_key": "2026_07_DAL_PHI_1551",
+   "week": 7,
+   "team": "DAL",
+   "opponent": "PHI",
+   "clock": "Q2 5:44",
+   "down": 3,
+   "distance": 3,
+   "yardline_100": 21.0,
+   "score_diff": -4,
+   "outcome": "touchdown",
+   "description": "(5:44) (Shotgun) 4-D.Prescott pass deep right to 3-G.Pickens for 21 yards, TOUCHDOWN.",
+   "play_score": 100.0,
+   "process_score": 99.2,
+   "result_score": 98.0,
+   "execution_score": 99.1,
+   "game_id": "2026_07_DAL_PHI",
+   "play_id": 1551,
+   "win_prob_before": 0.431,
+   "result": {
+    "epa": 2.937,
+    "wpa": 0.069,
+    "yards": 21.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.053,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.208
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": -0.146,
+    "over_expected_epa": 3.083,
+    "completion_prob": 0.303,
+    "air_yards": 21.0
+   }
+  },
+  {
+   "rank": 2,
+   "play_key": "2026_07_PIT_NO_87",
+   "week": 7,
+   "team": "PIT",
+   "opponent": "NO",
+   "clock": "Q1 14:20",
+   "down": 2,
+   "distance": 7,
+   "yardline_100": 58.0,
+   "score_diff": 0,
+   "outcome": null,
+   "description": "(14:20) 74-S.Anderson reported in as eligible. 30-J.Warren up the middle pushed ob at NO 29 for 29 yards (1-K.McKinstry).",
+   "play_score": 99.9,
+   "process_score": 99.8,
+   "result_score": 97.7,
+   "execution_score": 96.7,
+   "game_id": "2026_07_PIT_NO",
+   "play_id": 87,
+   "win_prob_before": 0.441,
+   "result": {
+    "epa": 1.843,
+    "wpa": 0.104,
+    "yards": 29.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "under center",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": 0.102,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": 0.039
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": -0.13,
+    "over_expected_epa": 1.973,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 3,
+   "play_key": "2026_07_PIT_NO_1821",
+   "week": 7,
+   "team": "NO",
+   "opponent": "PIT",
+   "clock": "Q2 1:48",
+   "down": 4,
+   "distance": 1,
+   "yardline_100": 1.0,
+   "score_diff": -7,
+   "outcome": "touchdown",
+   "description": "(1:48) (Shotgun) 6-T.Shough pass short left to 14-D.Vele for 1 yard, TOUCHDOWN.",
+   "play_score": 99.9,
+   "process_score": 97.7,
+   "result_score": 98.1,
+   "execution_score": 96.4,
+   "game_id": "2026_07_PIT_NO",
+   "play_id": 1821,
+   "win_prob_before": 0.409,
+   "result": {
+    "epa": 1.828,
+    "wpa": 0.149,
+    "yards": 1.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.056,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.148
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": -0.057,
+    "over_expected_epa": 1.885,
+    "completion_prob": 0.637,
+    "air_yards": 1.0
+   }
+  },
+  {
+   "rank": 4,
+   "play_key": "2026_07_GB_DET_2576",
+   "week": 7,
+   "team": "DET",
+   "opponent": "GB",
+   "clock": "Q3 6:40",
+   "down": 2,
+   "distance": 9,
+   "yardline_100": 10.0,
+   "score_diff": -4,
+   "outcome": "touchdown",
+   "description": "(6:40) (Shotgun) 16-J.Goff pass short middle to 1-J.Williams for 10 yards, TOUCHDOWN [90-L.Van Ness].",
+   "play_score": 99.8,
+   "process_score": 97.3,
+   "result_score": 96.9,
+   "execution_score": 96.3,
+   "game_id": "2026_07_GB_DET",
+   "play_id": 2576,
+   "win_prob_before": 0.56,
+   "result": {
+    "epa": 2.025,
+    "wpa": 0.069,
+    "yards": 10.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.033,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.218
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.161,
+    "over_expected_epa": 1.864,
+    "completion_prob": 0.522,
+    "air_yards": 5.0
+   }
+  },
+  {
+   "rank": 5,
+   "play_key": "2026_07_NYG_HOU_478",
+   "week": 7,
+   "team": "NYG",
+   "opponent": "HOU",
+   "clock": "Q1 7:39",
+   "down": 4,
+   "distance": 2,
+   "yardline_100": 47.0,
+   "score_diff": -3,
+   "outcome": null,
+   "description": "(7:39) (Shotgun) 17-D.Mooney left end to HOU 44 for 3 yards (0-A.Al-Shaair).",
+   "play_score": 99.8,
+   "process_score": 99.7,
+   "result_score": 97.7,
+   "execution_score": 89.7,
+   "game_id": "2026_07_NYG_HOU",
+   "play_id": 478,
+   "win_prob_before": 0.417,
+   "result": {
+    "epa": 2.011,
+    "wpa": 0.087,
+    "yards": 3.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": 0.111,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": 0.031
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": 0.969,
+    "over_expected_epa": 1.042,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 6,
+   "play_key": "2026_07_PIT_NO_1574",
+   "week": 7,
+   "team": "NO",
+   "opponent": "PIT",
+   "clock": "Q2 4:41",
+   "down": 4,
+   "distance": 2,
+   "yardline_100": 44.0,
+   "score_diff": -7,
+   "outcome": null,
+   "description": "(4:41) (Shotgun) 6-T.Shough pass short left to 12-C.Olave ran ob at PIT 33 for 11 yards (5-J.Ramsey).",
+   "play_score": 99.8,
+   "process_score": 96.5,
+   "result_score": 98.0,
+   "execution_score": 97.5,
+   "game_id": "2026_07_PIT_NO",
+   "play_id": 1574,
+   "win_prob_before": 0.344,
+   "result": {
+    "epa": 2.318,
+    "wpa": 0.083,
+    "yards": 11.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.028,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.225
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.111,
+    "over_expected_epa": 2.207,
+    "completion_prob": 0.704,
+    "air_yards": 0.0
+   }
+  },
+  {
+   "rank": 7,
+   "play_key": "2026_07_CIN_BAL_2513",
+   "week": 7,
+   "team": "CIN",
+   "opponent": "BAL",
+   "clock": "Q3 4:33",
+   "down": 1,
+   "distance": 10,
+   "yardline_100": 13.0,
+   "score_diff": -6,
+   "outcome": "touchdown",
+   "description": "(4:33) (Shotgun) 9-J.Burrow pass short middle to 5-T.Higgins for 13 yards, TOUCHDOWN.",
+   "play_score": 99.6,
+   "process_score": 97.8,
+   "result_score": 95.1,
+   "execution_score": 94.8,
+   "game_id": "2026_07_CIN_BAL",
+   "play_id": 2513,
+   "win_prob_before": 0.399,
+   "result": {
+    "epa": 1.929,
+    "wpa": 0.049,
+    "yards": 13.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.041,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.195
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.364,
+    "over_expected_epa": 1.565,
+    "completion_prob": 0.482,
+    "air_yards": 13.0
+   }
+  },
+  {
+   "rank": 8,
+   "play_key": "2026_07_IND_MIN_290",
+   "week": 7,
+   "team": "IND",
+   "opponent": "MIN",
+   "clock": "Q1 9:20",
+   "down": 1,
+   "distance": 10,
+   "yardline_100": 38.0,
+   "score_diff": 0,
+   "outcome": "touchdown",
+   "description": "(9:20) 28-J.Taylor left tackle for 38 yards, TOUCHDOWN.",
+   "play_score": 99.6,
+   "process_score": 93.1,
+   "result_score": 98.3,
+   "execution_score": 99.2,
+   "game_id": "2026_07_IND_MIN",
+   "play_id": 290,
+   "win_prob_before": 0.597,
+   "result": {
+    "epa": 3.213,
+    "wpa": 0.071,
+    "yards": 38.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "under center",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": 0.045,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": 0.011
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": 0.024,
+    "over_expected_epa": 3.189,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 9,
+   "play_key": "2026_07_MIA_NYJ_2427",
+   "week": 7,
+   "team": "NYJ",
+   "opponent": "MIA",
+   "clock": "Q3 5:53",
+   "down": 3,
+   "distance": 3,
+   "yardline_100": 3.0,
+   "score_diff": -14,
+   "outcome": "touchdown",
+   "description": "(5:53) (Shotgun) 7-G.Smith pass short left to 11-O.Cooper for 3 yards, TOUCHDOWN.",
+   "play_score": 99.5,
+   "process_score": 98.3,
+   "result_score": 91.4,
+   "execution_score": 95.4,
+   "game_id": "2026_07_MIA_NYJ",
+   "play_id": 2427,
+   "win_prob_before": 0.185,
+   "result": {
+    "epa": 2.004,
+    "wpa": 0.027,
+    "yards": 3.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.119,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.113
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.324,
+    "over_expected_epa": 1.679,
+    "completion_prob": 0.684,
+    "air_yards": 1.0
+   }
+  },
+  {
+   "rank": 10,
+   "play_key": "2026_07_NYG_HOU_3283",
+   "week": 7,
+   "team": "NYG",
+   "opponent": "HOU",
+   "clock": "Q4 11:37",
+   "down": 4,
+   "distance": 1,
+   "yardline_100": 32.0,
+   "score_diff": 0,
+   "outcome": null,
+   "description": "(11:37) 19-J.Winston up the middle to HOU 31 for 1 yard (98-S.Rankins). (Virtual Measurement).",
+   "play_score": 99.5,
+   "process_score": 97.4,
+   "result_score": 95.7,
+   "execution_score": 91.1,
+   "game_id": "2026_07_NYG_HOU",
+   "play_id": 3283,
+   "win_prob_before": 0.503,
+   "result": {
+    "epa": 1.363,
+    "wpa": 0.091,
+    "yards": 1.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "under center",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": 0.052,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": 0.022
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": 0.215,
+    "over_expected_epa": 1.148,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  }
+ ]
+}

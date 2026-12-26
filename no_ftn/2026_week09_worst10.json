@@ -1,0 +1,437 @@
+{
+ "season": 2026,
+ "week": 9,
+ "output": "no_ftn",
+ "weeks_covered": [
+  1,
+  16
+ ],
+ "weights": {
+  "process": 0.45,
+  "result": 0.35,
+  "execution": 0.2
+ },
+ "generated": "2026-12-26T14:22:04+00:00",
+ "plays": [
+  {
+   "rank": 1,
+   "play_key": "2026_09_TB_CHI_3054",
+   "week": 9,
+   "team": "TB",
+   "opponent": "CHI",
+   "clock": "Q3 3:50",
+   "down": 2,
+   "distance": 9,
+   "yardline_100": 36.0,
+   "score_diff": -4,
+   "outcome": "interception returned for a touchdown",
+   "description": "(3:50) (Shotgun) 6-B.Mayfield pass short right intended for 88-C.Otton INTERCEPTED by 1-J.Johnson at CHI 33. 1-J.Johnson for 67 yards, TOUCHDOWN.",
+   "play_score": 0.1,
+   "process_score": 3.1,
+   "result_score": 0.0,
+   "execution_score": 0.0,
+   "game_id": "2026_09_TB_CHI",
+   "play_id": 3054,
+   "win_prob_before": 0.404,
+   "result": {
+    "epa": -7.937,
+    "wpa": -0.262,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.064,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.001
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.024,
+    "over_expected_epa": -7.961,
+    "completion_prob": 0.767,
+    "air_yards": 3.0
+   }
+  },
+  {
+   "rank": 2,
+   "play_key": "2026_09_NYJ_KC_2664",
+   "week": 9,
+   "team": "NYJ",
+   "opponent": "KC",
+   "clock": "Q3 9:35",
+   "down": 2,
+   "distance": 5,
+   "yardline_100": 62.0,
+   "score_diff": -9,
+   "outcome": "sack",
+   "description": "(9:35) (Shotgun) 7-G.Smith sacked at NYJ 31 for -7 yards (56-G.Karlaftis).",
+   "play_score": 0.5,
+   "process_score": 3.5,
+   "result_score": 6.8,
+   "execution_score": 6.8,
+   "game_id": "2026_09_NYJ_KC",
+   "play_id": 2664,
+   "win_prob_before": 0.182,
+   "result": {
+    "epa": -1.317,
+    "wpa": -0.03,
+    "yards": -7.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.03,
+    "key_player_role": "qb_no_target",
+    "key_player_fit_epa": -0.625
+   },
+   "execution": {
+    "kind": "dropback",
+    "expected_epa": 0.012,
+    "over_expected_epa": -1.329,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 3,
+   "play_key": "2026_09_NYG_PHI_3778",
+   "week": 9,
+   "team": "PHI",
+   "opponent": "NYG",
+   "clock": "Q4 8:03",
+   "down": 2,
+   "distance": 7,
+   "yardline_100": 47.0,
+   "score_diff": -8,
+   "outcome": null,
+   "description": "(8:03) (No Huddle, Shotgun) 14-J.Milton pass short left to 19-E.Moore pushed ob at 50 for -3 yards (8-J.Holland).",
+   "play_score": 0.6,
+   "process_score": 1.7,
+   "result_score": 6.0,
+   "execution_score": 15.3,
+   "game_id": "2026_09_NYG_PHI",
+   "play_id": 3778,
+   "win_prob_before": 0.179,
+   "result": {
+    "epa": -0.869,
+    "wpa": -0.058,
+    "yards": -3.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.044,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": -0.049
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": -0.01,
+    "over_expected_epa": -0.859,
+    "completion_prob": 0.869,
+    "air_yards": -3.0
+   }
+  },
+  {
+   "rank": 4,
+   "play_key": "2026_09_BUF_MIN_2952",
+   "week": 9,
+   "team": "MIN",
+   "opponent": "BUF",
+   "clock": "Q3 4:10",
+   "down": 2,
+   "distance": 5,
+   "yardline_100": 47.0,
+   "score_diff": -7,
+   "outcome": "interception",
+   "description": "(4:10) (Shotgun) 11-C.Wentz pass short middle intended for 18-J.Jefferson INTERCEPTED by 8-T.Bernard at BUF 34. 8-T.Bernard to BUF 39 for 5 yards (75-B.O'Neill).",
+   "play_score": 0.7,
+   "process_score": 12.6,
+   "result_score": 0.7,
+   "execution_score": 0.5,
+   "game_id": "2026_09_BUF_MIN",
+   "play_id": 2952,
+   "win_prob_before": 0.3,
+   "result": {
+    "epa": -3.811,
+    "wpa": -0.106,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.051,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.077
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.514,
+    "over_expected_epa": -4.325,
+    "completion_prob": 0.757,
+    "air_yards": 13.0
+   }
+  },
+  {
+   "rank": 5,
+   "play_key": "2026_09_DAL_IND_1634",
+   "week": 9,
+   "team": "IND",
+   "opponent": "DAL",
+   "clock": "Q2 6:09",
+   "down": 3,
+   "distance": 1,
+   "yardline_100": 80.0,
+   "score_diff": -3,
+   "outcome": null,
+   "description": "(6:09) 17-D.Jones pass incomplete short right to 13-L.Treadwell.",
+   "play_score": 0.7,
+   "process_score": 9.5,
+   "result_score": 3.9,
+   "execution_score": 3.7,
+   "game_id": "2026_09_DAL_IND",
+   "play_id": 1634,
+   "win_prob_before": 0.479,
+   "result": {
+    "epa": -1.339,
+    "wpa": -0.044,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "under center",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.032,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.017
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.313,
+    "over_expected_epa": -1.652,
+    "completion_prob": 0.768,
+    "air_yards": 4.0
+   }
+  },
+  {
+   "rank": 6,
+   "play_key": "2026_09_NYG_PHI_1241",
+   "week": 9,
+   "team": "PHI",
+   "opponent": "NYG",
+   "clock": "Q2 14:28",
+   "down": 3,
+   "distance": 2,
+   "yardline_100": 86.0,
+   "score_diff": 2,
+   "outcome": null,
+   "description": "(14:28) (Shotgun) 14-J.Milton pass incomplete short left to 9-M.Lemon.",
+   "play_score": 0.7,
+   "process_score": 7.4,
+   "result_score": 6.2,
+   "execution_score": 3.4,
+   "game_id": "2026_09_NYG_PHI",
+   "play_id": 1241,
+   "win_prob_before": 0.687,
+   "result": {
+    "epa": -1.356,
+    "wpa": -0.031,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.039,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.015
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.36,
+    "over_expected_epa": -1.716,
+    "completion_prob": 0.596,
+    "air_yards": 11.0
+   }
+  },
+  {
+   "rank": 7,
+   "play_key": "2026_09_ARI_SEA_3648",
+   "week": 9,
+   "team": "ARI",
+   "opponent": "SEA",
+   "clock": "Q4 4:43",
+   "down": 3,
+   "distance": 2,
+   "yardline_100": 2.0,
+   "score_diff": -14,
+   "outcome": null,
+   "description": "(4:43) (Shotgun) 15-G.Minshew pass incomplete short right to 14-Mi.Wilson.",
+   "play_score": 0.9,
+   "process_score": 3.7,
+   "result_score": 10.8,
+   "execution_score": 7.8,
+   "game_id": "2026_09_ARI_SEA",
+   "play_id": 3648,
+   "win_prob_before": 0.057,
+   "result": {
+    "epa": -1.367,
+    "wpa": -0.019,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.071,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.014
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": -0.113,
+    "over_expected_epa": -1.254,
+    "completion_prob": 0.552,
+    "air_yards": 2.0
+   }
+  },
+  {
+   "rank": 8,
+   "play_key": "2026_09_CLE_NO_1664",
+   "week": 9,
+   "team": "CLE",
+   "opponent": "NO",
+   "clock": "Q2 2:00",
+   "down": 1,
+   "distance": 9,
+   "yardline_100": 9.0,
+   "score_diff": 0,
+   "outcome": "sack",
+   "description": "(2:00) 2-S.Sanders sacked at NO 15 for -6 yards (96-C.Granderson).",
+   "play_score": 0.9,
+   "process_score": 9.3,
+   "result_score": 3.4,
+   "execution_score": 9.3,
+   "game_id": "2026_09_CLE_NO",
+   "play_id": 1664,
+   "win_prob_before": 0.604,
+   "result": {
+    "epa": -1.185,
+    "wpa": -0.062,
+    "yards": -6.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "under center",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.06,
+    "key_player_role": "qb_no_target",
+    "key_player_fit_epa": -0.252
+   },
+   "execution": {
+    "kind": "dropback",
+    "expected_epa": -0.035,
+    "over_expected_epa": -1.15,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 9,
+   "play_key": "2026_09_LA_WAS_3682",
+   "week": 9,
+   "team": "WAS",
+   "opponent": "LA",
+   "clock": "Q4 10:59",
+   "down": 2,
+   "distance": 9,
+   "yardline_100": 56.0,
+   "score_diff": -7,
+   "outcome": "sack",
+   "description": "(10:59) (Shotgun) 5-J.Daniels sacked at WAS 39 for -5 yards (95-M.Garrett).",
+   "play_score": 0.9,
+   "process_score": 5.7,
+   "result_score": 7.8,
+   "execution_score": 10.4,
+   "game_id": "2026_09_LA_WAS",
+   "play_id": 3682,
+   "win_prob_before": 0.207,
+   "result": {
+    "epa": -1.087,
+    "wpa": -0.032,
+    "yards": -5.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.044,
+    "key_player_role": "qb_no_target",
+    "key_player_fit_epa": -0.466
+   },
+   "execution": {
+    "kind": "dropback",
+    "expected_epa": -0.002,
+    "over_expected_epa": -1.085,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 10,
+   "play_key": "2026_09_NYJ_KC_2120",
+   "week": 9,
+   "team": "NYJ",
+   "opponent": "KC",
+   "clock": "Q2 0:42",
+   "down": 3,
+   "distance": 6,
+   "yardline_100": 26.0,
+   "score_diff": -2,
+   "outcome": "sack",
+   "description": "(:42) (Shotgun) 7-G.Smith sacked at KC 35 for -9 yards (95-C.Jones).",
+   "play_score": 0.9,
+   "process_score": 7.1,
+   "result_score": 4.2,
+   "execution_score": 12.2,
+   "game_id": "2026_09_NYJ_KC",
+   "play_id": 2120,
+   "win_prob_before": 0.481,
+   "result": {
+    "epa": -0.964,
+    "wpa": -0.102,
+    "yards": -9.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.019,
+    "key_player_role": "qb_no_target",
+    "key_player_fit_epa": -0.625
+   },
+   "execution": {
+    "kind": "dropback",
+    "expected_epa": 0.029,
+    "over_expected_epa": -0.992,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  }
+ ]
+}

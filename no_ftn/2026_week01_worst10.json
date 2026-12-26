@@ -1,0 +1,437 @@
+{
+ "season": 2026,
+ "week": 1,
+ "output": "no_ftn",
+ "weeks_covered": [
+  1,
+  16
+ ],
+ "weights": {
+  "process": 0.45,
+  "result": 0.35,
+  "execution": 0.2
+ },
+ "generated": "2026-12-26T14:22:04+00:00",
+ "plays": [
+  {
+   "rank": 1,
+   "play_key": "2026_01_CLE_JAX_157",
+   "week": 1,
+   "team": "CLE",
+   "opponent": "JAX",
+   "clock": "Q1 12:17",
+   "down": 2,
+   "distance": 5,
+   "yardline_100": 28.0,
+   "score_diff": 0,
+   "outcome": "interception",
+   "description": "(12:17) 4-D.Watson pass short left intended for 3-J.Jeudy INTERCEPTED by 23-F.Oluokun [52-D.Hamilton] at JAX 19. 23-F.Oluokun to JAX 41 for 22 yards (74-E.Jenkins).",
+   "play_score": 0.0,
+   "process_score": 0.3,
+   "result_score": 0.1,
+   "execution_score": 0.2,
+   "game_id": "2026_01_CLE_JAX",
+   "play_id": 157,
+   "win_prob_before": 0.533,
+   "result": {
+    "epa": -4.846,
+    "wpa": -0.174,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "under center",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.069,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": -0.071
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.156,
+    "over_expected_epa": -5.001,
+    "completion_prob": 0.456,
+    "air_yards": 9.0
+   }
+  },
+  {
+   "rank": 2,
+   "play_key": "2026_01_CLE_JAX_1352",
+   "week": 1,
+   "team": "CLE",
+   "opponent": "JAX",
+   "clock": "Q2 8:38",
+   "down": 2,
+   "distance": 9,
+   "yardline_100": 60.0,
+   "score_diff": -17,
+   "outcome": "fumble lost",
+   "description": "(8:38) 4-D.Watson pass short left to 1-K.Concepcion to CLE 45 for 5 yards (51-V.Miller) [44-T.Walker]. FUMBLES (51-V.Miller), touched at CLE 46, RECOVERED by JAX-41-J.Hines-Allen at CLE 44.",
+   "play_score": 0.1,
+   "process_score": 1.9,
+   "result_score": 3.1,
+   "execution_score": 1.3,
+   "game_id": "2026_01_CLE_JAX",
+   "play_id": 1352,
+   "win_prob_before": 0.089,
+   "result": {
+    "epa": -3.49,
+    "wpa": -0.037,
+    "yards": 5.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "under center",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.122,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.0
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": -0.12,
+    "over_expected_epa": -3.37,
+    "completion_prob": 0.597,
+    "air_yards": -2.0
+   }
+  },
+  {
+   "rank": 3,
+   "play_key": "2026_01_GB_MIN_78",
+   "week": 1,
+   "team": "MIN",
+   "opponent": "GB",
+   "clock": "Q1 14:23",
+   "down": 2,
+   "distance": 11,
+   "yardline_100": 66.0,
+   "score_diff": 0,
+   "outcome": "interception",
+   "description": "(14:23) (Shotgun) 1-K.Murray pass deep right intended for 14-J.Jennings INTERCEPTED by 25-K.Nixon [44-Z.Franklin] at GB 36. 25-K.Nixon to GB 47 for 11 yards (87-T.Hockenson).",
+   "play_score": 0.1,
+   "process_score": 2.1,
+   "result_score": 1.4,
+   "execution_score": 1.5,
+   "game_id": "2026_01_GB_MIN",
+   "play_id": 78,
+   "win_prob_before": 0.54,
+   "result": {
+    "epa": -3.086,
+    "wpa": -0.07,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.048,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": -0.029
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.089,
+    "over_expected_epa": -3.175,
+    "completion_prob": 0.307,
+    "air_yards": 30.0
+   }
+  },
+  {
+   "rank": 4,
+   "play_key": "2026_01_NO_DET_2504",
+   "week": 1,
+   "team": "NO",
+   "opponent": "DET",
+   "clock": "Q3 15:00",
+   "down": 1,
+   "distance": 10,
+   "yardline_100": 60.0,
+   "score_diff": -7,
+   "outcome": "interception",
+   "description": "(15:00) (Shotgun) 6-T.Shough pass short middle intended for 87-N.Fant INTERCEPTED by 55-D.Barnes at NO 44. 55-D.Barnes to NO 41 for 3 yards (82-T.Welch).",
+   "play_score": 0.1,
+   "process_score": 4.7,
+   "result_score": 0.7,
+   "execution_score": 0.5,
+   "game_id": "2026_01_NO_DET",
+   "play_id": 2504,
+   "win_prob_before": 0.265,
+   "result": {
+    "epa": -4.185,
+    "wpa": -0.098,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.023,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": -0.076
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.078,
+    "over_expected_epa": -4.263,
+    "completion_prob": 0.831,
+    "air_yards": 4.0
+   }
+  },
+  {
+   "rank": 5,
+   "play_key": "2026_01_NO_DET_127",
+   "week": 1,
+   "team": "DET",
+   "opponent": "NO",
+   "clock": "Q1 13:42",
+   "down": 3,
+   "distance": 1,
+   "yardline_100": 73.0,
+   "score_diff": 0,
+   "outcome": null,
+   "description": "(13:42) 0-J.Gibbs left tackle to DET 24 for -3 yards (20-P.Werner).",
+   "play_score": 0.2,
+   "process_score": 3.9,
+   "result_score": 1.9,
+   "execution_score": 2.7,
+   "game_id": "2026_01_NO_DET",
+   "play_id": 127,
+   "win_prob_before": 0.536,
+   "result": {
+    "epa": -1.878,
+    "wpa": -0.068,
+    "yards": -3.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "under center",
+    "box": null,
+    "matchup_favours": "pass",
+    "call_edge_epa": -0.063,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": -0.019
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": 0.078,
+    "over_expected_epa": -1.956,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 6,
+   "play_key": "2026_01_SF_LA_2586",
+   "week": 1,
+   "team": "LA",
+   "opponent": "SF",
+   "clock": "Q3 3:46",
+   "down": 4,
+   "distance": 1,
+   "yardline_100": 1.0,
+   "score_diff": -10,
+   "outcome": "turnover on downs",
+   "description": "(3:46) 9-M.Stafford right guard to SF 1 for no gain (92-O.Odighizuwa). The Replay Official reviewed the short of the goal line ruling, and the play was Upheld. The ruling on the field stands.",
+   "play_score": 0.2,
+   "process_score": 4.8,
+   "result_score": 1.8,
+   "execution_score": 1.4,
+   "game_id": "2026_01_SF_LA",
+   "play_id": 2586,
+   "win_prob_before": 0.236,
+   "result": {
+    "epa": -2.832,
+    "wpa": -0.058,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "under center",
+    "box": null,
+    "matchup_favours": "pass",
+    "call_edge_epa": -0.035,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": -0.034
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": 0.401,
+    "over_expected_epa": -3.233,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 7,
+   "play_key": "2026_01_BUF_HOU_1785",
+   "week": 1,
+   "team": "HOU",
+   "opponent": "BUF",
+   "clock": "Q2 2:26",
+   "down": 3,
+   "distance": 2,
+   "yardline_100": 61.0,
+   "score_diff": -3,
+   "outcome": null,
+   "description": "(2:26) (Shotgun) 7-C.Stroud pass incomplete short left to 19-X.Hutchinson (21-D.Igbinosun).",
+   "play_score": 0.4,
+   "process_score": 1.6,
+   "result_score": 6.9,
+   "execution_score": 6.6,
+   "game_id": "2026_01_BUF_HOU",
+   "play_id": 1785,
+   "win_prob_before": 0.494,
+   "result": {
+    "epa": -1.167,
+    "wpa": -0.032,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.045,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": -0.051
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.174,
+    "over_expected_epa": -1.34,
+    "completion_prob": 0.774,
+    "air_yards": 3.0
+   }
+  },
+  {
+   "rank": 8,
+   "play_key": "2026_01_NO_DET_301",
+   "week": 1,
+   "team": "NO",
+   "opponent": "DET",
+   "clock": "Q1 10:18",
+   "down": 3,
+   "distance": 2,
+   "yardline_100": 57.0,
+   "score_diff": 0,
+   "outcome": null,
+   "description": "(10:18) (Shotgun) 6-T.Shough pass incomplete short right to 87-N.Fant.",
+   "play_score": 0.5,
+   "process_score": 5.2,
+   "result_score": 6.6,
+   "execution_score": 4.2,
+   "game_id": "2026_01_NO_DET",
+   "play_id": 301,
+   "win_prob_before": 0.496,
+   "result": {
+    "epa": -1.373,
+    "wpa": -0.029,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.022,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": -0.076
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.219,
+    "over_expected_epa": -1.593,
+    "completion_prob": 0.671,
+    "air_yards": 9.0
+   }
+  },
+  {
+   "rank": 9,
+   "play_key": "2026_01_NO_DET_1937",
+   "week": 1,
+   "team": "NO",
+   "opponent": "DET",
+   "clock": "Q2 5:31",
+   "down": 2,
+   "distance": 6,
+   "yardline_100": 40.0,
+   "score_diff": -7,
+   "outcome": "interception",
+   "description": "(5:31) (Shotgun) 6-T.Shough pass short left intended for 87-N.Fant INTERCEPTED by 36-C.Clark at DET 35. 36-C.Clark to DET 36 for 1 yard (87-N.Fant).",
+   "play_score": 0.5,
+   "process_score": 11.0,
+   "result_score": 0.6,
+   "execution_score": 0.7,
+   "game_id": "2026_01_NO_DET",
+   "play_id": 1937,
+   "win_prob_before": 0.332,
+   "result": {
+    "epa": -3.761,
+    "wpa": -0.115,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.012,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": -0.076
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.284,
+    "over_expected_epa": -4.044,
+    "completion_prob": 0.769,
+    "air_yards": 5.0
+   }
+  },
+  {
+   "rank": 10,
+   "play_key": "2026_01_NYJ_TEN_1766",
+   "week": 1,
+   "team": "TEN",
+   "opponent": "NYJ",
+   "clock": "Q2 1:22",
+   "down": 3,
+   "distance": 3,
+   "yardline_100": 49.0,
+   "score_diff": -7,
+   "outcome": null,
+   "description": "(1:22) (Shotgun) 1-C.Ward pass incomplete deep middle to 14-C.Tate.",
+   "play_score": 0.5,
+   "process_score": 4.5,
+   "result_score": 5.6,
+   "execution_score": 5.3,
+   "game_id": "2026_01_NYJ_TEN",
+   "play_id": 1766,
+   "win_prob_before": 0.374,
+   "result": {
+    "epa": -0.983,
+    "wpa": -0.05,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.046,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.0
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.469,
+    "over_expected_epa": -1.452,
+    "completion_prob": 0.534,
+    "air_yards": 21.0
+   }
+  }
+ ]
+}

@@ -1,0 +1,437 @@
+{
+ "season": 2026,
+ "week": 5,
+ "output": "no_ftn",
+ "weeks_covered": [
+  1,
+  16
+ ],
+ "weights": {
+  "process": 0.45,
+  "result": 0.35,
+  "execution": 0.2
+ },
+ "generated": "2026-12-26T14:22:04+00:00",
+ "plays": [
+  {
+   "rank": 1,
+   "play_key": "2026_05_IND_PIT_2676",
+   "week": 5,
+   "team": "PIT",
+   "opponent": "IND",
+   "clock": "Q3 7:16",
+   "down": 1,
+   "distance": 10,
+   "yardline_100": 50.0,
+   "score_diff": 1,
+   "outcome": "touchdown",
+   "description": "(7:16) 30-J.Warren left guard for 50 yards, TOUCHDOWN.",
+   "play_score": 100.0,
+   "process_score": 99.0,
+   "result_score": 99.5,
+   "execution_score": 99.5,
+   "game_id": "2026_05_IND_PIT",
+   "play_id": 2676,
+   "win_prob_before": 0.677,
+   "result": {
+    "epa": 3.46,
+    "wpa": 0.122,
+    "yards": 50.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "under center",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": 0.076,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": 0.023
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": -0.058,
+    "over_expected_epa": 3.517,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 2,
+   "play_key": "2026_05_SF_SEA_2821",
+   "week": 5,
+   "team": "SEA",
+   "opponent": "SF",
+   "clock": "Q3 5:59",
+   "down": 3,
+   "distance": 3,
+   "yardline_100": 16.0,
+   "score_diff": -5,
+   "outcome": "touchdown",
+   "description": "(5:59) (Shotgun) 14-S.Darnold pass short right to 11-J.Smith-Njigba for 16 yards, TOUCHDOWN.",
+   "play_score": 100.0,
+   "process_score": 100.0,
+   "result_score": 98.7,
+   "execution_score": 98.0,
+   "game_id": "2026_05_SF_SEA",
+   "play_id": 2821,
+   "win_prob_before": 0.473,
+   "result": {
+    "epa": 2.452,
+    "wpa": 0.107,
+    "yards": 16.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.094,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.276
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.093,
+    "over_expected_epa": 2.359,
+    "completion_prob": 0.75,
+    "air_yards": 2.0
+   }
+  },
+  {
+   "rank": 3,
+   "play_key": "2026_05_BAL_ATL_2215",
+   "week": 5,
+   "team": "ATL",
+   "opponent": "BAL",
+   "clock": "Q3 11:33",
+   "down": 1,
+   "distance": 10,
+   "yardline_100": 41.0,
+   "score_diff": 5,
+   "outcome": null,
+   "description": "(11:33) 7-Bi.Robinson left tackle to BAL 3 for 38 yards (24-M.Starks).",
+   "play_score": 99.9,
+   "process_score": 99.9,
+   "result_score": 97.0,
+   "execution_score": 97.8,
+   "game_id": "2026_05_BAL_ATL",
+   "play_id": 2215,
+   "win_prob_before": 0.789,
+   "result": {
+    "epa": 2.24,
+    "wpa": 0.065,
+    "yards": 38.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "under center",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": 0.09,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": 0.046
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": -0.042,
+    "over_expected_epa": 2.282,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 4,
+   "play_key": "2026_05_BUF_LA_3039",
+   "week": 5,
+   "team": "BUF",
+   "opponent": "LA",
+   "clock": "Q3 2:49",
+   "down": 2,
+   "distance": 7,
+   "yardline_100": 7.0,
+   "score_diff": -1,
+   "outcome": "touchdown",
+   "description": "(2:49) (Shotgun) 17-J.Allen pass short right to 0-K.Coleman for 7 yards, TOUCHDOWN. LA-35-J.Watson was injured during the play.",
+   "play_score": 99.8,
+   "process_score": 98.3,
+   "result_score": 97.2,
+   "execution_score": 95.4,
+   "game_id": "2026_05_BUF_LA",
+   "play_id": 3039,
+   "win_prob_before": 0.613,
+   "result": {
+    "epa": 1.845,
+    "wpa": 0.083,
+    "yards": 7.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.068,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.141
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.181,
+    "over_expected_epa": 1.664,
+    "completion_prob": 0.621,
+    "air_yards": 6.0
+   }
+  },
+  {
+   "rank": 5,
+   "play_key": "2026_05_CIN_MIA_116",
+   "week": 5,
+   "team": "CIN",
+   "opponent": "MIA",
+   "clock": "Q1 14:08",
+   "down": 3,
+   "distance": 4,
+   "yardline_100": 4.0,
+   "score_diff": 0,
+   "outcome": "touchdown",
+   "description": "(14:08) (Shotgun) 9-J.Burrow pass short left to 88-M.Gesicki for 4 yards, TOUCHDOWN.",
+   "play_score": 99.7,
+   "process_score": 99.3,
+   "result_score": 91.9,
+   "execution_score": 98.6,
+   "game_id": "2026_05_CIN_MIA",
+   "play_id": 116,
+   "win_prob_before": 0.571,
+   "result": {
+    "epa": 2.484,
+    "wpa": 0.026,
+    "yards": 4.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.11,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.146
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": -0.188,
+    "over_expected_epa": 2.672,
+    "completion_prob": 0.421,
+    "air_yards": 4.0
+   }
+  },
+  {
+   "rank": 6,
+   "play_key": "2026_05_IND_PIT_3297",
+   "week": 5,
+   "team": "IND",
+   "opponent": "PIT",
+   "clock": "Q4 12:35",
+   "down": 2,
+   "distance": 6,
+   "yardline_100": 30.0,
+   "score_diff": -5,
+   "outcome": null,
+   "description": "(12:35) 28-J.Taylor left tackle pushed ob at PIT 10 for 20 yards (22-A.Samuel).",
+   "play_score": 99.7,
+   "process_score": 98.7,
+   "result_score": 95.4,
+   "execution_score": 93.1,
+   "game_id": "2026_05_IND_PIT",
+   "play_id": 3297,
+   "win_prob_before": 0.356,
+   "result": {
+    "epa": 1.291,
+    "wpa": 0.092,
+    "yards": 20.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "under center",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": 0.062,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": 0.029
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": -0.045,
+    "over_expected_epa": 1.336,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 7,
+   "play_key": "2026_05_BUF_LA_4065",
+   "week": 5,
+   "team": "BUF",
+   "opponent": "LA",
+   "clock": "Q4 2:00",
+   "down": 2,
+   "distance": 17,
+   "yardline_100": 26.0,
+   "score_diff": 0,
+   "outcome": null,
+   "description": "(2:00) (Shotgun) 17-J.Allen scrambles right guard to LA 5 for 21 yards (30-J.Wallace; 3-K.Curl).",
+   "play_score": 99.6,
+   "process_score": 92.5,
+   "result_score": 98.8,
+   "execution_score": 97.6,
+   "game_id": "2026_05_BUF_LA",
+   "play_id": 4065,
+   "win_prob_before": 0.668,
+   "result": {
+    "epa": 2.337,
+    "wpa": 0.117,
+    "yards": 21.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.026,
+    "key_player_role": "qb_no_target",
+    "key_player_fit_epa": 0.0
+   },
+   "execution": {
+    "kind": "dropback",
+    "expected_epa": 0.103,
+    "over_expected_epa": 2.235,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 8,
+   "play_key": "2026_05_PHI_JAX_2576",
+   "week": 5,
+   "team": "JAX",
+   "opponent": "PHI",
+   "clock": "Q3 11:38",
+   "down": 3,
+   "distance": 2,
+   "yardline_100": 77.0,
+   "score_diff": -7,
+   "outcome": null,
+   "description": "(11:38) (Shotgun) 16-T.Lawrence pass short left to 19-J.Cameron pushed ob at PHI 45 for 32 yards (23-K.Moore).",
+   "play_score": 99.6,
+   "process_score": 96.0,
+   "result_score": 95.5,
+   "execution_score": 96.6,
+   "game_id": "2026_05_PHI_JAX",
+   "play_id": 2576,
+   "win_prob_before": 0.287,
+   "result": {
+    "epa": 2.206,
+    "wpa": 0.049,
+    "yards": 32.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.073,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.088
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.267,
+    "over_expected_epa": 1.939,
+    "completion_prob": 0.602,
+    "air_yards": 11.0
+   }
+  },
+  {
+   "rank": 9,
+   "play_key": "2026_05_NYG_WAS_3079",
+   "week": 5,
+   "team": "NYG",
+   "opponent": "WAS",
+   "clock": "Q3 0:47",
+   "down": 3,
+   "distance": 3,
+   "yardline_100": 3.0,
+   "score_diff": -13,
+   "outcome": "touchdown",
+   "description": "(:47) (Shotgun) 19-J.Winston pass short right to 9-I.Likely for 3 yards, TOUCHDOWN.",
+   "play_score": 99.4,
+   "process_score": 92.1,
+   "result_score": 96.8,
+   "execution_score": 98.0,
+   "game_id": "2026_05_NYG_WAS",
+   "play_id": 3079,
+   "win_prob_before": 0.134,
+   "result": {
+    "epa": 2.17,
+    "wpa": 0.063,
+    "yards": 3.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.092,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.04
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": -0.191,
+    "over_expected_epa": 2.361,
+    "completion_prob": 0.444,
+    "air_yards": 3.0
+   }
+  },
+  {
+   "rank": 10,
+   "play_key": "2026_05_SF_SEA_1048",
+   "week": 5,
+   "team": "SEA",
+   "opponent": "SF",
+   "clock": "Q1 0:39",
+   "down": 1,
+   "distance": 10,
+   "yardline_100": 92.0,
+   "score_diff": 0,
+   "outcome": null,
+   "description": "(:39) 14-S.Darnold pass deep left to 11-J.Smith-Njigba to SEA 46 for 38 yards (6-M.Mustapha).",
+   "play_score": 99.4,
+   "process_score": 95.0,
+   "result_score": 96.1,
+   "execution_score": 94.4,
+   "game_id": "2026_05_SF_SEA",
+   "play_id": 1048,
+   "win_prob_before": 0.573,
+   "result": {
+    "epa": 1.882,
+    "wpa": 0.062,
+    "yards": 38.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "under center",
+    "box": null,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.022,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.276
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.379,
+    "over_expected_epa": 1.503,
+    "completion_prob": 0.334,
+    "air_yards": 33.0
+   }
+  }
+ ]
+}

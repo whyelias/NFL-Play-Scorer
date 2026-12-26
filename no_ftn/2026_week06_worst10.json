@@ -1,0 +1,437 @@
+{
+ "season": 2026,
+ "week": 6,
+ "output": "no_ftn",
+ "weeks_covered": [
+  1,
+  16
+ ],
+ "weights": {
+  "process": 0.45,
+  "result": 0.35,
+  "execution": 0.2
+ },
+ "generated": "2026-12-26T14:22:04+00:00",
+ "plays": [
+  {
+   "rank": 1,
+   "play_key": "2026_06_LAC_KC_1430",
+   "week": 6,
+   "team": "LAC",
+   "opponent": "KC",
+   "clock": "Q2 10:59",
+   "down": 2,
+   "distance": 3,
+   "yardline_100": 42.0,
+   "score_diff": -6,
+   "outcome": "interception",
+   "description": "(10:59) 10-J.Herbert pass short right intended for 84-K.Lambert-Smith INTERCEPTED by 43-J.Cochrane [97-A.Gillotte] at KC 35. 43-J.Cochrane pushed ob at LAC 17 for 48 yards (40-H.Rucci). Penalty on LAC-73-A.Harkey, Illegal Formation, declined.",
+   "play_score": 0.0,
+   "process_score": 1.6,
+   "result_score": 0.1,
+   "execution_score": 0.1,
+   "game_id": "2026_06_LAC_KC",
+   "play_id": 1430,
+   "win_prob_before": 0.363,
+   "result": {
+    "epa": -6.072,
+    "wpa": -0.154,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "under center",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.055,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": -0.03
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": -0.065,
+    "over_expected_epa": -6.006,
+    "completion_prob": 0.474,
+    "air_yards": 7.0
+   }
+  },
+  {
+   "rank": 2,
+   "play_key": "2026_06_LAC_KC_3856",
+   "week": 6,
+   "team": "LAC",
+   "opponent": "KC",
+   "clock": "Q4 9:50",
+   "down": 3,
+   "distance": 1,
+   "yardline_100": 37.0,
+   "score_diff": -13,
+   "outcome": "fumble lost",
+   "description": "(9:50) (Shotgun) 10-J.Herbert pass short right to 84-K.Lambert-Smith to KC 36 for 1 yard (38-L.Sneed). FUMBLES (38-L.Sneed), RECOVERED by KC-23-D.Tranquill at KC 38.",
+   "play_score": 0.1,
+   "process_score": 0.8,
+   "result_score": 2.0,
+   "execution_score": 1.2,
+   "game_id": "2026_06_LAC_KC",
+   "play_id": 3856,
+   "win_prob_before": 0.068,
+   "result": {
+    "epa": -3.772,
+    "wpa": -0.048,
+    "yards": -1.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.075,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": -0.03
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": -0.311,
+    "over_expected_epa": -3.461,
+    "completion_prob": 0.847,
+    "air_yards": -2.0
+   }
+  },
+  {
+   "rank": 3,
+   "play_key": "2026_06_PIT_TB_4008",
+   "week": 6,
+   "team": "TB",
+   "opponent": "PIT",
+   "clock": "Q4 1:46",
+   "down": 2,
+   "distance": 10,
+   "yardline_100": 63.0,
+   "score_diff": 0,
+   "outcome": "interception",
+   "description": "(1:46) (Shotgun) 10-J.Daniels pass short right intended for 2-E.Egbuka INTERCEPTED by 35-J.Dean at TB 43. 35-J.Dean pushed ob at TB 3 for 40 yards (10-J.Daniels).",
+   "play_score": 0.1,
+   "process_score": 3.9,
+   "result_score": 0.0,
+   "execution_score": 0.1,
+   "game_id": "2026_06_PIT_TB",
+   "play_id": 4008,
+   "win_prob_before": 0.642,
+   "result": {
+    "epa": -5.92,
+    "wpa": -0.45,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.045,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": -0.006
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.128,
+    "over_expected_epa": -6.048,
+    "completion_prob": 0.764,
+    "air_yards": 6.0
+   }
+  },
+  {
+   "rank": 4,
+   "play_key": "2026_06_TEN_IND_2537",
+   "week": 6,
+   "team": "IND",
+   "opponent": "TEN",
+   "clock": "Q3 7:07",
+   "down": 1,
+   "distance": 10,
+   "yardline_100": 24.0,
+   "score_diff": 10,
+   "outcome": "interception",
+   "description": "(7:07) 17-D.Jones pass short left intended for 86-W.Mallory INTERCEPTED by 18-C.Flott at TEN 11. 18-C.Flott to TEN 11 for no gain (86-W.Mallory).",
+   "play_score": 0.1,
+   "process_score": 3.7,
+   "result_score": 1.9,
+   "execution_score": 0.8,
+   "game_id": "2026_06_TEN_IND",
+   "play_id": 2537,
+   "win_prob_before": 0.911,
+   "result": {
+    "epa": -3.412,
+    "wpa": -0.052,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "under center",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.063,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.008
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.451,
+    "over_expected_epa": -3.863,
+    "completion_prob": 0.612,
+    "air_yards": 13.0
+   }
+  },
+  {
+   "rank": 5,
+   "play_key": "2026_06_NYJ_NE_3311",
+   "week": 6,
+   "team": "NYJ",
+   "opponent": "NE",
+   "clock": "Q4 12:31",
+   "down": 1,
+   "distance": 10,
+   "yardline_100": 48.0,
+   "score_diff": -10,
+   "outcome": "interception",
+   "description": "(12:31) (Shotgun) 7-G.Smith pass deep left intended for 16-K.Sadiq INTERCEPTED by 22-C.Woods at NE 24. 22-C.Woods ran ob at NE 24 for no gain.",
+   "play_score": 0.2,
+   "process_score": 4.4,
+   "result_score": 1.4,
+   "execution_score": 1.4,
+   "game_id": "2026_06_NYJ_NE",
+   "play_id": 3311,
+   "win_prob_before": 0.166,
+   "result": {
+    "epa": -2.998,
+    "wpa": -0.071,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.033,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": -0.023
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.33,
+    "over_expected_epa": -3.328,
+    "completion_prob": 0.422,
+    "air_yards": 24.0
+   }
+  },
+  {
+   "rank": 6,
+   "play_key": "2026_06_PIT_TB_3905",
+   "week": 6,
+   "team": "PIT",
+   "opponent": "TB",
+   "clock": "Q4 2:47",
+   "down": 3,
+   "distance": 4,
+   "yardline_100": 31.0,
+   "score_diff": -3,
+   "outcome": "sack",
+   "description": "(2:47) (Shotgun) 8-A.Rodgers sacked at TB 40 for -9 yards (51-D.Walker).",
+   "play_score": 0.2,
+   "process_score": 4.3,
+   "result_score": 1.2,
+   "execution_score": 2.6,
+   "game_id": "2026_06_PIT_TB",
+   "play_id": 3905,
+   "win_prob_before": 0.426,
+   "result": {
+    "epa": -1.957,
+    "wpa": -0.154,
+    "yards": -9.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.034,
+    "key_player_role": "qb_no_target",
+    "key_player_fit_epa": -0.557
+   },
+   "execution": {
+    "kind": "dropback",
+    "expected_epa": 0.03,
+    "over_expected_epa": -1.987,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 7,
+   "play_key": "2026_06_BAL_CLE_299",
+   "week": 6,
+   "team": "BAL",
+   "opponent": "CLE",
+   "clock": "Q1 8:56",
+   "down": 3,
+   "distance": 1,
+   "yardline_100": 1.0,
+   "score_diff": 0,
+   "outcome": null,
+   "description": "(8:56) (Shotgun) 22-D.Henry right guard to CLE 2 for -1 yards (28-E.McNeil-Warren).",
+   "play_score": 0.3,
+   "process_score": 4.7,
+   "result_score": 2.5,
+   "execution_score": 2.3,
+   "game_id": "2026_06_BAL_CLE",
+   "play_id": 299,
+   "win_prob_before": 0.576,
+   "result": {
+    "epa": -2.043,
+    "wpa": -0.048,
+    "yards": -1.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "pass",
+    "call_edge_epa": -0.165,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": -0.006
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": 0.201,
+    "over_expected_epa": -2.245,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 8,
+   "play_key": "2026_06_NYJ_NE_547",
+   "week": 6,
+   "team": "NYJ",
+   "opponent": "NE",
+   "clock": "Q1 6:01",
+   "down": 2,
+   "distance": 9,
+   "yardline_100": 79.0,
+   "score_diff": 3,
+   "outcome": "sack",
+   "description": "(6:01) (Shotgun) 7-G.Smith sacked at NYJ 14 for -7 yards (97-M.Williams).",
+   "play_score": 0.3,
+   "process_score": 1.1,
+   "result_score": 3.9,
+   "execution_score": 8.3,
+   "game_id": "2026_06_NYJ_NE",
+   "play_id": 547,
+   "win_prob_before": 0.535,
+   "result": {
+    "epa": -1.183,
+    "wpa": -0.053,
+    "yards": -7.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.057,
+    "key_player_role": "qb_no_target",
+    "key_player_fit_epa": -0.588
+   },
+   "execution": {
+    "kind": "dropback",
+    "expected_epa": 0.03,
+    "over_expected_epa": -1.213,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 9,
+   "play_key": "2026_06_SEA_DEN_709",
+   "week": 6,
+   "team": "DEN",
+   "opponent": "SEA",
+   "clock": "Q1 3:53",
+   "down": 3,
+   "distance": 3,
+   "yardline_100": 48.0,
+   "score_diff": -3,
+   "outcome": null,
+   "description": "(3:53) 10-B.Nix pass incomplete deep right to 19-M.Mims (21-D.Witherspoon).",
+   "play_score": 0.3,
+   "process_score": 4.3,
+   "result_score": 4.2,
+   "execution_score": 3.0,
+   "game_id": "2026_06_SEA_DEN",
+   "play_id": 709,
+   "win_prob_before": 0.548,
+   "result": {
+    "epa": -1.298,
+    "wpa": -0.043,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "under center",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.088,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.03
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.548,
+    "over_expected_epa": -1.845,
+    "completion_prob": 0.273,
+    "air_yards": 45.0
+   }
+  },
+  {
+   "rank": 10,
+   "play_key": "2026_06_BUF_LV_3194",
+   "week": 6,
+   "team": "LV",
+   "opponent": "BUF",
+   "clock": "Q4 14:21",
+   "down": 2,
+   "distance": 1,
+   "yardline_100": 1.0,
+   "score_diff": -10,
+   "outcome": null,
+   "description": "(14:21) 66-T.Zuhn reported in as eligible. 2-A.Jeanty up the middle to BUF 4 for -3 yards (97-G.Gaines).",
+   "play_score": 0.4,
+   "process_score": 6.0,
+   "result_score": 2.4,
+   "execution_score": 5.3,
+   "game_id": "2026_06_BUF_LV",
+   "play_id": 3194,
+   "win_prob_before": 0.359,
+   "result": {
+    "epa": -1.456,
+    "wpa": -0.064,
+    "yards": -3.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "under center",
+    "box": null,
+    "matchup_favours": "pass",
+    "call_edge_epa": -0.019,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": -0.089
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": -0.002,
+    "over_expected_epa": -1.455,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  }
+ ]
+}

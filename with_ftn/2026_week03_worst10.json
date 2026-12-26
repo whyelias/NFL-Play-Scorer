@@ -1,0 +1,437 @@
+{
+ "season": 2026,
+ "week": 3,
+ "output": "with_ftn",
+ "weeks_covered": [
+  1,
+  15
+ ],
+ "weights": {
+  "process": 0.45,
+  "result": 0.35,
+  "execution": 0.2
+ },
+ "generated": "2026-12-26T14:21:57+00:00",
+ "plays": [
+  {
+   "rank": 1,
+   "play_key": "2026_03_ATL_GB_133",
+   "week": 3,
+   "team": "ATL",
+   "opponent": "GB",
+   "clock": "Q1 13:33",
+   "down": 2,
+   "distance": 10,
+   "yardline_100": 49.0,
+   "score_diff": 0,
+   "outcome": "interception",
+   "description": "(13:33) (Shotgun) 9-M.Penix pass short middle intended for 4-J.Dotson INTERCEPTED by 29-X.McKinney at GB 40. 29-X.McKinney to GB 45 for 5 yards (5-D.London).",
+   "play_score": 0.0,
+   "process_score": 0.2,
+   "result_score": 0.7,
+   "execution_score": 0.8,
+   "game_id": "2026_03_ATL_GB",
+   "play_id": 133,
+   "win_prob_before": 0.462,
+   "result": {
+    "epa": -3.64,
+    "wpa": -0.109,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": 6.0,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.059,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": -0.204
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.301,
+    "over_expected_epa": -3.941,
+    "completion_prob": 0.736,
+    "air_yards": 9.0
+   }
+  },
+  {
+   "rank": 2,
+   "play_key": "2026_03_HOU_IND_384",
+   "week": 3,
+   "team": "HOU",
+   "opponent": "IND",
+   "clock": "Q1 9:47",
+   "down": 4,
+   "distance": 1,
+   "yardline_100": 31.0,
+   "score_diff": 0,
+   "outcome": "turnover on downs",
+   "description": "(9:47) 57-B.Fisher reported in as eligible. 32-D.Montgomery right tackle to IND 31 for no gain (0-C.Bynum; 99-D.Buckner).",
+   "play_score": 0.0,
+   "process_score": 1.6,
+   "result_score": 1.3,
+   "execution_score": 1.1,
+   "game_id": "2026_03_HOU_IND",
+   "play_id": 384,
+   "win_prob_before": 0.455,
+   "result": {
+    "epa": -3.02,
+    "wpa": -0.077,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "under center",
+    "box": 10.0,
+    "matchup_favours": "pass",
+    "call_edge_epa": -0.067,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": -0.032
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": 0.583,
+    "over_expected_epa": -3.603,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 3,
+   "play_key": "2026_03_SEA_WAS_315",
+   "week": 3,
+   "team": "SEA",
+   "opponent": "WAS",
+   "clock": "Q1 11:06",
+   "down": 1,
+   "distance": 10,
+   "yardline_100": 80.0,
+   "score_diff": 0,
+   "outcome": "fumble lost",
+   "description": "(11:06) 8-J.Price left end to SEA 22 for 2 yards (52-S.Styles, 2-A.Robertson). FUMBLES (2-A.Robertson), RECOVERED by WAS-97-T.Settle at SEA 21.",
+   "play_score": 0.0,
+   "process_score": 2.5,
+   "result_score": 0.4,
+   "execution_score": 0.8,
+   "game_id": "2026_03_SEA_WAS",
+   "play_id": 315,
+   "win_prob_before": 0.422,
+   "result": {
+    "epa": -3.963,
+    "wpa": -0.138,
+    "yards": 1.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "under center",
+    "box": 7.0,
+    "matchup_favours": "pass",
+    "call_edge_epa": -0.034,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": -0.055
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": -0.039,
+    "over_expected_epa": -3.924,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 4,
+   "play_key": "2026_03_CIN_PIT_1841",
+   "week": 3,
+   "team": "PIT",
+   "opponent": "CIN",
+   "clock": "Q2 1:46",
+   "down": 2,
+   "distance": 10,
+   "yardline_100": 48.0,
+   "score_diff": 7,
+   "outcome": "interception",
+   "description": "(1:46) (Shotgun) 8-A.Rodgers pass short middle intended for 14-R.Wilson INTERCEPTED by 27-J.Battle at CIN 36. 27-J.Battle to CIN 47 for 11 yards (67-B.Hoffman).",
+   "play_score": 0.2,
+   "process_score": 5.0,
+   "result_score": 1.3,
+   "execution_score": 1.7,
+   "game_id": "2026_03_CIN_PIT",
+   "play_id": 1841,
+   "win_prob_before": 0.771,
+   "result": {
+    "epa": -2.472,
+    "wpa": -0.097,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": 6.0,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.041,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.002
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.491,
+    "over_expected_epa": -2.963,
+    "completion_prob": 0.716,
+    "air_yards": 12.0
+   }
+  },
+  {
+   "rank": 5,
+   "play_key": "2026_03_HOU_IND_242",
+   "week": 3,
+   "team": "IND",
+   "opponent": "HOU",
+   "clock": "Q1 11:28",
+   "down": 1,
+   "distance": 10,
+   "yardline_100": 53.0,
+   "score_diff": 0,
+   "outcome": "fumble lost",
+   "description": "(11:28) 17-D.Jones sacked at IND 39 for -8 yards (51-W.Anderson). FUMBLES (51-W.Anderson), touched at IND 44, RECOVERED by HOU-51-W.Anderson at IND 42. 51-W.Anderson to IND 40 for 2 yards (81-M.Alie-Cox). FUMBLES (81-M.Alie-Cox), recovered by HOU-3-K.Lassiter at IND 40.",
+   "play_score": 0.2,
+   "process_score": 7.5,
+   "result_score": 0.2,
+   "execution_score": 0.3,
+   "game_id": "2026_03_HOU_IND",
+   "play_id": 242,
+   "win_prob_before": 0.647,
+   "result": {
+    "epa": -4.645,
+    "wpa": -0.16,
+    "yards": -3.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "under center",
+    "box": 5.0,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.062,
+    "key_player_role": "qb_no_target",
+    "key_player_fit_epa": -0.325
+   },
+   "execution": {
+    "kind": "dropback",
+    "expected_epa": 0.107,
+    "over_expected_epa": -4.751,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 6,
+   "play_key": "2026_03_KC_MIA_1238",
+   "week": 3,
+   "team": "MIA",
+   "opponent": "KC",
+   "clock": "Q2 9:25",
+   "down": 4,
+   "distance": 4,
+   "yardline_100": 49.0,
+   "score_diff": -7,
+   "outcome": "turnover on downs",
+   "description": "(9:25) (Shotgun) 2-M.Willis pass incomplete short middle to 6-M.Washington (5-M.Delane).",
+   "play_score": 0.3,
+   "process_score": 6.2,
+   "result_score": 3.2,
+   "execution_score": 1.6,
+   "game_id": "2026_03_KC_MIA",
+   "play_id": 1238,
+   "win_prob_before": 0.335,
+   "result": {
+    "epa": -2.187,
+    "wpa": -0.04,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": 7.0,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.021,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": -0.042
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.918,
+    "over_expected_epa": -3.105,
+    "completion_prob": 0.717,
+    "air_yards": 5.0
+   }
+  },
+  {
+   "rank": 7,
+   "play_key": "2026_03_LAC_BUF_566",
+   "week": 3,
+   "team": "LAC",
+   "opponent": "BUF",
+   "clock": "Q1 6:54",
+   "down": 2,
+   "distance": 3,
+   "yardline_100": 64.0,
+   "score_diff": 7,
+   "outcome": null,
+   "description": "(6:54) 10-J.Herbert pass short middle to 34-K.Mitchell to LAC 30 for -6 yards (15-G.Rousseau).",
+   "play_score": 0.3,
+   "process_score": 2.5,
+   "result_score": 4.0,
+   "execution_score": 7.1,
+   "game_id": "2026_03_LAC_BUF",
+   "play_id": 566,
+   "win_prob_before": 0.744,
+   "result": {
+    "epa": -1.21,
+    "wpa": -0.05,
+    "yards": -6.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "under center",
+    "box": 7.0,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.04,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": -0.026
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.092,
+    "over_expected_epa": -1.302,
+    "completion_prob": 0.833,
+    "air_yards": -4.0
+   }
+  },
+  {
+   "rank": 8,
+   "play_key": "2026_03_ATL_GB_835",
+   "week": 3,
+   "team": "ATL",
+   "opponent": "GB",
+   "clock": "Q1 3:14",
+   "down": 2,
+   "distance": 1,
+   "yardline_100": 65.0,
+   "score_diff": -7,
+   "outcome": null,
+   "description": "(3:14) 9-M.Penix pass incomplete short middle [90-L.Van Ness]. PENALTY on ATL-9-M.Penix, Intentional Grounding, 10 yards, enforced at ATL 35.",
+   "play_score": 0.4,
+   "process_score": 8.0,
+   "result_score": 2.9,
+   "execution_score": 3.5,
+   "game_id": "2026_03_ATL_GB",
+   "play_id": 835,
+   "win_prob_before": 0.26,
+   "result": {
+    "epa": -1.736,
+    "wpa": -0.046,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "under center",
+    "box": 6.0,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.093,
+    "key_player_role": "qb_no_target",
+    "key_player_fit_epa": -0.217
+   },
+   "execution": {
+    "kind": "dropback",
+    "expected_epa": -0.032,
+    "over_expected_epa": -1.704,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 9,
+   "play_key": "2026_03_LAC_BUF_3306",
+   "week": 3,
+   "team": "LAC",
+   "opponent": "BUF",
+   "clock": "Q4 13:38",
+   "down": 3,
+   "distance": 5,
+   "yardline_100": 23.0,
+   "score_diff": 3,
+   "outcome": "interception",
+   "description": "(13:38) (Shotgun) 10-J.Herbert pass deep middle intended for 13-M.Valdes-Scantling INTERCEPTED by 22-C.Gardner-Johnson at BUF 1. 22-C.Gardner-Johnson to BUF 42 for 41 yards (76-J.Alt).",
+   "play_score": 0.5,
+   "process_score": 12.1,
+   "result_score": 0.2,
+   "execution_score": 0.2,
+   "game_id": "2026_03_LAC_BUF",
+   "play_id": 3306,
+   "win_prob_before": 0.747,
+   "result": {
+    "epa": -4.474,
+    "wpa": -0.181,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": 6.0,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.012,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": -0.031
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.649,
+    "over_expected_epa": -5.123,
+    "completion_prob": 0.386,
+    "air_yards": 22.0
+   }
+  },
+  {
+   "rank": 10,
+   "play_key": "2026_03_MIN_TB_3266",
+   "week": 3,
+   "team": "TB",
+   "opponent": "MIN",
+   "clock": "Q4 15:00",
+   "down": 3,
+   "distance": 2,
+   "yardline_100": 76.0,
+   "score_diff": -4,
+   "outcome": "sack",
+   "description": "(15:00) (Shotgun) 6-B.Mayfield sacked at TB 22 for -2 yards (sack split by 15-D.Turner and 44-J.Metellus).",
+   "play_score": 0.5,
+   "process_score": 8.4,
+   "result_score": 2.0,
+   "execution_score": 4.7,
+   "game_id": "2026_03_MIN_TB",
+   "play_id": 3266,
+   "win_prob_before": 0.339,
+   "result": {
+    "epa": -1.651,
+    "wpa": -0.068,
+    "yards": -2.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": 7.0,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.028,
+    "key_player_role": "qb_no_target",
+    "key_player_fit_epa": -0.476
+   },
+   "execution": {
+    "kind": "dropback",
+    "expected_epa": -0.124,
+    "over_expected_epa": -1.527,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  }
+ ]
+}

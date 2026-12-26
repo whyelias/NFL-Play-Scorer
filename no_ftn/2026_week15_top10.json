@@ -1,0 +1,437 @@
+{
+ "season": 2026,
+ "week": 15,
+ "output": "no_ftn",
+ "weeks_covered": [
+  1,
+  16
+ ],
+ "weights": {
+  "process": 0.45,
+  "result": 0.35,
+  "execution": 0.2
+ },
+ "generated": "2026-12-26T14:22:05+00:00",
+ "plays": [
+  {
+   "rank": 1,
+   "play_key": "2026_15_CIN_CAR_500",
+   "week": 15,
+   "team": "CIN",
+   "opponent": "CAR",
+   "clock": "Q1 7:54",
+   "down": 1,
+   "distance": 10,
+   "yardline_100": 42.0,
+   "score_diff": -7,
+   "outcome": "touchdown",
+   "description": "(7:54) (Shotgun) 9-J.Burrow pass deep left to 5-T.Higgins for 42 yards, TOUCHDOWN.",
+   "play_score": 100.0,
+   "process_score": 98.0,
+   "result_score": 99.3,
+   "execution_score": 99.4,
+   "game_id": "2026_15_CIN_CAR",
+   "play_id": 500,
+   "win_prob_before": 0.274,
+   "result": {
+    "epa": 3.538,
+    "wpa": 0.102,
+    "yards": 42.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.035,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.313
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.132,
+    "over_expected_epa": 3.406,
+    "completion_prob": 0.297,
+    "air_yards": 37.0
+   }
+  },
+  {
+   "rank": 2,
+   "play_key": "2026_15_IND_TEN_3144",
+   "week": 15,
+   "team": "IND",
+   "opponent": "TEN",
+   "clock": "Q3 2:23",
+   "down": 1,
+   "distance": 10,
+   "yardline_100": 57.0,
+   "score_diff": -13,
+   "outcome": "touchdown",
+   "description": "(2:23) 20-S.McGowan right tackle for 57 yards, TOUCHDOWN.",
+   "play_score": 100.0,
+   "process_score": 99.6,
+   "result_score": 99.4,
+   "execution_score": 99.7,
+   "game_id": "2026_15_IND_TEN",
+   "play_id": 3144,
+   "win_prob_before": 0.095,
+   "result": {
+    "epa": 4.034,
+    "wpa": 0.101,
+    "yards": 57.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "under center",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": 0.089,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": 0.033
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": -0.029,
+    "over_expected_epa": 4.062,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 3,
+   "play_key": "2026_15_MIA_GB_1058",
+   "week": 15,
+   "team": "GB",
+   "opponent": "MIA",
+   "clock": "Q2 11:35",
+   "down": 4,
+   "distance": 2,
+   "yardline_100": 12.0,
+   "score_diff": 0,
+   "outcome": "touchdown",
+   "description": "(11:35) (Shotgun) 10-J.Love scrambles right end for 12 yards, TOUCHDOWN. Penalty on MIA-4-J.Marshall, Defensive Holding, declined.",
+   "play_score": 100.0,
+   "process_score": 99.3,
+   "result_score": 99.0,
+   "execution_score": 99.0,
+   "game_id": "2026_15_MIA_GB",
+   "play_id": 1058,
+   "win_prob_before": 0.609,
+   "result": {
+    "epa": 3.518,
+    "wpa": 0.087,
+    "yards": 12.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.109,
+    "key_player_role": "qb_no_target",
+    "key_player_fit_epa": 0.0
+   },
+   "execution": {
+    "kind": "dropback",
+    "expected_epa": 0.55,
+    "over_expected_epa": 2.968,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 4,
+   "play_key": "2026_15_CHI_BUF_2849",
+   "week": 15,
+   "team": "BUF",
+   "opponent": "CHI",
+   "clock": "Q3 1:18",
+   "down": 4,
+   "distance": 3,
+   "yardline_100": 4.0,
+   "score_diff": -5,
+   "outcome": "touchdown",
+   "description": "(1:18) 17-J.Allen pass short left to 2-D.Moore for 4 yards, TOUCHDOWN.",
+   "play_score": 99.9,
+   "process_score": 95.6,
+   "result_score": 99.6,
+   "execution_score": 99.0,
+   "game_id": "2026_15_CHI_BUF",
+   "play_id": 2849,
+   "win_prob_before": 0.456,
+   "result": {
+    "epa": 3.625,
+    "wpa": 0.127,
+    "yards": 4.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "under center",
+    "box": null,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.053,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.111
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.634,
+    "over_expected_epa": 2.991,
+    "completion_prob": 0.42,
+    "air_yards": 4.0
+   }
+  },
+  {
+   "rank": 5,
+   "play_key": "2026_15_SEA_PHI_2576",
+   "week": 15,
+   "team": "SEA",
+   "opponent": "PHI",
+   "clock": "Q3 1:33",
+   "down": 3,
+   "distance": 7,
+   "yardline_100": 15.0,
+   "score_diff": -8,
+   "outcome": "touchdown",
+   "description": "(1:33) (Shotgun) 14-S.Darnold pass short right to 11-J.Smith-Njigba for 15 yards, TOUCHDOWN.",
+   "play_score": 99.9,
+   "process_score": 95.8,
+   "result_score": 99.3,
+   "execution_score": 99.3,
+   "game_id": "2026_15_SEA_PHI",
+   "play_id": 2576,
+   "win_prob_before": 0.242,
+   "result": {
+    "epa": 3.006,
+    "wpa": 0.114,
+    "yards": 15.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.024,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.374
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": -0.222,
+    "over_expected_epa": 3.228,
+    "completion_prob": 0.302,
+    "air_yards": 15.0
+   }
+  },
+  {
+   "rank": 6,
+   "play_key": "2026_15_SF_LAC_331",
+   "week": 15,
+   "team": "SF",
+   "opponent": "LAC",
+   "clock": "Q1 10:46",
+   "down": 2,
+   "distance": 16,
+   "yardline_100": 50.0,
+   "score_diff": 0,
+   "outcome": "touchdown",
+   "description": "(10:46) (Shotgun) 13-B.Purdy pass short right to 23-C.McCaffrey for 50 yards, TOUCHDOWN.",
+   "play_score": 99.9,
+   "process_score": 96.3,
+   "result_score": 99.8,
+   "execution_score": 99.8,
+   "game_id": "2026_15_SF_LAC",
+   "play_id": 331,
+   "win_prob_before": 0.527,
+   "result": {
+    "epa": 4.442,
+    "wpa": 0.141,
+    "yards": 50.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.051,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.128
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.015,
+    "over_expected_epa": 4.427,
+    "completion_prob": 0.766,
+    "air_yards": 7.0
+   }
+  },
+  {
+   "rank": 7,
+   "play_key": "2026_15_CLE_NYG_2406",
+   "week": 15,
+   "team": "NYG",
+   "opponent": "CLE",
+   "clock": "Q3 6:40",
+   "down": 4,
+   "distance": 2,
+   "yardline_100": 16.0,
+   "score_diff": -10,
+   "outcome": null,
+   "description": "(6:40) (Shotgun) 18-J.McCarthy pass short left to 9-I.Likely to CLE 4 for 12 yards (33-R.Hickman).",
+   "play_score": 99.8,
+   "process_score": 95.6,
+   "result_score": 98.9,
+   "execution_score": 97.2,
+   "game_id": "2026_15_CLE_NYG",
+   "play_id": 2406,
+   "win_prob_before": 0.236,
+   "result": {
+    "epa": 2.771,
+    "wpa": 0.101,
+    "yards": 12.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.045,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.134
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.694,
+    "over_expected_epa": 2.077,
+    "completion_prob": 0.5,
+    "air_yards": 11.0
+   }
+  },
+  {
+   "rank": 8,
+   "play_key": "2026_15_NE_KC_329",
+   "week": 15,
+   "team": "NE",
+   "opponent": "KC",
+   "clock": "Q1 9:57",
+   "down": 4,
+   "distance": 1,
+   "yardline_100": 49.0,
+   "score_diff": 0,
+   "outcome": "touchdown",
+   "description": "(9:57) (Shotgun) 16-T.DeVito pass short left to 82-E.Raridon for 49 yards, TOUCHDOWN.",
+   "play_score": 99.8,
+   "process_score": 93.5,
+   "result_score": 99.9,
+   "execution_score": 99.9,
+   "game_id": "2026_15_NE_KC",
+   "play_id": 329,
+   "win_prob_before": 0.487,
+   "result": {
+    "epa": 5.443,
+    "wpa": 0.181,
+    "yards": 49.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.092,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.055
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.46,
+    "over_expected_epa": 4.983,
+    "completion_prob": 0.568,
+    "air_yards": 14.0
+   }
+  },
+  {
+   "rank": 9,
+   "play_key": "2026_15_CIN_CAR_310",
+   "week": 15,
+   "team": "CAR",
+   "opponent": "CIN",
+   "clock": "Q1 10:41",
+   "down": 3,
+   "distance": 3,
+   "yardline_100": 56.0,
+   "score_diff": 0,
+   "outcome": "touchdown",
+   "description": "(10:41) (Shotgun) 9-B.Young pass deep left to 4-T.McMillan for 56 yards, TOUCHDOWN.",
+   "play_score": 99.7,
+   "process_score": 92.2,
+   "result_score": 99.7,
+   "execution_score": 99.8,
+   "game_id": "2026_15_CIN_CAR",
+   "play_id": 310,
+   "win_prob_before": 0.625,
+   "result": {
+    "epa": 4.341,
+    "wpa": 0.129,
+    "yards": 56.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.022,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.166
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": -0.201,
+    "over_expected_epa": 4.542,
+    "completion_prob": 0.341,
+    "air_yards": 30.0
+   }
+  },
+  {
+   "rank": 10,
+   "play_key": "2026_15_CIN_CAR_1214",
+   "week": 15,
+   "team": "CIN",
+   "opponent": "CAR",
+   "clock": "Q2 12:59",
+   "down": 1,
+   "distance": 10,
+   "yardline_100": 66.0,
+   "score_diff": -10,
+   "outcome": null,
+   "description": "(12:59) (Shotgun) 9-J.Burrow pass deep right to 1-J.Chase to CAR 19 for 47 yards (24-W.Lee).",
+   "play_score": 99.7,
+   "process_score": 96.2,
+   "result_score": 97.1,
+   "execution_score": 95.7,
+   "game_id": "2026_15_CIN_CAR",
+   "play_id": 1214,
+   "win_prob_before": 0.193,
+   "result": {
+    "epa": 2.535,
+    "wpa": 0.06,
+    "yards": 47.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.043,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.146
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.805,
+    "over_expected_epa": 1.731,
+    "completion_prob": 0.317,
+    "air_yards": 42.0
+   }
+  }
+ ]
+}

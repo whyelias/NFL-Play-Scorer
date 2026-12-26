@@ -1,0 +1,437 @@
+{
+ "season": 2026,
+ "week": 13,
+ "output": "with_ftn",
+ "weeks_covered": [
+  1,
+  15
+ ],
+ "weights": {
+  "process": 0.45,
+  "result": 0.35,
+  "execution": 0.2
+ },
+ "generated": "2026-12-26T14:21:57+00:00",
+ "plays": [
+  {
+   "rank": 1,
+   "play_key": "2026_13_DET_ATL_2383",
+   "week": 13,
+   "team": "ATL",
+   "opponent": "DET",
+   "clock": "Q3 13:10",
+   "down": 1,
+   "distance": 10,
+   "yardline_100": 52.0,
+   "score_diff": -5,
+   "outcome": "interception",
+   "description": "(13:10) 13-A.Dalton pass deep right intended for 17-Z.Branch INTERCEPTED by 45-D.White (91-T.Williams) at DET 22. 45-D.White to DET 31 for 9 yards (89-C.Woerner).",
+   "play_score": 0.0,
+   "process_score": 0.9,
+   "result_score": 0.8,
+   "execution_score": 0.8,
+   "game_id": "2026_13_DET_ATL",
+   "play_id": 2383,
+   "win_prob_before": 0.402,
+   "result": {
+    "epa": -3.267,
+    "wpa": -0.118,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "under center",
+    "box": 7.0,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.08,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": -0.019
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.544,
+    "over_expected_epa": -3.811,
+    "completion_prob": 0.362,
+    "air_yards": 30.0
+   }
+  },
+  {
+   "rank": 2,
+   "play_key": "2026_13_GB_NO_2492",
+   "week": 13,
+   "team": "NO",
+   "opponent": "GB",
+   "clock": "Q3 7:15",
+   "down": 3,
+   "distance": 1,
+   "yardline_100": 6.0,
+   "score_diff": -3,
+   "outcome": null,
+   "description": "(7:15) 66-W.Sherman reported in as eligible. 41-A.Kamara right end to GB 9 for -3 yards (33-E.Williams, 63-M.Smith).",
+   "play_score": 0.1,
+   "process_score": 3.6,
+   "result_score": 1.3,
+   "execution_score": 1.8,
+   "game_id": "2026_13_GB_NO",
+   "play_id": 2492,
+   "win_prob_before": 0.609,
+   "result": {
+    "epa": -2.552,
+    "wpa": -0.087,
+    "yards": -3.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "under center",
+    "box": 6.0,
+    "matchup_favours": "pass",
+    "call_edge_epa": -0.027,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": -0.059
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": 0.266,
+    "over_expected_epa": -2.817,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 3,
+   "play_key": "2026_13_CIN_CLE_110",
+   "week": 13,
+   "team": "CIN",
+   "opponent": "CLE",
+   "clock": "Q1 13:24",
+   "down": 3,
+   "distance": 1,
+   "yardline_100": 64.0,
+   "score_diff": 0,
+   "outcome": "fumble lost",
+   "description": "(13:24) (Shotgun) 34-S.Perine up the middle to CIN 34 for -2 yards (5-Q.Williams). FUMBLES (5-Q.Williams), RECOVERED by CLE-21-D.Ward at CIN 35. 21-D.Ward to CIN 17 for 18 yards (1-J.Chase).",
+   "play_score": 0.2,
+   "process_score": 8.1,
+   "result_score": 0.2,
+   "execution_score": 0.3,
+   "game_id": "2026_13_CIN_CLE",
+   "play_id": 110,
+   "win_prob_before": 0.431,
+   "result": {
+    "epa": -4.785,
+    "wpa": -0.151,
+    "yards": -1.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "shotgun",
+    "box": 7.0,
+    "matchup_favours": "pass",
+    "call_edge_epa": -0.083,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": 0.001
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": 0.041,
+    "over_expected_epa": -4.826,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 4,
+   "play_key": "2026_13_PHI_ARI_1624",
+   "week": 13,
+   "team": "ARI",
+   "opponent": "PHI",
+   "clock": "Q2 6:04",
+   "down": 2,
+   "distance": 20,
+   "yardline_100": 78.0,
+   "score_diff": -7,
+   "outcome": "interception returned for a touchdown",
+   "description": "(6:04) (Shotgun) 15-K.Slovis pass short left intended for 26-E.Hull INTERCEPTED by 98-J.Carter [97-M.Ojomo] at ARI 17. 98-J.Carter for 17 yards, TOUCHDOWN.",
+   "play_score": 0.2,
+   "process_score": 7.0,
+   "result_score": 0.2,
+   "execution_score": 0.2,
+   "game_id": "2026_13_PHI_ARI",
+   "play_id": 1624,
+   "win_prob_before": 0.28,
+   "result": {
+    "epa": -5.882,
+    "wpa": -0.132,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": 5.0,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.026,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": -0.007
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": -0.416,
+    "over_expected_epa": -5.466,
+    "completion_prob": 0.711,
+    "air_yards": -5.0
+   }
+  },
+  {
+   "rank": 5,
+   "play_key": "2026_13_WAS_TEN_1932",
+   "week": 13,
+   "team": "TEN",
+   "opponent": "WAS",
+   "clock": "Q2 2:00",
+   "down": 3,
+   "distance": 2,
+   "yardline_100": 73.0,
+   "score_diff": 13,
+   "outcome": "sack",
+   "description": "(2:00) 1-C.Ward sacked at TEN 17 for -10 yards (sack split by 90-C.Omenihu and 92-D.Armstrong).",
+   "play_score": 0.2,
+   "process_score": 0.2,
+   "result_score": 6.3,
+   "execution_score": 7.4,
+   "game_id": "2026_13_WAS_TEN",
+   "play_id": 1932,
+   "win_prob_before": 0.904,
+   "result": {
+    "epa": -1.334,
+    "wpa": -0.031,
+    "yards": -10.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "under center",
+    "box": 7.0,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.063,
+    "key_player_role": "qb_no_target",
+    "key_player_fit_epa": -0.695
+   },
+   "execution": {
+    "kind": "dropback",
+    "expected_epa": -0.052,
+    "over_expected_epa": -1.282,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 6,
+   "play_key": "2026_13_LAC_TB_2708",
+   "week": 13,
+   "team": "LAC",
+   "opponent": "TB",
+   "clock": "Q3 1:50",
+   "down": 2,
+   "distance": 12,
+   "yardline_100": 30.0,
+   "score_diff": -7,
+   "outcome": "sack",
+   "description": "(1:50) (Shotgun) 10-J.Herbert sacked at TB 36 for -6 yards (sack split by 3-R.Bain and 0-Y.Diaby).",
+   "play_score": 0.3,
+   "process_score": 1.2,
+   "result_score": 5.6,
+   "execution_score": 9.1,
+   "game_id": "2026_13_LAC_TB",
+   "play_id": 2708,
+   "win_prob_before": 0.263,
+   "result": {
+    "epa": -1.304,
+    "wpa": -0.035,
+    "yards": -6.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": 7.0,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.038,
+    "key_player_role": "qb_no_target",
+    "key_player_fit_epa": -0.685
+   },
+   "execution": {
+    "kind": "dropback",
+    "expected_epa": -0.133,
+    "over_expected_epa": -1.172,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 7,
+   "play_key": "2026_13_JAX_CHI_215",
+   "week": 13,
+   "team": "CHI",
+   "opponent": "JAX",
+   "clock": "Q1 12:16",
+   "down": 3,
+   "distance": 1,
+   "yardline_100": 65.0,
+   "score_diff": 0,
+   "outcome": null,
+   "description": "(12:16) 4-D.Swift left end to CHI 34 for -1 yards (23-F.Oluokun).",
+   "play_score": 0.5,
+   "process_score": 7.5,
+   "result_score": 3.8,
+   "execution_score": 3.6,
+   "game_id": "2026_13_JAX_CHI",
+   "play_id": 215,
+   "win_prob_before": 0.632,
+   "result": {
+    "epa": -1.574,
+    "wpa": -0.04,
+    "yards": -1.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "under center",
+    "box": 8.0,
+    "matchup_favours": "pass",
+    "call_edge_epa": -0.062,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": -0.003
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": 0.107,
+    "over_expected_epa": -1.682,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 8,
+   "play_key": "2026_13_PHI_ARI_3696",
+   "week": 13,
+   "team": "ARI",
+   "opponent": "PHI",
+   "clock": "Q4 5:36",
+   "down": 3,
+   "distance": 3,
+   "yardline_100": 17.0,
+   "score_diff": -11,
+   "outcome": null,
+   "description": "(5:36) (Shotgun) 15-K.Slovis pass incomplete short right to 82-R.Virgil (2-T.Woolen).",
+   "play_score": 0.6,
+   "process_score": 9.0,
+   "result_score": 3.4,
+   "execution_score": 3.2,
+   "game_id": "2026_13_PHI_ARI",
+   "play_id": 3696,
+   "win_prob_before": 0.121,
+   "result": {
+    "epa": -1.45,
+    "wpa": -0.044,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": 6.0,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.02,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": -0.013
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.332,
+    "over_expected_epa": -1.782,
+    "completion_prob": 0.62,
+    "air_yards": 7.0
+   }
+  },
+  {
+   "rank": 9,
+   "play_key": "2026_13_DET_ATL_1407",
+   "week": 13,
+   "team": "ATL",
+   "opponent": "DET",
+   "clock": "Q2 8:54",
+   "down": 2,
+   "distance": 8,
+   "yardline_100": 81.0,
+   "score_diff": -5,
+   "outcome": null,
+   "description": "(8:54) 13-A.Dalton pass incomplete deep middle to 88-B.Collins. ** Injury Update: ATL-5-D.London has returned to the game.",
+   "play_score": 0.7,
+   "process_score": 0.2,
+   "result_score": 15.5,
+   "execution_score": 3.8,
+   "game_id": "2026_13_DET_ATL",
+   "play_id": 1407,
+   "win_prob_before": 0.397,
+   "result": {
+    "epa": -0.521,
+    "wpa": -0.03,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "under center",
+    "box": 7.0,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.104,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": -0.044
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 1.121,
+    "over_expected_epa": -1.643,
+    "completion_prob": 0.368,
+    "air_yards": 42.0
+   }
+  },
+  {
+   "rank": 10,
+   "play_key": "2026_13_PHI_ARI_2423",
+   "week": 13,
+   "team": "ARI",
+   "opponent": "PHI",
+   "clock": "Q3 10:37",
+   "down": 2,
+   "distance": 1,
+   "yardline_100": 22.0,
+   "score_diff": -11,
+   "outcome": "sack",
+   "description": "(10:37) 15-K.Slovis sacked at PHI 34 for -12 yards (33-C.DeJean).",
+   "play_score": 0.7,
+   "process_score": 12.3,
+   "result_score": 1.6,
+   "execution_score": 2.9,
+   "game_id": "2026_13_PHI_ARI",
+   "play_id": 2423,
+   "win_prob_before": 0.287,
+   "result": {
+    "epa": -1.88,
+    "wpa": -0.096,
+    "yards": -12.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "under center",
+    "box": 7.0,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.061,
+    "key_player_role": "qb_no_target",
+    "key_player_fit_epa": -0.006
+   },
+   "execution": {
+    "kind": "dropback",
+    "expected_epa": -0.029,
+    "over_expected_epa": -1.852,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  }
+ ]
+}

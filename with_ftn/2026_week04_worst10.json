@@ -1,0 +1,437 @@
+{
+ "season": 2026,
+ "week": 4,
+ "output": "with_ftn",
+ "weeks_covered": [
+  1,
+  15
+ ],
+ "weights": {
+  "process": 0.45,
+  "result": 0.35,
+  "execution": 0.2
+ },
+ "generated": "2026-12-26T14:21:57+00:00",
+ "plays": [
+  {
+   "rank": 1,
+   "play_key": "2026_04_TEN_BAL_93",
+   "week": 4,
+   "team": "TEN",
+   "opponent": "BAL",
+   "clock": "Q1 14:18",
+   "down": 1,
+   "distance": 10,
+   "yardline_100": 43.0,
+   "score_diff": 0,
+   "outcome": "interception",
+   "description": "(14:18) 1-C.Ward pass short middle intended for 20-T.Pollard INTERCEPTED by 32-T.Simpson [15-M.Green] at BAL 39. 32-T.Simpson pushed ob at TEN 37 for 24 yards (51-A.Schlottmann).",
+   "play_score": 0.0,
+   "process_score": 0.3,
+   "result_score": 0.1,
+   "execution_score": 0.2,
+   "game_id": "2026_04_TEN_BAL",
+   "play_id": 93,
+   "win_prob_before": 0.48,
+   "result": {
+    "epa": -5.057,
+    "wpa": -0.179,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "under center",
+    "box": 7.0,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.071,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": -0.059
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": -0.009,
+    "over_expected_epa": -5.048,
+    "completion_prob": 0.582,
+    "air_yards": 4.0
+   }
+  },
+  {
+   "rank": 2,
+   "play_key": "2026_04_NE_BUF_3385",
+   "week": 4,
+   "team": "NE",
+   "opponent": "BUF",
+   "clock": "Q3 1:38",
+   "down": 3,
+   "distance": 1,
+   "yardline_100": 54.0,
+   "score_diff": 4,
+   "outcome": null,
+   "description": "(1:38) 74-C.Lomu reported in as eligible. 38-R.Stevenson left guard to NE 45 for -1 yards (42-D.Williams, 52-K.Elarms-Orr).",
+   "play_score": 0.1,
+   "process_score": 1.6,
+   "result_score": 3.0,
+   "execution_score": 3.4,
+   "game_id": "2026_04_NE_BUF",
+   "play_id": 3385,
+   "win_prob_before": 0.685,
+   "result": {
+    "epa": -1.712,
+    "wpa": -0.045,
+    "yards": -1.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "under center",
+    "box": 8.0,
+    "matchup_favours": "pass",
+    "call_edge_epa": -0.081,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": -0.03
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": 0.011,
+    "over_expected_epa": -1.723,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 3,
+   "play_key": "2026_04_DET_CAR_3597",
+   "week": 4,
+   "team": "CAR",
+   "opponent": "DET",
+   "clock": "Q4 11:54",
+   "down": 3,
+   "distance": 2,
+   "yardline_100": 35.0,
+   "score_diff": 10,
+   "outcome": null,
+   "description": "(11:54) 28-A.Dillon left guard to DET 37 for -2 yards (93-T.Lacy).",
+   "play_score": 0.2,
+   "process_score": 0.6,
+   "result_score": 4.7,
+   "execution_score": 7.9,
+   "game_id": "2026_04_DET_CAR",
+   "play_id": 3597,
+   "win_prob_before": 0.936,
+   "result": {
+    "epa": -1.463,
+    "wpa": -0.036,
+    "yards": -2.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "under center",
+    "box": 8.0,
+    "matchup_favours": "pass",
+    "call_edge_epa": -0.074,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": -0.048
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": -0.219,
+    "over_expected_epa": -1.244,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 4,
+   "play_key": "2026_04_ARI_NYG_505",
+   "week": 4,
+   "team": "NYG",
+   "opponent": "ARI",
+   "clock": "Q1 7:23",
+   "down": 3,
+   "distance": 2,
+   "yardline_100": 19.0,
+   "score_diff": -7,
+   "outcome": null,
+   "description": "(7:23) (Shotgun) 44-C.Skattebo left tackle to ARI 21 for -2 yards (51-R.Lopez).",
+   "play_score": 0.3,
+   "process_score": 7.1,
+   "result_score": 2.0,
+   "execution_score": 2.7,
+   "game_id": "2026_04_ARI_NYG",
+   "play_id": 505,
+   "win_prob_before": 0.475,
+   "result": {
+    "epa": -1.808,
+    "wpa": -0.063,
+    "yards": -2.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "shotgun",
+    "box": 6.0,
+    "matchup_favours": "pass",
+    "call_edge_epa": -0.021,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": -0.042
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": 0.118,
+    "over_expected_epa": -1.927,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 5,
+   "play_key": "2026_04_GB_TB_461",
+   "week": 4,
+   "team": "TB",
+   "opponent": "GB",
+   "clock": "Q1 7:15",
+   "down": 1,
+   "distance": 10,
+   "yardline_100": 49.0,
+   "score_diff": 0,
+   "outcome": "interception",
+   "description": "(7:15) (Shotgun) 10-J.Daniels pass deep left intended for 2-E.Egbuka INTERCEPTED by 33-E.Williams [57-B.Cox] at GB 32. 33-E.Williams ran ob at GB 32 for no gain. The interception was assisted by replay.",
+   "play_score": 0.3,
+   "process_score": 8.4,
+   "result_score": 1.0,
+   "execution_score": 1.1,
+   "game_id": "2026_04_GB_TB",
+   "play_id": 461,
+   "win_prob_before": 0.584,
+   "result": {
+    "epa": -3.318,
+    "wpa": -0.093,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": 6.0,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.032,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.013
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.244,
+    "over_expected_epa": -3.562,
+    "completion_prob": 0.444,
+    "air_yards": 17.0
+   }
+  },
+  {
+   "rank": 6,
+   "play_key": "2026_04_GB_TB_1976",
+   "week": 4,
+   "team": "TB",
+   "opponent": "GB",
+   "clock": "Q2 0:41",
+   "down": 2,
+   "distance": 10,
+   "yardline_100": 41.0,
+   "score_diff": 0,
+   "outcome": "interception",
+   "description": "(:41) (Shotgun) 10-J.Daniels pass short left intended for 19-K.Johnson INTERCEPTED by 56-E.Cooper at GB 38. 56-E.Cooper pushed ob at TB 44 for 18 yards (10-J.Daniels).",
+   "play_score": 0.3,
+   "process_score": 8.6,
+   "result_score": 0.6,
+   "execution_score": 1.0,
+   "game_id": "2026_04_GB_TB",
+   "play_id": 1976,
+   "win_prob_before": 0.583,
+   "result": {
+    "epa": -3.587,
+    "wpa": -0.135,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": 6.0,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.025,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": -0.0
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.109,
+    "over_expected_epa": -3.696,
+    "completion_prob": 0.78,
+    "air_yards": 3.0
+   }
+  },
+  {
+   "rank": 7,
+   "play_key": "2026_04_IND_WAS_1473",
+   "week": 4,
+   "team": "WAS",
+   "opponent": "IND",
+   "clock": "Q2 8:34",
+   "down": 4,
+   "distance": 1,
+   "yardline_100": 54.0,
+   "score_diff": 6,
+   "outcome": "turnover on downs",
+   "description": "(8:34) 32-C.Reynolds up the middle to WAS 46 for no gain (94-J.Tillery; 57-J.Carlies).",
+   "play_score": 0.4,
+   "process_score": 8.8,
+   "result_score": 1.8,
+   "execution_score": 1.6,
+   "game_id": "2026_04_IND_WAS",
+   "play_id": 1473,
+   "win_prob_before": 0.757,
+   "result": {
+    "epa": -2.35,
+    "wpa": -0.062,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "under center",
+    "box": 8.0,
+    "matchup_favours": "pass",
+    "call_edge_epa": -0.037,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": -0.01
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": 0.755,
+    "over_expected_epa": -3.105,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 8,
+   "play_key": "2026_04_LAC_SEA_62",
+   "week": 4,
+   "team": "LAC",
+   "opponent": "SEA",
+   "clock": "Q1 14:53",
+   "down": 1,
+   "distance": 10,
+   "yardline_100": 69.0,
+   "score_diff": 0,
+   "outcome": "interception",
+   "description": "(14:53) 10-J.Herbert pass short middle intended for 86-O.Gadsden INTERCEPTED by 32-D.Thomas at LAC 45. 32-D.Thomas to LAC 45 for no gain (86-O.Gadsden).",
+   "play_score": 0.5,
+   "process_score": 5.1,
+   "result_score": 9.1,
+   "execution_score": 0.8,
+   "game_id": "2026_04_LAC_SEA",
+   "play_id": 62,
+   "win_prob_before": 0.434,
+   "result": {
+    "epa": -3.422,
+    "wpa": -0.019,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "under center",
+    "box": 7.0,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.088,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.038
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.463,
+    "over_expected_epa": -3.884,
+    "completion_prob": 0.713,
+    "air_yards": 14.0
+   }
+  },
+  {
+   "rank": 9,
+   "play_key": "2026_04_IND_WAS_85",
+   "week": 4,
+   "team": "IND",
+   "opponent": "WAS",
+   "clock": "Q1 14:50",
+   "down": 2,
+   "distance": 10,
+   "yardline_100": 68.0,
+   "score_diff": 0,
+   "outcome": "fumble lost",
+   "description": "(14:50) (Shotgun) 17-D.Jones sacked at IND 24 for -8 yards (98-O.Oweh). FUMBLES (98-O.Oweh) [98-O.Oweh], touched at IND 24, RECOVERED by WAS-98-O.Oweh at IND 21.",
+   "play_score": 0.6,
+   "process_score": 12.1,
+   "result_score": 1.0,
+   "execution_score": 0.6,
+   "game_id": "2026_04_IND_WAS",
+   "play_id": 85,
+   "win_prob_before": 0.422,
+   "result": {
+    "epa": -4.12,
+    "wpa": -0.074,
+    "yards": -8.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": 6.0,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.02,
+    "key_player_role": "qb_no_target",
+    "key_player_fit_epa": -0.462
+   },
+   "execution": {
+    "kind": "dropback",
+    "expected_epa": 0.031,
+    "over_expected_epa": -4.151,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 10,
+   "play_key": "2026_04_JAX_CIN_1010",
+   "week": 4,
+   "team": "CIN",
+   "opponent": "JAX",
+   "clock": "Q2 12:55",
+   "down": 1,
+   "distance": 10,
+   "yardline_100": 22.0,
+   "score_diff": -3,
+   "outcome": "sack",
+   "description": "(12:55) 9-J.Burrow sacked at JAX 33 for -11 yards (92-D.Striggow).",
+   "play_score": 0.6,
+   "process_score": 9.3,
+   "result_score": 3.3,
+   "execution_score": 4.3,
+   "game_id": "2026_04_JAX_CIN",
+   "play_id": 1010,
+   "win_prob_before": 0.617,
+   "result": {
+    "epa": -1.45,
+    "wpa": -0.045,
+    "yards": -11.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "under center",
+    "box": 6.0,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.049,
+    "key_player_role": "qb_no_target",
+    "key_player_fit_epa": -0.301
+   },
+   "execution": {
+    "kind": "dropback",
+    "expected_epa": 0.128,
+    "over_expected_epa": -1.578,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  }
+ ]
+}

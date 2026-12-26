@@ -1,0 +1,437 @@
+{
+ "season": 2026,
+ "week": 7,
+ "output": "with_ftn",
+ "weeks_covered": [
+  1,
+  15
+ ],
+ "weights": {
+  "process": 0.45,
+  "result": 0.35,
+  "execution": 0.2
+ },
+ "generated": "2026-12-26T14:21:57+00:00",
+ "plays": [
+  {
+   "rank": 1,
+   "play_key": "2026_07_GB_DET_1584",
+   "week": 7,
+   "team": "GB",
+   "opponent": "DET",
+   "clock": "Q2 5:56",
+   "down": 4,
+   "distance": 3,
+   "yardline_100": 41.0,
+   "score_diff": -3,
+   "outcome": null,
+   "description": "(5:56) (Shotgun) 10-J.Love pass deep middle to 9-C.Watson to DET 13 for 28 yards (6-K.Abney). ** Injury Update: GB-0-M.Golden has returned to the game.",
+   "play_score": 100.0,
+   "process_score": 99.0,
+   "result_score": 99.5,
+   "execution_score": 98.8,
+   "game_id": "2026_07_GB_DET",
+   "play_id": 1584,
+   "win_prob_before": 0.359,
+   "result": {
+    "epa": 3.32,
+    "wpa": 0.126,
+    "yards": 28.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": 6.0,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.068,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.183
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.524,
+    "over_expected_epa": 2.796,
+    "completion_prob": 0.507,
+    "air_yards": 21.0
+   }
+  },
+  {
+   "rank": 2,
+   "play_key": "2026_07_DAL_PHI_1551",
+   "week": 7,
+   "team": "DAL",
+   "opponent": "PHI",
+   "clock": "Q2 5:44",
+   "down": 3,
+   "distance": 3,
+   "yardline_100": 21.0,
+   "score_diff": -4,
+   "outcome": "touchdown",
+   "description": "(5:44) (Shotgun) 4-D.Prescott pass deep right to 3-G.Pickens for 21 yards, TOUCHDOWN.",
+   "play_score": 99.9,
+   "process_score": 98.5,
+   "result_score": 98.0,
+   "execution_score": 99.0,
+   "game_id": "2026_07_DAL_PHI",
+   "play_id": 1551,
+   "win_prob_before": 0.431,
+   "result": {
+    "epa": 2.937,
+    "wpa": 0.069,
+    "yards": 21.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": 6.0,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.048,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.217
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": -0.082,
+    "over_expected_epa": 3.019,
+    "completion_prob": 0.303,
+    "air_yards": 21.0
+   }
+  },
+  {
+   "rank": 3,
+   "play_key": "2026_07_PIT_NO_87",
+   "week": 7,
+   "team": "PIT",
+   "opponent": "NO",
+   "clock": "Q1 14:20",
+   "down": 2,
+   "distance": 7,
+   "yardline_100": 58.0,
+   "score_diff": 0,
+   "outcome": null,
+   "description": "(14:20) 74-S.Anderson reported in as eligible. 30-J.Warren up the middle pushed ob at NO 29 for 29 yards (1-K.McKinstry).",
+   "play_score": 99.9,
+   "process_score": 99.7,
+   "result_score": 97.7,
+   "execution_score": 96.7,
+   "game_id": "2026_07_PIT_NO",
+   "play_id": 87,
+   "win_prob_before": 0.441,
+   "result": {
+    "epa": 1.843,
+    "wpa": 0.104,
+    "yards": 29.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "under center",
+    "box": 7.0,
+    "matchup_favours": "run",
+    "call_edge_epa": 0.089,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": 0.04
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": -0.126,
+    "over_expected_epa": 1.969,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 4,
+   "play_key": "2026_07_PIT_NO_1821",
+   "week": 7,
+   "team": "NO",
+   "opponent": "PIT",
+   "clock": "Q2 1:48",
+   "down": 4,
+   "distance": 1,
+   "yardline_100": 1.0,
+   "score_diff": -7,
+   "outcome": "touchdown",
+   "description": "(1:48) (Shotgun) 6-T.Shough pass short left to 14-D.Vele for 1 yard, TOUCHDOWN.",
+   "play_score": 99.9,
+   "process_score": 99.4,
+   "result_score": 98.1,
+   "execution_score": 95.0,
+   "game_id": "2026_07_PIT_NO",
+   "play_id": 1821,
+   "win_prob_before": 0.409,
+   "result": {
+    "epa": 1.828,
+    "wpa": 0.149,
+    "yards": 1.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": 9.0,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.196,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.153
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.228,
+    "over_expected_epa": 1.6,
+    "completion_prob": 0.637,
+    "air_yards": 1.0
+   }
+  },
+  {
+   "rank": 5,
+   "play_key": "2026_07_GB_DET_715",
+   "week": 7,
+   "team": "GB",
+   "opponent": "DET",
+   "clock": "Q1 3:39",
+   "down": 4,
+   "distance": 2,
+   "yardline_100": 49.0,
+   "score_diff": -7,
+   "outcome": null,
+   "description": "(3:39) (Shotgun) 10-J.Love pass short middle to 85-T.Kraft to DET 27 for 22 yards (46-J.Campbell).",
+   "play_score": 99.8,
+   "process_score": 96.7,
+   "result_score": 99.0,
+   "execution_score": 96.5,
+   "game_id": "2026_07_GB_DET",
+   "play_id": 715,
+   "win_prob_before": 0.214,
+   "result": {
+    "epa": 3.032,
+    "wpa": 0.096,
+    "yards": 22.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": 6.0,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.076,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.107
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 1.11,
+    "over_expected_epa": 1.922,
+    "completion_prob": 0.764,
+    "air_yards": 5.0
+   }
+  },
+  {
+   "rank": 6,
+   "play_key": "2026_07_IND_MIN_290",
+   "week": 7,
+   "team": "IND",
+   "opponent": "MIN",
+   "clock": "Q1 9:20",
+   "down": 1,
+   "distance": 10,
+   "yardline_100": 38.0,
+   "score_diff": 0,
+   "outcome": "touchdown",
+   "description": "(9:20) 28-J.Taylor left tackle for 38 yards, TOUCHDOWN.",
+   "play_score": 99.8,
+   "process_score": 96.2,
+   "result_score": 98.3,
+   "execution_score": 99.2,
+   "game_id": "2026_07_IND_MIN",
+   "play_id": 290,
+   "win_prob_before": 0.597,
+   "result": {
+    "epa": 3.213,
+    "wpa": 0.071,
+    "yards": 38.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "under center",
+    "box": 7.0,
+    "matchup_favours": "run",
+    "call_edge_epa": 0.067,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": 0.014
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": 0.027,
+    "over_expected_epa": 3.185,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 7,
+   "play_key": "2026_07_CLE_TEN_186",
+   "week": 7,
+   "team": "TEN",
+   "opponent": "CLE",
+   "clock": "Q1 13:04",
+   "down": 1,
+   "distance": 10,
+   "yardline_100": 36.0,
+   "score_diff": 0,
+   "outcome": "touchdown",
+   "description": "(13:04) (No Huddle, Shotgun) 20-T.Pollard right tackle for 36 yards, TOUCHDOWN.",
+   "play_score": 99.6,
+   "process_score": 93.8,
+   "result_score": 97.4,
+   "execution_score": 98.8,
+   "game_id": "2026_07_CLE_TEN",
+   "play_id": 186,
+   "win_prob_before": 0.632,
+   "result": {
+    "epa": 2.898,
+    "wpa": 0.06,
+    "yards": 36.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "shotgun",
+    "box": 6.0,
+    "matchup_favours": "run",
+    "call_edge_epa": 0.037,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": 0.022
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": 0.029,
+    "over_expected_epa": 2.869,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 8,
+   "play_key": "2026_07_SF_ATL_564",
+   "week": 7,
+   "team": "SF",
+   "opponent": "ATL",
+   "clock": "Q1 5:45",
+   "down": 3,
+   "distance": 4,
+   "yardline_100": 60.0,
+   "score_diff": 4,
+   "outcome": null,
+   "description": "(5:45) (Shotgun) 13-B.Purdy pass short middle to 85-G.Kittle to ATL 43 for 17 yards (3-J.Bates; 24-A.Terrell).",
+   "play_score": 99.5,
+   "process_score": 97.7,
+   "result_score": 96.4,
+   "execution_score": 89.9,
+   "game_id": "2026_07_SF_ATL",
+   "play_id": 564,
+   "win_prob_before": 0.561,
+   "result": {
+    "epa": 1.569,
+    "wpa": 0.086,
+    "yards": 17.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": 7.0,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.05,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.183
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.509,
+    "over_expected_epa": 1.059,
+    "completion_prob": 0.683,
+    "air_yards": 11.0
+   }
+  },
+  {
+   "rank": 9,
+   "play_key": "2026_07_SF_ATL_2353",
+   "week": 7,
+   "team": "SF",
+   "opponent": "ATL",
+   "clock": "Q3 7:34",
+   "down": 2,
+   "distance": 12,
+   "yardline_100": 55.0,
+   "score_diff": -5,
+   "outcome": null,
+   "description": "(7:34) (Shotgun) 13-B.Purdy pass short middle to 85-G.Kittle to ATL 35 for 20 yards (3-J.Bates; 31-X.Watts).",
+   "play_score": 99.5,
+   "process_score": 97.3,
+   "result_score": 95.2,
+   "execution_score": 92.0,
+   "game_id": "2026_07_SF_ATL",
+   "play_id": 2353,
+   "win_prob_before": 0.298,
+   "result": {
+    "epa": 1.441,
+    "wpa": 0.071,
+    "yards": 20.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": 7.0,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.047,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.183
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.215,
+    "over_expected_epa": 1.226,
+    "completion_prob": 0.741,
+    "air_yards": 10.0
+   }
+  },
+  {
+   "rank": 10,
+   "play_key": "2026_07_DAL_PHI_658",
+   "week": 7,
+   "team": "DAL",
+   "opponent": "PHI",
+   "clock": "Q1 5:37",
+   "down": 3,
+   "distance": 2,
+   "yardline_100": 9.0,
+   "score_diff": -4,
+   "outcome": "touchdown",
+   "description": "(5:37) (Shotgun) 4-D.Prescott pass short right to 88-C.Lamb for 9 yards, TOUCHDOWN.",
+   "play_score": 99.4,
+   "process_score": 96.8,
+   "result_score": 92.0,
+   "execution_score": 98.0,
+   "game_id": "2026_07_DAL_PHI",
+   "play_id": 658,
+   "win_prob_before": 0.449,
+   "result": {
+    "epa": 2.179,
+    "wpa": 0.028,
+    "yards": 9.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": 7.0,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.133,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.09
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": -0.172,
+    "over_expected_epa": 2.351,
+    "completion_prob": 0.445,
+    "air_yards": 9.0
+   }
+  }
+ ]
+}
