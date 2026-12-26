@@ -30,7 +30,7 @@
 </form>
 
 <details class="danger"><summary>Delete your account</summary>
-<p>This removes your email address, username and picture. It can't be undone.</p>
+<p>This removes your email address, username and picture. It can't be undone. Your forum posts stay up without your name, so delete any you don't want to leave <a href="{{ url_for('forum.mine') }}">on your posts page</a> first.</p>
 <form class="form" method="post" action="{{ url_for('accounts.delete') }}">
 {{ form.field('current', 'Current password', 'password', auto='current-password', maxlength=128) }}
 <button class="button bad">Delete account</button>

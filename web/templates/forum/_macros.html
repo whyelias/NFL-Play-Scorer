@@ -1,0 +1,50 @@
+{% import "_macros.html" as ui with context %}
+{% macro person(p) %}
+{% if p.user_id %}<b>{{ p.username }}</b>{% if p.role == 'admin' %} <span class="badge">Admin</span>{% endif %}{% else %}<b class="gone">Deleted account</b>{% endif %}
+{%- endmacro %}
+{% macro face(p) %}
+{% if p.user_id %}{{ ui.avatar({'id': p.user_id, 'username': p.username, 'picture_key': p.picture_key}) }}{% else %}<span class="avatar nobody" aria-hidden="true"></span>{% endif %}
+{%- endmacro %}
+{# What a post's state means to the person looking at it. #}
+{% macro state(p, mine=false) %}
+{% if p.state == 'held' %}<p class="status">{{ 'Waiting for a moderator. Only you can see it until then.' if mine else 'Held for review: ' ~ (p.reason or 'no reason given') ~ '.' }}</p>
+{% elif p.state == 'removed' %}<p class="status bad">Removed{% if p.reason %}: {{ p.reason[0]|lower }}{{ p.reason[1:] }}{% endif %}.{{ ' Only you can see it.' if mine }}</p>
+{% elif p.state == 'deleted' %}<p class="status">Deleted by its author.</p>{% endif %}
+{%- endmacro %}
+{% macro options(choices, chosen) %}
+{% for key, name in choices.items() %}<option value="{{ key }}"{% if key == chosen %} selected{% endif %}>{{ name }}</option>
+{% endfor %}
+{%- endmacro %}
+{# A post with its reports and the admin's choice. #}
+{% macro case(p, reports) %}
+<article class="case{% if p.urgent and p.state == 'held' %} urgent{% endif %}" id="case-{{ p.id }}">
+<header class="byline">{{ face(p) }}<div>{% if p.user_id %}<a href="{{ url_for('forum.member', user_id=p.user_id) }}">{{ person(p) }}</a>{% else %}{{ person(p) }}{% endif %}<span class="hint">{{ 'Started a topic' if p.opening else 'Replied' }} {{ p.created_at|ago }}{% if p.edited_at %}, edited {{ p.edited_at|ago }}{% endif %}</span></div></header>
+{{ state(p) }}
+<h3>{% if p.opening %}{{ p.title }}{% else %}<span class="hint">In</span> {{ p.title }}{% endif %}</h3>
+<div class="words">{% if p.text %}{{ p.text|post_html }}{% else %}<p class="hint">The text has been erased.</p>{% endif %}</div>
+{% if p.state in ('visible', 'held') %}<p><a href="{{ url_for('forum.show_post', post_id=p.id) }}">See it in the topic</a></p>{% endif %}
+{% if reports %}
+<h4>{{ reports|length }} report{{ '' if reports|length == 1 else 's' }}</h4>
+<ul class="reports">
+{% set now = (p.title ~ '\n\n' ~ p.text) if p.opening else p.text %}
+{% for r in reports %}
+<li><b>{{ forum_reasons.get(r.reason, r.reason) }}</b> <span class="hint">from {{ r.username or 'a deleted account' }}, {{ r.created_at|ago }}</span>
+{% if r.details %}<p>{{ r.details }}</p>{% endif %}
+{% if r.seen_text != now %}<details><summary>What it said when it was reported</summary><div class="words">{{ r.seen_text|post_html }}</div></details>{% endif %}</li>
+{% endfor %}
+</ul>
+{% endif %}
+<form class="decide" method="post" action="{{ url_for('forum.decide', post_id=p.id) }}">
+<input type="hidden" name="revision" value="{{ p.revision }}">
+<input type="hidden" name="last_report" value="{{ reports[-1].id if reports else 0 }}">
+{% if p.state != 'visible' or reports %}<button class="button" name="decision" value="keep">{{ {'held': 'Publish it', 'removed': 'Put it back', 'deleted': 'Close the report'}.get(p.state, 'Keep it up') }}</button>{% endif %}
+{% if p.state != 'removed' or reports %}
+<fieldset><legend>Or remove it</legend>
+<label class="field-row"><span>Why (the author sees this)</span><select name="reason">{{ options(forum_reasons, forum_likely(p, reports)) }}</select></label>
+{% if p.user_id and p.role != 'admin' %}<label class="field-row"><span>Also stop them posting</span><select name="suspend"><option value="">No</option>{{ options(forum_suspensions, '') }}</select></label>{% endif %}
+<button class="button bad" name="decision" value="remove">Remove it</button>
+</fieldset>
+{% endif %}
+</form>
+</article>
+{% endmacro %}

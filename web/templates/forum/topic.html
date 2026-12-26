@@ -1,0 +1,53 @@
+{% set section = 'forum' %}
+{% extends "base.html" %}
+{% import "forum/_macros.html" as f with context %}
+{% set admin = user and user.role == 'admin' %}
+{% block title %}{{ topic.title }} | Picklescores forum{% endblock %}
+{% block main %}
+<div class="band"><div class="wrap narrow">
+<a class="back" href="{{ url_for('forum.index', **{'in': topic.category}) }}">{{ forum_categories.get(topic.category, 'Forum') }}</a>
+<h1 class="topic-title">{{ topic.title }}</h1>
+</div></div>
+<div class="wrap narrow">
+{% if admin %}
+<form class="topic-tools" method="post" action="{{ url_for('forum.manage_topic', topic_id=topic.id) }}">
+<button class="button quiet" name="flip" value="pinned">{{ 'Unpin' if topic.pinned else 'Pin to the top' }}</button>
+<button class="button quiet" name="flip" value="locked">{{ 'Open to replies' if topic.locked else 'Close to replies' }}</button>
+</form>
+{% endif %}
+<ol class="posts">
+{% for p in posts %}
+{% set mine = user and p.user_id == user.id %}
+<li class="post{% if p.state != 'visible' %} off{% endif %}" id="post-{{ p.id }}">
+{% if p.state == 'deleted' or (p.state == 'removed' and not mine and not admin) %}
+{{ f.state(p) }}
+{% else %}
+<header class="byline">{{ f.face(p) }}<div>{{ f.person(p) }}<span class="hint">{{ p.created_at|ago }}{% if p.edited_at %}, edited{% endif %}</span></div></header>
+{{ f.state(p, mine) }}
+{% if p.state == 'held' and mine and p.urgent and 'at risk' in p.reason %}{% include "forum/_help.html" %}{% endif %}
+<div class="words">{{ p.text|post_html }}</div>
+<p class="acts">
+{% if mine and p.state in ('visible', 'held') %}<a href="{{ url_for('forum.edit', post_id=p.id) }}">Edit<span class="sr"> your post</span></a>
+{% elif not mine and not admin and p.state == 'visible' %}<a href="{{ url_for('forum.report', post_id=p.id) }}">Report<span class="sr"> {{ p.username }}'s post</span></a>{% endif %}
+{% if admin and not mine %}<a href="{{ url_for('forum.judge', post_id=p.id) }}">Moderate<span class="sr"> {{ p.username }}'s post</span></a>{% endif %}
+</p>
+{% endif %}
+</li>
+{% endfor %}
+</ol>
+{% if pages > 1 %}
+<nav class="pager" aria-label="Pages">{% if page > 1 %}<a class="button quiet" href="{{ url_for('forum.topic', topic_id=topic.id, page=page - 1) }}">Earlier posts</a>{% endif %}<span>Page {{ page }} of {{ pages }}</span>{% if page < pages %}<a class="button quiet" href="{{ url_for('forum.topic', topic_id=topic.id, page=page + 1) }}">Later posts</a>{% endif %}</nav>
+{% endif %}
+{% if error %}<p class="problem" role="alert" id="problem">{{ error }}</p>{% endif %}
+{% if not topic.open %}
+{% elif topic.locked and not admin %}<p class="note">This topic is closed to new replies.</p>
+{% elif not user %}<p class="note"><a href="{{ url_for('accounts.login', next=request.path) }}">Log in</a> or <a href="{{ url_for('accounts.signup') }}">sign up</a> to reply.</p>
+{% elif suspended %}<p class="note">{{ suspended }}</p>
+{% else %}
+<form class="form wide reply" method="post" action="{{ url_for('forum.reply', topic_id=topic.id) }}">
+<label class="field-row"><span>Reply</span><textarea name="text" rows="5" maxlength="{{ forum_longest.post }}" required>{{ draft or '' }}</textarea></label>
+<div class="under"><button class="button">Post reply</button><a href="{{ url_for('forum.rules') }}">Forum rules</a></div>
+</form>
+{% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,8 @@
+{% set heading, section = "Your post wasn't published", 'forum' %}
+{% extends "page.html" %}
+{% block text %}
+<p>It was removed automatically because it looks like it breaks the forum rules: {{ reason|lower }}.</p>
+<p>A moderator can see posts that were removed this way and put one back if that was a mistake.</p>
+{% if 'hurt themselves' in reason %}{% include "forum/_help.html" %}{% endif %}
+<p><a href="{{ url_for('forum.rules') }}">Read the forum rules</a>, or <a href="{{ url_for('forum.index') }}">go back to the forum</a>.</p>
+{% endblock %}

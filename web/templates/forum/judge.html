@@ -1,0 +1,8 @@
+{% set heading, section = 'Review a post', 'none' %}
+{% extends "page.html" %}
+{% import "forum/_macros.html" as f with context %}
+{% block text %}
+{% if notice %}<p class="note" role="status">{{ notice }}</p>{% endif %}
+{{ f.case(post, reports) }}
+<p><a href="{{ url_for('forum.queue') }}">All posts to review</a></p>
+{% endblock %}

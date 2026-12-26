@@ -1,0 +1,23 @@
+{% set heading, section = 'Forum rules', 'forum' %}
+{% extends "page.html" %}
+{% block text %}
+<p class="lead">Argue about the play, not the person.</p>
+<h2>Not allowed</h2>
+<ul>
+<li>Hate speech, slurs, threats, or telling anyone to hurt themselves</li>
+<li>Harassing other members, players, coaches or officials</li>
+<li>Sexual content. Anything sexual about minors gets you banned</li>
+<li>Selling or offering anything illegal, including pirated streams</li>
+<li>Anyone's private details, such as a phone number or home address</li>
+<li>Spam, scams and referral links</li>
+</ul>
+<p>Swearing about your own team's play calling is fine.</p>
+<h2>How posts are checked</h2>
+<p>A program reads each post first. Most go up right away. If something might break the rules, a moderator reads it before anyone else can see it, and new members' first posts with links wait too. The worst, such as slurs, is removed automatically.</p>
+<p>The program makes mistakes, so moderators can see what it removed and put posts back.</p>
+<h2>Reporting</h2>
+<p>Press <b>Report</b> under any post. A person reads every report and decides. Reports never take a post down by themselves, and the author isn't told who sent one.</p>
+<h2>What's kept</h2>
+<p>Deleted and removed posts disappear from the forum right away. Their text is kept for {{ keep_days }} days in case a report needs it, then erased. Backups can hold a copy a little longer.</p>
+<p><a href="{{ url_for('forum.index') }}">Go to the forum</a></p>
+{% endblock %}

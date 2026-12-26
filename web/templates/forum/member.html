@@ -1,0 +1,28 @@
+{% set heading, section = member.username, 'none' %}
+{% extends "page.html" %}
+{% import "forum/_macros.html" as f with context %}
+{% block text %}
+{% if notice %}<p class="note" role="status">{{ notice }}</p>{% endif %}
+<div class="profile">{{ ui.avatar(member) }}<div><b>{{ member.username }}</b>{% if member.role == 'admin' %} <span class="badge">Admin</span>{% endif %}<br><span class="hint">Joined {{ member.created_at|day }}</span></div></div>
+{% if member.role != 'admin' %}
+<h2>Posting</h2>
+{% if suspension %}
+<p>Can't post {{ 'until ' ~ suspension.until|day if suspension.until else 'until you lift it' }}. They can still log in and read.</p>
+<form method="post"><button class="button" name="action" value="lift">Let them post again</button></form>
+{% else %}
+<form class="form" method="post"><label class="field-row"><span>Stop them posting for</span><select name="suspend">{{ f.options(forum_suspensions, '7') }}</select></label>
+<button class="button bad" name="action" value="suspend">Stop them posting</button></form>
+{% endif %}
+<h2>Profile</h2>
+<form class="profile-tools" method="post">
+{% if member.picture_key %}<button class="button quiet" name="action" value="picture">Remove their picture</button>{% endif %}
+<button class="button quiet" name="action" value="username">Reset their username to member_{{ member.id }}</button>
+</form>
+{% endif %}
+<h2>Their latest posts</h2>
+{% for p in posts %}
+<article class="mine"><h3><a href="{{ url_for('forum.judge', post_id=p.id) }}">{{ p.title }}</a></h3>
+<p class="hint">{{ 'Started' if p.opening else 'Replied' }} {{ p.created_at|ago }}</p>
+{{ f.state(p) }}<div class="words">{{ p.text|truncate(300)|post_html }}</div></article>
+{% else %}<p>None yet.</p>{% endfor %}
+{% endblock %}
