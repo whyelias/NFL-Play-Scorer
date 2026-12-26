@@ -57,7 +57,8 @@ a.icon { text-decoration: none; }
 .main-tabs { display: flex; justify-content: center; background: var(--band-deep); }
 .main-tabs a { color: var(--on-band); text-decoration: none; padding: .625rem 1.125rem .75rem; font-weight: 600; border-bottom: 3px solid transparent; }
 .main-tabs a:hover { border-color: rgb(255 255 255 / .35); }
-.main-tabs a[aria-current] { border-color: var(--lime); }
+.main-tabs a, .lists a { position: relative; }
+.main-tabs a[aria-current]::after, .lists a[aria-current]::after { content: ""; position: absolute; inset: auto 0 -3px; height: 3px; background: var(--lime); }
 #menu { inset: 0 auto 0 0; width: min(20rem, 85vw); height: 100%; max-height: none; margin: 0; border: 0;
   padding: .5rem .75rem; background: var(--bg); color: var(--text); box-shadow: 0 0 3rem rgb(0 0 0 / .35); }
 #menu::backdrop { background: rgb(0 0 0 / .5); }
@@ -82,7 +83,7 @@ a.icon { text-decoration: none; }
 .lists { display: flex; }
 .lists a { padding: 1rem 0 .875rem; margin-right: 1.75rem; border-bottom: 3px solid transparent; color: var(--muted); text-decoration: none; font-weight: 700; font-size: 1.125rem; }
 .lists a:hover { color: var(--text); }
-.lists a[aria-current] { color: var(--text); border-color: var(--fill); }
+.lists a[aria-current] { color: var(--text); } .lists a[aria-current]::after { background: var(--fill); }
 .switch { display: flex; background: var(--soft); border-radius: 2rem; padding: .1875rem; margin: .5rem 0; }
 .switch a { padding: .4375rem .875rem; border-radius: 2rem; color: var(--muted); text-decoration: none; font-size: .875rem; font-weight: 600; }
 .switch a[aria-current] { background: var(--bg); color: var(--text); box-shadow: 0 1px 3px rgb(0 0 0 / .2); }
@@ -349,4 +350,39 @@ footer p { max-width: 44rem; margin: 0 auto; }
   .logo { width: 2rem; height: 2rem; } .score b { font-size: 1.625rem; } .score span { display: none; }
   .part { font-size: .875rem; } .parts { gap: .75rem; }
   .matchup { gap: .375rem; font-size: 1rem; } .team { gap: .375rem; }
+}
+
+/* Motion: only for visitors whose device doesn't ask for less of it. Browsers that don't know a rule
+   here skip it, and the page works the same without. */
+@media (prefers-reduced-motion: no-preference) {
+  /* The menu slides in from the side while the page behind it dims. */
+  #menu { translate: -100%; transition: translate .2s ease-in, overlay .2s allow-discrete, display .2s allow-discrete; }
+  #menu:popover-open { translate: 0; transition-duration: .3s; transition-timing-function: cubic-bezier(.2, .8, .2, 1); }
+  #menu::backdrop { opacity: 0; transition: opacity .2s, overlay .2s allow-discrete, display .2s allow-discrete; }
+  #menu:popover-open::backdrop { opacity: 1; transition-duration: .3s; }
+  @starting-style { #menu:popover-open { translate: -100%; } #menu:popover-open::backdrop { opacity: 0; } }
+
+  /* One page fades into the next, and the line under the current tab slides to its new place. */
+  @view-transition { navigation: auto; }
+  ::view-transition { pointer-events: none; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: .2s; }
+  .main-tabs a[aria-current]::after { view-transition-name: main-tab; }
+  .lists:not(.forum-lists) a[aria-current]::after { view-transition-name: list-tab; }
+  /* An open menu covers the lines, and a named part is drawn on top of everything. */
+  :root:has(#menu:popover-open) :is(.main-tabs, .lists) a::after { view-transition-name: none; }
+  /* Light and dark fade into each other a little more slowly (site.js). */
+  .switching::view-transition-group(*), .switching::view-transition-old(*), .switching::view-transition-new(*) { animation-duration: .4s; }
+
+  /* "What drove the scores" and the like open and close instead of jumping. */
+  details::details-content { opacity: 0; transition: opacity .25s, content-visibility .25s allow-discrete; }
+  details[open]::details-content { opacity: 1; }
+  @supports (interpolate-size: allow-keywords) {
+    :root { interpolate-size: allow-keywords; }
+    details::details-content { height: 0; overflow: clip; overflow-clip-margin: .5rem; transition: height .25s, opacity .25s, content-visibility .25s allow-discrete; }
+    details[open]::details-content { height: auto; }
+  }
+
+  .gliding { scroll-behavior: smooth; }
+  a, .icon, .button, .game { transition: background-color .15s, border-color .15s, color .15s, filter .15s, scale .15s; }
+  .icon:active:not(.off), .button:active { scale: .95; }
 }
