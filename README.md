@@ -61,8 +61,13 @@ switch between the two outputs, which are never mixed. How it fits together:
   whenever the scoring code or `weights.json` changes on master, and when you press *Run workflow*. It
   publishes the results to the `site-data` branch. The first run trains the models; later runs reuse them.
 - **Final scores** for the Scores tab come from nflverse's schedule. A second, much smaller workflow
-  (`.github/workflows/final-scores.yml`) checks it twice an hour while games are likely and updates only
+  (`.github/workflows/final-scores.yml`) checks it every 15 minutes while games are likely and updates only
   that file on `site-data`. GitHub sometimes starts scheduled runs late.
+- **Plays are rated soon after each game.** nflverse posts a game's raw file about 15 to 30 minutes after it
+  ends. When the workflow above sees one the site hasn't rated, it starts a scoring run, which builds that
+  game's play-by-play with nflverse's own software (`playscore/fresh.py`, `playscore/fresh.R`, in nflverse's
+  Docker image) and rates it with the rest of the season. The next morning's run uses the nightly file
+  instead, which has any corrections. If anything goes wrong with a raw file, the game waits for that run.
 - **The server** checks GitHub every two minutes (`deploy/update.sh`) and takes new scores from
   `site-data` and new code and write-ups from `master`. GitHub never logs in to the server, so there
   are no keys to store. If new code doesn't start, it goes back to the previous version.
@@ -72,7 +77,7 @@ switch between the two outputs, which are never mixed. How it fits together:
 **Scores tab:** every week and matchup of the season, including the playoffs once nflverse lists the
 matchups. Games show as *Pending* until kickoff and get their final score when it's in. Each game has its
 own page with both offenses' average scores, the best and worst five plays, and every scored play. A
-game's plays are rated by the next morning; they don't wait for the week to finish as the Top 10 does.
+game's plays are rated soon after it ends; they don't wait for the week to finish as the Top 10 does.
 `playscore/games.py` writes the files.
 
 **Write-ups and pictures:** log in as the admin and press *Edit* on a play. The page has the write-up, up
@@ -242,6 +247,7 @@ weights.
 
 ```
 playscore/data.py        download + cache (play-by-play, participation, FTN), column list
+playscore/fresh.py       games that ended since the nightly file (fresh.R builds their play-by-play)
 playscore/clean.py       filter to real scrimmage plays
 playscore/tendencies.py  per-team tendencies from earlier games only
 playscore/process.py     xEPA model, call advantage, player fit (Process weights live here)

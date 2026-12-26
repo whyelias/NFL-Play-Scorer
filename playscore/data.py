@@ -14,6 +14,7 @@ PARTICIPATION_URL = RELEASES + "/pbp_participation/pbp_participation_{season}.pa
 SCHEDULE_URL = RELEASES + "/schedules/games.parquet"
 FTN_URL = RELEASES + "/ftn_charting/ftn_charting_{season}.parquet"
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+FRESH_PATH = DATA_DIR / "fresh.parquet"  # games the nightly file doesn't have yet (see fresh.py)
 
 CURRENT_SEASON = 2026
 FIRST_SEASON = 2016   # first season used to train the Phase 2 model
@@ -80,7 +81,13 @@ def download(season: int, max_age_hours: float = 12, force: bool = False) -> Pat
 
 def load(season: int, **kwargs) -> pd.DataFrame:
     path = download(season, **kwargs)
-    return pd.read_parquet(path, columns=COLUMNS)
+    df = pd.read_parquet(path, columns=COLUMNS)
+    if season == CURRENT_SEASON and FRESH_PATH.exists():
+        fresh = pd.read_parquet(FRESH_PATH, columns=COLUMNS)
+        fresh = fresh[~fresh["game_id"].isin(df["game_id"])]
+        if not fresh.empty:
+            df = pd.concat([df, fresh], ignore_index=True)
+    return df
 
 
 def load_many(seasons, **kwargs) -> pd.DataFrame:

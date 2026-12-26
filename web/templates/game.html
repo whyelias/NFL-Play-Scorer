@@ -54,9 +54,9 @@
 {% elif rated %}
 <p class="note">This game isn't scored with FTN data yet. FTN's charting usually arrives a few days after the games. <a href="{{ url_for('game', season=season, game_id=game.game_id) }}">See the game without FTN</a>.</p>
 {% elif game.state == 'pending' %}
-<p class="note">This game hasn't been played yet. Its score appears here after it ends, and its play ratings by the next day.</p>
+<p class="note">This game hasn't been played yet. Its score and play ratings usually appear here within an hour or so of the end.</p>
 {% else %}
-<p class="note">The plays from this game haven't been rated yet. Ratings usually arrive by the day after the game.</p>
+<p class="note">The plays from this game haven't been rated yet. Ratings usually arrive within an hour or so of the end, and by the next day at the latest.</p>
 {% endif %}
 </div>
 {% endblock %}

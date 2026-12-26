@@ -28,7 +28,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from playscore import clean, data, db, execution, export, games, process, review, score, tune, website
+from playscore import clean, data, db, execution, export, fresh, games, process, review, score, tune, website
 
 RESULTS_DIR = Path(__file__).resolve().parent / "results"
 WEB_DIR = RESULTS_DIR / "web"
@@ -144,7 +144,7 @@ def main():
     if a.web:
         schedule = data.load_schedule(a.season)
         finished = website.complete_weeks(schedule, set(pbp["game_id"]))
-        games.write_schedule(schedule, WEB_DIR)
+        games.write_schedule(schedule, WEB_DIR, fresh.finals())
     for v in variants:
         plays = plays_all
         if v == "ftn":
