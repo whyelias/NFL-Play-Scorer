@@ -1,0 +1,18 @@
+{% set heading, section = 'Forum review', 'none' %}
+{% extends "page.html" %}
+{% import "forum/_macros.html" as f with context %}
+{% block text %}
+{% if notice %}<p class="note" role="status">{{ notice }}</p>{% endif %}
+<h2>Waiting for you{% if total %} ({{ total }}){% endif %}</h2>
+{% for p, reports in waiting %}{{ f.case(p, reports) }}
+{% else %}<p>Nothing is waiting. You get an email when something is.</p>{% endfor %}
+{% if total > waiting|length %}<p class="hint">{{ total - waiting|length }} more appear as you work through these.</p>{% endif %}
+<h2>Recently removed</h2>
+<p class="hint">Posts the filter or an admin took down. Their text is erased after {{ keep_days }} days.</p>
+<ul class="removed">
+{% for p in removed %}
+<li><a href="{{ url_for('forum.judge', post_id=p.id) }}">{{ p.title }}</a>
+<span class="hint">{{ p.reason }}. By {{ p.username or 'a deleted account' }}, removed by {{ 'the filter' if p.decided_by == 'filter' else p.decided_by }} {{ p.state_at|ago }}</span></li>
+{% else %}<li>Nothing yet.</li>{% endfor %}
+</ul>
+{% endblock %}

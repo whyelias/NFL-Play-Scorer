@@ -1,0 +1,32 @@
+{% set section = 'forum' %}
+{% extends "base.html" %}
+{% import "forum/_macros.html" as f with context %}
+{% block title %}{{ forum_categories[category] ~ ', forum' if category else 'Forum' }} | Picklescores{% endblock %}
+{% block main %}
+<div class="band"><div class="wrap"><h1>Forum</h1></div></div>
+<div class="bar"><div class="wrap">
+<nav class="lists forum-lists" aria-label="Topics about">
+<a href="{{ url_for('forum.index') }}"{% if not category %} aria-current="page"{% endif %}>All</a>
+{% for key, name in forum_categories.items() %}<a href="{{ url_for('forum.index', **{'in': key}) }}"{% if key == category %} aria-current="page"{% endif %}>{{ name }}</a>
+{% endfor %}</nav>
+<a class="button new" href="{{ url_for('forum.new', **{'in': category}) }}">New topic</a>
+</div></div>
+<div class="wrap">
+{% if topics %}
+<ul class="topics">
+{% for t in topics %}
+<li>{{ f.face(t) }}
+<div><h2><a href="{{ url_for('forum.topic', topic_id=t.id) }}">{{ t.title }}</a></h2>
+<p class="hint">{% if t.pinned %}<span class="badge">Pinned</span> {% endif %}{% if t.locked %}<span class="badge">Closed</span> {% endif %}{% if not category %}{{ forum_categories.get(t.category, '') }}, {% endif %}by {{ t.username or 'a deleted account' }}, last post {{ t.active_at|ago }}</p></div>
+<p class="replies"><b>{{ t.replies }}</b> {{ 'reply' if t.replies == 1 else 'replies' }}</p></li>
+{% endfor %}
+</ul>
+{% if page > 1 or more %}
+<nav class="pager" aria-label="Pages">{% if page > 1 %}<a class="button quiet" href="{{ url_for('forum.index', page=page - 1, **{'in': category}) }}">Newer</a>{% endif %}{% if more %}<a class="button quiet" href="{{ url_for('forum.index', page=page + 1, **{'in': category}) }}">Older</a>{% endif %}</nav>
+{% endif %}
+{% else %}
+<p class="note">Nothing here yet. <a href="{{ url_for('forum.new', **{'in': category}) }}">Start the first topic</a>.</p>
+{% endif %}
+<p class="after">{% if user %}<a href="{{ url_for('forum.mine') }}">Your posts</a>, and the {% else %}Anyone can read. You need <a href="{{ url_for('accounts.signup') }}">an account</a> to post. See the {% endif %}<a href="{{ url_for('forum.rules') }}">forum rules</a>.</p>
+</div>
+{% endblock %}

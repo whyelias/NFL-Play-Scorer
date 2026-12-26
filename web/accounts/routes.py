@@ -11,6 +11,7 @@ import click
 from flask import (Blueprint, Flask, Response, abort, current_app, g, redirect, render_template,
                    request, url_for)
 
+from web import wordfilter
 from web.accounts import limits, passwords, pictures, store
 from web.accounts.limits import HOUR, MINUTE
 from web.accounts.settings import Settings
@@ -135,6 +136,8 @@ def _username_problem(username: str, admin: bool = False) -> str | None:
         return "Usernames are 3 to 20 letters, numbers or underscores."
     if not admin and any(word in username.lower().replace("_", "") for word in RESERVED):
         return "That username is reserved. Pick another one."
+    if wordfilter.bad_username(username):
+        return "That username isn't allowed. Pick another one."
     return None
 
 
@@ -380,7 +383,8 @@ def delete():
         return _account(*bad)
     store.delete_user(db(), g.user["id"])
     g.user, g.new_session, g.log_out = None, None, True
-    return _message("Your account is deleted", "Your email address, username and picture are gone from the site.")
+    return _message("Your account is deleted", "Your email address, username and picture are gone from the site.",
+                    "Forum posts you left up now show \"Deleted account\" instead of your name.")
 
 
 @bp.get("/pictures/<key>")

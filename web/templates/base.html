@@ -28,7 +28,7 @@
 <button class="icon" id="theme" aria-label="Switch between light and dark" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z"/><path class="sun" d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 1.500v2.500M12 20v2.500M1.500 12H4M20 12h2.500M4.600 4.600l1.700 1.700M17.700 17.700l1.700 1.700M4.600 19.400l1.700-1.700M17.700 6.300l1.700-1.700"/></svg></button>
 </header>
 <nav class="main-tabs" aria-label="Main">
-{% for key, href, name in (('plays', '/', 'Play scoring'), ('forum', url_for('forum'), 'Forum'), ('scores', url_for('scores'), 'Scores')) %}
+{% for key, href, name in (('plays', '/', 'Play scoring'), ('forum', '/forum', 'Forum'), ('scores', url_for('scores'), 'Scores')) %}
 <a href="{{ href }}"{% if section == key %} aria-current="{{ 'true' if key == 'plays' else 'page' }}"{% endif %}>{{ name }}</a>
 {% endfor %}
 </nav>
@@ -40,7 +40,9 @@
 {% if accounts_on %}
 {% if user %}
 <a class="apart" href="{{ url_for('accounts.account') }}">Your account</a>
-{% if user.role == 'admin' %}<a href="{{ url_for('editor.latest_review') }}">Score plays</a><a href="{{ url_for('accounts.members') }}">Members</a>{% endif %}
+{% if user.role == 'admin' %}<a href="{{ url_for('editor.latest_review') }}">Score plays</a><a href="{{ url_for('accounts.members') }}">Members</a>
+{% set to_review = forum_waiting() %}
+<a href="{{ url_for('forum.queue') }}">Forum review{% if to_review %} <span class="count">{{ to_review }}<span class="sr"> waiting</span></span>{% endif %}</a>{% endif %}
 {% else %}
 <a class="apart" href="{{ url_for('accounts.login') }}">Log in</a>
 <a href="{{ url_for('accounts.signup') }}">Sign up</a>

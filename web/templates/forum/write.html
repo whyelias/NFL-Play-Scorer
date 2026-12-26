@@ -1,0 +1,21 @@
+{% set section = 'forum' %}
+{% extends "page.html" %}
+{% block text %}
+{% if error %}<p class="problem" role="alert">{{ error }}</p>{% endif %}
+<form class="form wide" method="post" action="{{ action }}">
+{% if categorised %}
+<fieldset class="choices"><legend>What's it about?</legend>
+{% for key, name in forum_categories.items() %}<label><input type="radio" name="category" value="{{ key }}" required{% if values.category == key %} checked{% endif %}> {{ name }}</label>
+{% endfor %}</fieldset>
+{% endif %}
+{% if titled %}<label class="field-row"><span>Title</span><input name="title" value="{{ values.title or '' }}" minlength="3" maxlength="{{ forum_longest.title }}" required></label>{% endif %}
+<label class="field-row"><span>Your post</span><textarea name="text" rows="10" maxlength="{{ forum_longest.post }}" required aria-describedby="text-hint">{{ values.text or '' }}</textarea></label>
+<p class="hint" id="text-hint">Plain text. Web addresses become links. See the <a href="{{ url_for('forum.rules') }}">forum rules</a>.</p>
+<button class="button">{{ button }}</button>
+</form>
+{% if post %}
+<details class="danger"><summary>Delete this post</summary>
+<p>It disappears from the forum right away.{% if titled %} If people have replied, the topic and their replies stay.{% endif %}</p>
+<form method="post" action="{{ url_for('forum.delete', post_id=post.id) }}"><button class="button bad">Delete post</button></form></details>
+{% endif %}
+{% endblock %}

@@ -62,6 +62,50 @@ CREATE TABLE play_pictures (
   caption TEXT NOT NULL
 );
 CREATE INDEX play_pictures_play ON play_pictures(play_key);
+""", """
+CREATE TABLE forum_topics (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  category TEXT NOT NULL,
+  title TEXT NOT NULL,
+  pinned INTEGER NOT NULL DEFAULT 0,
+  locked INTEGER NOT NULL DEFAULT 0,
+  created_at INTEGER NOT NULL
+);
+CREATE TABLE forum_posts (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  topic_id INTEGER NOT NULL REFERENCES forum_topics(id) ON DELETE CASCADE,
+  user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+  opening INTEGER NOT NULL,
+  text TEXT NOT NULL,
+  state TEXT NOT NULL CHECK (state IN ('visible', 'held', 'removed', 'deleted')),
+  reason TEXT NOT NULL DEFAULT '',
+  urgent INTEGER NOT NULL DEFAULT 0,
+  revision INTEGER NOT NULL DEFAULT 1,
+  created_at INTEGER NOT NULL,
+  edited_at INTEGER,
+  state_at INTEGER NOT NULL,
+  decided_by TEXT NOT NULL DEFAULT ''
+);
+CREATE INDEX forum_posts_topic ON forum_posts(topic_id, id);
+CREATE INDEX forum_posts_user ON forum_posts(user_id, id);
+CREATE INDEX forum_posts_state ON forum_posts(state, state_at);
+CREATE TABLE forum_reports (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  post_id INTEGER NOT NULL REFERENCES forum_posts(id) ON DELETE CASCADE,
+  user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+  reason TEXT NOT NULL,
+  details TEXT NOT NULL,
+  seen_text TEXT NOT NULL,
+  created_at INTEGER NOT NULL,
+  handled_at INTEGER
+);
+CREATE INDEX forum_reports_post ON forum_reports(post_id);
+CREATE INDEX forum_reports_open ON forum_reports(post_id) WHERE handled_at IS NULL;
+CREATE INDEX forum_reports_user ON forum_reports(user_id);
+CREATE TABLE forum_suspensions (
+  user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+  until INTEGER
+);
 """]
 USER = "users.id, email, username, password_hash, role, picture_key, created_at"
 
@@ -114,6 +158,14 @@ def _hash(code: str) -> str:
 
 def user_by_email(con, email: str):
     return con.execute(f"SELECT {USER} FROM users WHERE email = ?", (email,)).fetchone()
+
+
+def user_by_id(con, user_id: int):
+    return con.execute(f"SELECT {USER} FROM users WHERE id = ?", (user_id,)).fetchone()
+
+
+def admin_emails(con) -> list[str]:
+    return [row["email"] for row in con.execute("SELECT email FROM users WHERE role = 'admin' ORDER BY id")]
 
 
 def _write_user(con, sql: str, values: tuple):

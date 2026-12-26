@@ -1,0 +1,15 @@
+{% set heading, section = 'Report a post', 'forum' %}
+{% extends "page.html" %}
+{% import "forum/_macros.html" as f with context %}
+{% block text %}
+{% if error %}<p class="problem" role="alert">{{ error }}</p>{% endif %}
+<blockquote class="reported"><p>{{ f.person(post) }}</p><div class="words">{{ post.text|truncate(400)|post_html }}</div></blockquote>
+<form class="form" method="post" action="{{ url_for('forum.report', post_id=post.id) }}">
+<fieldset class="choices stacked"><legend>What's wrong with it?</legend>
+{% for key, name in forum_reasons.items() %}<label><input type="radio" name="reason" value="{{ key }}" required> {{ name }}</label>
+{% endfor %}</fieldset>
+<label class="field-row"><span>Anything to add? (optional)</span><textarea name="details" rows="3" maxlength="{{ forum_longest.details }}">{{ details }}</textarea></label>
+<p class="hint">A person reads every report. The author isn't told who sent it.</p>
+<button class="button">Send report</button>
+</form>
+{% endblock %}

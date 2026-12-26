@@ -1,0 +1,17 @@
+{% set heading, section = 'Your posts', 'forum' %}
+{% extends "page.html" %}
+{% import "forum/_macros.html" as f with context %}
+{% block text %}
+{% if suspended %}<p class="note">{{ suspended }}</p>{% endif %}
+{% set shown = posts|rejectattr('state', 'equalto', 'deleted')|list %}
+{% for p in shown %}
+<article class="mine">
+<h2>{% if p.state == 'visible' or p.opening %}<a href="{{ url_for('forum.show_post', post_id=p.id) }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</h2>
+<p class="hint">{{ 'Started' if p.opening else 'Replied' }} {{ p.created_at|ago }}{% if p.state in ('visible', 'held') %}, <a href="{{ url_for('forum.edit', post_id=p.id) }}">edit or delete</a>{% endif %}</p>
+{{ f.state(p, true) }}
+<div class="words">{{ p.text|truncate(300)|post_html }}</div>
+</article>
+{% else %}
+<p>You haven't posted yet. <a href="{{ url_for('forum.new') }}">Start a topic</a>, or <a href="{{ url_for('forum.index') }}">find one to reply to</a>.</p>
+{% endfor %}
+{% endblock %}

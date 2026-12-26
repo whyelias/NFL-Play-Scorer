@@ -167,6 +167,38 @@ sudo install -o playscore -g playscore -m 600 accounts.db /var/lib/playscore/acc
 sudo systemctl start playscore
 ```
 
+## Forum
+
+Anyone can read the forum. Posting, replying and reporting need an account, so the forum opens when
+accounts are on. The code is in `web/forum/`, and everything is kept in the accounts database.
+
+**What happens to a post** (`web/wordfilter.py`)
+
+- **Most posts** go up right away. Ordinary swearing and football talk ("we'll kill them Sunday") are fine.
+- **Doubtful posts are held.** Possible threats, slurs with an innocent meaning, sexual content, sales of
+  illegal things, pirated streams, phone numbers and spam stay hidden until an admin decides. So do links
+  from anyone with fewer than 3 posts up.
+- **The worst is removed automatically:** unmistakable slurs, telling someone to kill themselves, and
+  offers of sexual content about minors. The author is told why.
+- An admin's own posts aren't checked.
+
+**Reports** never take a post down. Each one stays in the queue until an admin decides, even if the author
+edits or deletes the post, and the queue shows what the post said when it was reported.
+
+**Reviewing:** log in as the admin and open *Forum review* in the menu. You can publish or remove a post,
+give the reason its author sees, and stop that person from posting for a while. The same page lists what
+was removed recently, including by the filter, so you can put back a mistake. Admins get one email when
+something starts waiting, and no more for 6 hours unless the queue is cleared first. *Members* leads to
+each person's posts, and lets you remove their picture or reset their username.
+
+The text of deleted and removed posts is erased after 30 days, unless a report on it is still open. When
+someone deletes their account their posts stay, without the name.
+
+To change what gets held or removed, edit the two lists in `web/wordfilter.py` and add an example to
+`tests/test_wordfilter.py`. The repository is public, so assume people can read the lists. The filter only
+catches words and patterns; reports are there for the rest. A suspension belongs to an account, so someone
+could still come back with a new one.
+
 ## Hand scoring and tuning the weights
 
 1. Every scoring run on GitHub adds a batch of about 20 plays for the latest finished weeks

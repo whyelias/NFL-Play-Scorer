@@ -15,6 +15,7 @@ from werkzeug.middleware.proxy_fix import ProxyFix
 from web import accounts, content, editor, field, games, playoffs, playtext, teams
 from web.accounts.settings import from_env
 from web.content import DEFAULT_OUTPUT, LISTS, OUTPUTS
+from web.forum import register as register_forum
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -57,6 +58,7 @@ def create_app(data_dir=None, writeups_dir=None, account_settings=None, labels_d
     if account_settings:
         accounts.register(app, account_settings)
         editor.register(app, data, notes, labels)  # needs to know who the admin is
+        register_forum(app)
 
     @app.get("/")
     def home():
@@ -162,8 +164,10 @@ def create_app(data_dir=None, writeups_dir=None, account_settings=None, labels_d
             weights = (latest or {}).get("weights")
         return render_template("how_it_works.html", weights=weights)
 
-    for path, endpoint in (("/about", "about"), ("/contact", "contact"),
-                           ("/forum", "forum")):
+    pages = [("/about", "about"), ("/contact", "contact")]
+    if not account_settings:  # posting needs an account, so there's only a "not open yet" page
+        pages.append(("/forum", "forum"))
+    for path, endpoint in pages:
         app.add_url_rule(path, endpoint, lambda t=f"{endpoint}.html": render_template(t))
 
     @app.get("/healthz")
