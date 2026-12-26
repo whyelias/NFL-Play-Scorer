@@ -7,7 +7,7 @@
   python run.py --calls --week 12   # best and worst calls of a week (Process only)
   python run.py --variant noftn     # only one of the two outputs
   python run.py --top100            # also a lighter top 100 of the week
-  python run.py --web               # everything the website shows: top 10, worst 10 and top 100 of every week
+  python run.py --web               # everything the website shows: top 10, worst 10 and top 100 of every week, and every game
   python run.py --review            # write this week's ~20-play batch to hand-score
   python run.py --tune              # fit the weights to your hand scores (weights.json)
   python run.py --result-only       # Phase 1 scoring, no model needed
@@ -28,7 +28,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from playscore import clean, data, db, execution, export, process, review, score, tune, website
+from playscore import clean, data, db, execution, export, games, process, review, score, tune, website
 
 RESULTS_DIR = Path(__file__).resolve().parent / "results"
 WEB_DIR = RESULTS_DIR / "web"
@@ -140,8 +140,11 @@ def main():
     review_variant = "noftn" if "noftn" in variants else variants[0]
     built = process.build([a.season - 1, a.season])
     RESULTS_DIR.mkdir(exist_ok=True)
-    finished = (website.complete_weeks(data.load_schedule(a.season), set(pbp["game_id"]))
-                if a.web else [])
+    finished = []
+    if a.web:
+        schedule = data.load_schedule(a.season)
+        finished = website.complete_weeks(schedule, set(pbp["game_id"]))
+        games.write_schedule(schedule, WEB_DIR)
     for v in variants:
         plays = plays_all
         if v == "ftn":
@@ -213,7 +216,8 @@ def main():
                 website.add_writeup_headings(a.season, w, featured[w], situation)
                 if v == review_variant:  # the plays to score by hand; never replaces a batch
                     review.write_batch(scored, a.season, w, situation)
-            print(f"Website files for {len(weeks)} weeks written to "
+            n_games = games.write_games(a.season, db_path, WEB_DIR / LABELS[v])
+            print(f"Website files for {len(weeks)} weeks and {n_games} games written to "
                   f"{(WEB_DIR / LABELS[v]).relative_to(RESULTS_DIR.parent)}")
 
         if a.review and v == review_variant:

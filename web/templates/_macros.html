@@ -54,3 +54,39 @@
 </figure>
 {% endif %}
 {% endmacro %}
+{# The week's title, arrows and the strip of weeks. Uses the page's season, week, weeks and output. #}
+{% macro week_band(endpoint) %}
+{% set data = output if output != default_output else none %}
+{% macro arrow(wk, label, d) -%}
+{% if wk in weeks %}<a class="icon" href="{{ url_for(endpoint, season=season, week=wk, data=data) }}" aria-label="{{ label }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{ d }}"/></svg></a>
+{% else %}<span class="icon off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{ d }}"/></svg></span>{% endif %}
+{%- endmacro %}
+<div class="band"><div class="wrap">
+<div class="week-title">
+{{ arrow(week - 1, 'Previous week', 'M15 4l-8 8 8 8') }}
+<h1{% if week|week_name|length > 12 %} class="long-name"{% endif %}>{{ week|week_name }}</h1>
+{{ arrow(week + 1, 'Next week', 'M9 4l8 8-8 8') }}
+</div>
+<nav class="weeks" aria-label="Week, {{ season }} season">
+{% for w in weeks %}<a href="{{ url_for(endpoint, season=season, week=w, data=data) }}" aria-label="{{ w|week_name }}"{% if w == week %} aria-current="page"{% endif %}>{{ w|week_short }}</a>
+{% endfor %}</nav>
+</div></div>
+{% endmacro %}
+{% macro data_switch(endpoint) %}
+<nav class="switch" aria-label="Data used">
+{% for key, name in outputs.items() %}<a href="{{ url_for(endpoint, data=key if key != default_output else none, **kwargs) }}"{% if key == output %} aria-current="page"{% endif %}>{{ name }}</a>
+{% endfor %}</nav>
+{% endmacro %}
+{# A row per play. In one game's table the opponent is always the same, so only the offense shows. #}
+{% macro long_table(plays, one_game=false, hand_scores=none) %}
+<table class="long">
+<thead><tr><th>{{ 'Rank' if one_game else '#' }}</th><th>Score</th><th>{{ 'Offense' if one_game else 'Teams' }}</th><th>Play</th><th class="num">Process</th><th class="num">Result</th><th class="num">Execution</th></tr></thead>
+<tbody>
+{% for p in plays %}
+<tr><td class="n">{{ p.rank }}</td><td class="s">{{ '%.1f'|format(p.play_score) }}</td><td class="m">{% if one_game %}<span class="team">{{ logo(p.team) }}{{ p.team }}</span>{% else %}{{ matchup(p) }}{% endif %}</td>
+<td class="p">{{ p.description|headline }}<span class="when">{{ [p.clock, p|down_distance, p|game_state]|select|join(', ') }}</span>
+{%- if hand_scores is not none and user and user.role == 'admin' %}<span class="admin">{{ edit(p, hand_scores[p.play_key]) }}</span>{% endif %}</td>
+<td class="num" data-l="Process">{{ '%.1f'|format(p.process_score) }}</td><td class="num" data-l="Result">{{ '%.1f'|format(p.result_score) }}</td><td class="num" data-l="Execution">{{ '%.1f'|format(p.execution_score) }}</td></tr>
+{% endfor %}
+</tbody></table>
+{% endmacro %}

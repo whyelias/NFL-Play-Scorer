@@ -50,6 +50,24 @@ def plays(data_dir: Path, output: str, season: int, week: int, name: str) -> dic
     return json.loads(text) if text is not None else None
 
 
+def schedule(data_dir: Path, season: int | None = None) -> tuple[int, list[dict]] | None:
+    """(season, its games by kickoff), the newest season by default. None if there is none."""
+    found = {int(p.stem): p for p in (data_dir / "schedule").glob("*.json") if p.stem.isdigit()}
+    season = max(found, default=None) if season is None else season
+    games = json.loads(_text(found[season]) or "[]") if season in found else []
+    return (season, games) if games else None
+
+
+def game_averages(data_dir: Path, output: str, season: int) -> dict[str, dict]:
+    """{game_id: {team: its average scores}} for every scored game."""
+    return json.loads(_text(data_dir / output / f"{season}_games.json") or "{}")
+
+
+def game_plays(data_dir: Path, output: str, game_id: str) -> list[dict]:
+    """Every scored play of a game. Only for a game_id that's in the schedule."""
+    return json.loads(_text(data_dir / output / "games" / f"{game_id}.json") or "[]")
+
+
 def writeup_sources(folder: Path, season: int, week: int) -> dict[str, str]:
     """{play_key: Markdown} for the plays that have something written in the file."""
     text = _text(folder / f"{season}_week{week:02d}.md")

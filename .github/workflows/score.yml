@@ -3,9 +3,9 @@ name: Score plays
 # branch, which the server picks up within two minutes.
 on:
   schedule:
-    # Tuesday to Thursday, 14:17 UTC (morning in the US): Tuesday has Monday
-    # night's game; the later runs catch stat corrections and FTN charting.
-    - cron: "17 14 * * 2-4"
+    # Every morning of the season, 14:17 UTC: nflverse adds each day's games
+    # overnight, and FTN charting and stat corrections a few days later.
+    - cron: "17 14 * 9-12,1,2 *"
   workflow_dispatch:
     inputs:
       tune:

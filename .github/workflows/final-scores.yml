@@ -1,0 +1,43 @@
+name: Final scores
+# Keeps the Scores tab's schedule and final scores fresh between scoring runs.
+# Changes only schedule/ on the site-data branch; "Score plays" writes the rest.
+on:
+  schedule:
+    # Twice an hour from noon to 3 AM Eastern, September to February.
+    - cron: "7,37 0-7,17-23 * 9-12,1,2 *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: final-scores
+jobs:
+  update:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install -q pandas pyarrow
+      - run: python -m playscore.games
+      - name: Publish if anything changed
+        env:
+          REMOTE: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git clone -q --depth 1 -b site-data "$REMOTE" "$RUNNER_TEMP/site-data"
+          mkdir -p "$RUNNER_TEMP/site-data/schedule"
+          cp results/web/schedule/*.json "$RUNNER_TEMP/site-data/schedule/"
+          cd "$RUNNER_TEMP/site-data"
+          git add schedule
+          if git diff --cached --quiet; then echo "No changes."; exit 0; fi
+          old=$(git rev-parse HEAD)
+          git commit -q --amend --no-edit  # site-data is always a single commit
+          # If a scoring run published in the meantime, its files win and the next run tries again.
+          git push -q --force-with-lease="site-data:$old" "$REMOTE" HEAD:site-data ||
+            echo "::warning::Couldn't publish; the next run tries again."
