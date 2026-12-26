@@ -5,6 +5,7 @@ on:
   schedule:
     # Every morning of the season, 14:17 UTC: nflverse adds each day's games
     # overnight, and FTN charting and stat corrections a few days later.
+    # "Final scores" also starts this soon after games end.
     - cron: "17 14 * 9-12,1,2 *"
   workflow_dispatch:
     inputs:
@@ -54,9 +55,23 @@ jobs:
       - name: Get your scores from the site
         if: inputs.tune
         run: curl -fsSL --proto '=https' --retry 3 -o labels/from_site.csv "$SITE_URL/hand-scores.csv"
-      - name: Score every week
+      - name: Download this season's data
         run: |
           rm -f data/*.fetched  # always download this season's files again
+          python -m playscore.fresh download
+      # nflverse's own image and package, so these games match the nightly file. It only
+      # sees the raw files. If it fails, the games wait for the nightly file.
+      - name: Build the games that just ended
+        if: hashFiles('data/raw/**') != ''
+        run: |
+          mkdir -p "$RUNNER_TEMP/fresh"
+          docker run --rm -e CI=true -v "$PWD/data/raw:/raw:ro" -v "$PWD/playscore/fresh.R:/fresh.R:ro" \
+            -v "$RUNNER_TEMP/fresh:/out" ghcr.io/nflverse/r-runner:latest \
+            Rscript /fresh.R /raw /out/fresh.parquet &&
+            cp "$RUNNER_TEMP/fresh/fresh.parquet" data/fresh.parquet ||
+            echo "::warning::Couldn't build the latest games; they'll be rated from the nightly file."
+      - name: Score every week
+        run: |
           python run.py --web ${{ inputs.tune && '--tune' || '' }}
 
       - name: Publish the scores

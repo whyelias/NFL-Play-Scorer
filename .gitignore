@@ -3,6 +3,7 @@ __pycache__/
 data/*.parquet
 data/*.db
 data/models/
+data/raw/
 data/*.fetched
 results/
 .venv/

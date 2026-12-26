@@ -1,13 +1,15 @@
 name: Final scores
-# Keeps the Scores tab's schedule and final scores fresh between scoring runs.
+# Keeps the Scores tab's schedule and final scores fresh between scoring runs, and
+# starts "Score plays" when a game has ended that the site hasn't rated yet.
 # Changes only schedule/ on the site-data branch; "Score plays" writes the rest.
 on:
   schedule:
-    # Twice an hour from noon to 3 AM Eastern, September to February.
-    - cron: "7,37 0-7,17-23 * 9-12,1,2 *"
+    # Every 15 minutes from noon to 3 AM Eastern, September to February.
+    - cron: "7,22,37,52 0-7,17-23 * 9-12,1,2 *"
   workflow_dispatch:
 permissions:
   contents: write
+  actions: write  # to start "Score plays"
 concurrency:
   group: final-scores
 jobs:
@@ -23,14 +25,17 @@ jobs:
         with:
           python-version: "3.13"
       - run: pip install -q pandas pyarrow
-      - run: python -m playscore.games
+      - name: Get the published files
+        env:
+          REMOTE: https://github.com/${{ github.repository }}.git
+        run: git clone -q --depth 1 -b site-data "$REMOTE" "$RUNNER_TEMP/site-data"
+      - run: python -m playscore.games "$RUNNER_TEMP/site-data"
       - name: Publish if anything changed
         env:
           REMOTE: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git clone -q --depth 1 -b site-data "$REMOTE" "$RUNNER_TEMP/site-data"
           mkdir -p "$RUNNER_TEMP/site-data/schedule"
           cp results/web/schedule/*.json "$RUNNER_TEMP/site-data/schedule/"
           cd "$RUNNER_TEMP/site-data"
@@ -41,3 +46,16 @@ jobs:
           # If a scoring run published in the meantime, its files win and the next run tries again.
           git push -q --force-with-lease="site-data:$old" "$REMOTE" HEAD:site-data ||
             echo "::warning::Couldn't publish; the next run tries again."
+      - name: Rate games that just ended
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUNS: repos/${{ github.repository }}/actions/workflows/score.yml/runs?branch=master&per_page=1
+        run: |
+          games=$(python -m playscore.fresh check "$RUNNER_TEMP/site-data")
+          if [ -z "$games" ]; then echo "Nothing new to rate."; exit 0; fi
+          echo "Not rated yet: $games"
+          # Not while a run is going, and not again within an hour of one that failed.
+          busy=$(gh api "$RUNS" --jq '.workflow_runs[] | select(.status != "completed" or
+            (.conclusion != "success" and (.updated_at | fromdateiso8601) > now - 3600)) | .html_url')
+          if [ -n "$busy" ]; then echo "Waiting for $busy"; exit 0; fi
+          gh workflow run score.yml --repo "$GITHUB_REPOSITORY" --ref master
