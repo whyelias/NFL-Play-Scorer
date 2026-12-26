@@ -11,11 +11,13 @@
 {%- endmacro %}
 {% block main %}
 <div class="band"><div class="wrap">
-<a class="back" href="{{ url_for('scores_week', season=season, week=week, data=data) }}">{{ week|week_name }} scores</a>
+{% if week >= 19 %}<a class="back" href="{{ url_for('playoffs', season=season, data=data) }}">Playoff bracket</a>
+{% else %}<a class="back" href="{{ url_for('scores_week', season=season, week=week, data=data) }}">{{ week|week_name }} scores</a>{% endif %}
+
 <h1 class="sr">{{ team_names[game.away] }} at {{ team_names[game.home] }}</h1>
 <div class="scoreboard">
 {{ side(game.away, game.away_score) }}
-<p class="state">{{ game.label }}</p>
+<p class="state">{% if week >= 19 %}{{ week|week_name }}<br>{% endif %}{{ game.label }}</p>
 {{ side(game.home, game.home_score) }}
 </div>
 <p class="where">{{ [day, game.time ~ ' ET' if game.time else ('time to be announced' if game.state == 'pending' else ''), game.stadium]|select|join(', ') }}</p>

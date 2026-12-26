@@ -12,7 +12,7 @@ from pathlib import Path
 from flask import Flask, abort, redirect, render_template, request, url_for
 from werkzeug.middleware.proxy_fix import ProxyFix
 
-from web import accounts, content, editor, field, games, playtext, teams
+from web import accounts, content, editor, field, games, playoffs, playtext, teams
 from web.accounts.settings import from_env
 from web.content import DEFAULT_OUTPUT, LISTS, OUTPUTS
 
@@ -48,7 +48,7 @@ def create_app(data_dir=None, writeups_dir=None, account_settings=None, labels_d
     logos = {p.stem for p in Path(app.static_folder, "logos").glob("*.png")}
     app.jinja_env.filters.update(down_distance=down_distance, game_state=game_state,
                                  headline=playtext.headline, field=field.drawing,
-                                 week_name=games.week_name, week_short=games.week_short)
+                                 week_name=games.week_name, week_short=games.week_short, short_date=games.short_date)
     app.jinja_env.globals.update(team_names=teams.NAMES, logos=logos, outputs=OUTPUTS,
                                  default_output=DEFAULT_OUTPUT)
 
@@ -101,7 +101,10 @@ def create_app(data_dir=None, writeups_dir=None, account_settings=None, labels_d
         if not found:
             return render_template("scores_empty.html")
         season, schedule = found
-        return redirect(url_for("scores_week", season=season, week=games.current_week(schedule)))
+        week = games.current_week(schedule)
+        if week in games.PLAYOFFS:
+            return redirect(url_for("playoffs", season=season))
+        return redirect(url_for("scores_week", season=season, week=week))
 
     def season_games(season: int) -> tuple[str, list[dict]]:
         output = request.args.get("data", DEFAULT_OUTPUT)
@@ -110,10 +113,24 @@ def create_app(data_dir=None, writeups_dir=None, account_settings=None, labels_d
             abort(404)
         return output, found[1]
 
+    def regular_weeks(schedule: list[dict]) -> list[int]:
+        return sorted({g["week"] for g in schedule} - set(games.PLAYOFFS))
+
+    @app.get("/scores/<int:season>/playoffs", endpoint="playoffs")
+    def playoffs_page(season):
+        output, schedule = season_games(season)
+        view = "list" if request.args.get("view") == "list" else "bracket"
+        return render_template("playoffs.html", season=season, week="playoffs", weeks=regular_weeks(schedule),
+                               output=output, view=view, bracket=playoffs.bracket(schedule),
+                               rounds=playoffs.by_round(schedule),
+                               averages=content.game_averages(data, output, season))
+
     @app.get("/scores/<int:season>/week/<int:week>")
     def scores_week(season, week):
         output, schedule = season_games(season)
-        weeks = sorted({g["week"] for g in schedule})
+        if week in games.PLAYOFFS:
+            return redirect(url_for("playoffs", season=season, view="list", data=request.args.get("data")))
+        weeks = regular_weeks(schedule)
         if week not in weeks:
             abort(404)
         return render_template("scores.html", season=season, week=week, weeks=weeks, output=output,

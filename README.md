@@ -70,7 +70,9 @@ switch between the two outputs, which are never mixed. How it fits together:
   the server.
 
 **Scores tab:** every week and matchup of the season, including the playoffs once nflverse lists the
-matchups. Games show as *Pending* until kickoff and get their final score when it's in. Each game has its
+matchups. The playoffs have one page with a bracket and a list
+of every round. Seeds are worked out from the season's results (`web/playoffs.py`), since the schedule
+doesn't have them. Games show as *Pending* until kickoff and get their final score when it's in. Each game has its
 own page with both offenses' average scores, the best and worst five plays, and every scored play. A
 game's plays are rated by the next morning; they don't wait for the week to finish as the Top 10 does.
 `playscore/games.py` writes the files.

@@ -54,21 +54,28 @@
 </figure>
 {% endif %}
 {% endmacro %}
-{# The week's title, arrows and the strip of weeks. Uses the page's season, week, weeks and output. #}
-{% macro week_band(endpoint) %}
+{# The week's title, arrows and the strip of weeks. Uses the page's season, week, weeks and output.
+   With playoffs, the playoff weeks become one entry at the end that goes to that address. #}
+{% macro week_band(endpoint, playoffs=none) %}
 {% set data = output if output != default_output else none %}
-{% macro arrow(wk, label, d) -%}
-{% if wk in weeks %}<a class="icon" href="{{ url_for(endpoint, season=season, week=wk, data=data) }}" aria-label="{{ label }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{ d }}"/></svg></a>
+{% macro link(wk) -%}
+{{ playoffs if wk == 'playoffs' else url_for(endpoint, season=season, week=wk, data=data) }}
+{%- endmacro %}
+{% set strip = weeks + ['playoffs'] if playoffs else weeks %}
+{% set at = strip.index(week) %}
+{% set title = 'Playoffs' if week == 'playoffs' else week|week_name %}
+{% macro arrow(to, label, d) -%}
+{% if 0 <= to < strip|length %}<a class="icon" href="{{ link(strip[to]) }}" aria-label="{{ label }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{ d }}"/></svg></a>
 {% else %}<span class="icon off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{ d }}"/></svg></span>{% endif %}
 {%- endmacro %}
 <div class="band"><div class="wrap">
 <div class="week-title">
-{{ arrow(week - 1, 'Previous week', 'M15 4l-8 8 8 8') }}
-<h1{% if week|week_name|length > 12 %} class="long-name"{% endif %}>{{ week|week_name }}</h1>
-{{ arrow(week + 1, 'Next week', 'M9 4l8 8-8 8') }}
+{{ arrow(at - 1, 'Previous week', 'M15 4l-8 8 8 8') }}
+<h1{% if title|length > 12 %} class="long-name"{% endif %}>{{ title }}</h1>
+{{ arrow(at + 1, 'Next week', 'M9 4l8 8-8 8') }}
 </div>
 <nav class="weeks" aria-label="Week, {{ season }} season">
-{% for w in weeks %}<a href="{{ url_for(endpoint, season=season, week=w, data=data) }}" aria-label="{{ w|week_name }}"{% if w == week %} aria-current="page"{% endif %}>{{ w|week_short }}</a>
+{% for w in strip %}<a href="{{ link(w) }}"{% if w != 'playoffs' %} aria-label="{{ w|week_name }}"{% endif %}{% if w == week %} aria-current="page"{% endif %}>{{ 'Playoffs' if w == 'playoffs' else w|week_short }}</a>
 {% endfor %}</nav>
 </div></div>
 {% endmacro %}
@@ -89,4 +96,24 @@
 <td class="num" data-l="Process">{{ '%.1f'|format(p.process_score) }}</td><td class="num" data-l="Result">{{ '%.1f'|format(p.result_score) }}</td><td class="num" data-l="Execution">{{ '%.1f'|format(p.execution_score) }}</td></tr>
 {% endfor %}
 </tbody></table>
+{% endmacro %}
+{# Cards for the games of a week, under a heading per day. Uses the page's season, output and averages. #}
+{% macro game_side(g, team, points) %}
+<span class="side{% if g.winner and g.winner != team %} lost-game{% endif %}">{{ logo(team) }}<span class="name">{{ team_names.get(team, team) }}
+{%- if averages[g.game_id] and averages[g.game_id][team] %}<span class="avg">{{ '%.1f'|format(averages[g.game_id][team].play_score) }} average play score</span>{% endif %}</span>
+{%- if points is not none %}<b class="points">{{ points }}</b>{% endif %}</span>
+{%- endmacro %}
+{% macro game_days(days, tag="h2") %}
+{% for day, list in days %}
+<{{ tag }} class="day">{{ day }}</{{ tag }}>
+<ul class="games">
+{% for g in list %}
+<li><a class="game {{ g.state }}" href="{{ url_for('game', season=season, game_id=g.game_id, data=output if output != default_output else none) }}">
+{{ game_side(g, g.away, g.away_score) }}
+{{ game_side(g, g.home, g.home_score) }}
+<span class="state">{% if g.state == 'pending' %}<span class="badge">Pending</span> {{ g.time ~ ' ET' if g.time else 'Time to be announced' }}{% else %}{{ g.label }}{% endif %}{% if g.neutral and g.stadium %}, {{ g.stadium }}{% endif %}</span>
+</a></li>
+{% endfor %}
+</ul>
+{% endfor %}
 {% endmacro %}

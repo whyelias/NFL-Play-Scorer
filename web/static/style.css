@@ -245,6 +245,54 @@ details li { margin: .375rem 0; }
   .versus th:nth-child(2) { width: 6.5rem; }
 }
 
+/* Playoff bracket. Each round's column is split evenly, so a game sits level with the middle of the two that lead to it. */
+.bracket { --gap: 1.75rem; display: grid; grid-template-columns: minmax(0, 3fr) minmax(8.5rem, 1.15fr) minmax(0, 3fr); column-gap: var(--gap); margin-top: 1.75rem; }
+.bracket h2 { font-size: 1.375rem; } .bracket h3 { font-size: .8125rem; font-weight: 600; color: var(--muted); margin: 0; height: 2.25rem; display: flex; align-items: end; }
+.conference.nfc h2 { text-align: right; } .conference.nfc h3 { justify-content: end; }
+.rounds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gap); }
+.round { display: flex; flex-direction: column; grid-row: 1; }
+.nfc .round:nth-child(1) { grid-column: 3; } .nfc .round:nth-child(2) { grid-column: 2; } .nfc .round:nth-child(3) { grid-column: 1; }
+.round ol { list-style: none; margin: 0; padding: 0; flex: 1; display: flex; flex-direction: column; min-height: 34rem; }
+.slot { flex: 1 1 0; display: flex; flex-direction: column; justify-content: center; position: relative; }
+.match { display: block; border: 1px solid var(--line); border-radius: .5rem; background: var(--bg); color: inherit; text-decoration: none; overflow: hidden; position: relative; z-index: 1; }
+a.match:hover { border-color: var(--fill); background: var(--soft); }
+.match .entry { display: flex; align-items: center; gap: .375rem; padding: .3125rem .5rem; height: 2.375rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+.match .entry + .entry { border-top: 1px solid var(--line); }
+.match .entry.won { font-weight: 800; } .match .entry b { font-weight: inherit; margin-left: auto; padding-left: .125rem; font-size: 1.125rem; }
+.match .seed { color: var(--muted); font-size: .75rem; font-weight: 600; width: .5rem; text-align: center; }
+.match .logo { width: 1.625rem; height: 1.625rem; } :root[data-theme="dark"] .match .logo { padding: .125rem; }
+.match .tbd { color: var(--muted); font-size: .875rem; }
+.match .info { display: block; background: var(--soft); color: var(--muted); font-size: .75rem; line-height: 1.3; padding: .25rem .5rem; }
+.match.open, .match.bye { border-style: dashed; }
+/* The lines: each game reaches halfway into the gap and joins its pair; the next round reaches back. */
+.joined .slot::after, .round + .round .slot::before { content: ""; position: absolute; border: 0 solid var(--muted); }
+.joined .slot::after { left: 100%; width: calc(var(--gap) / 2); height: 50%; border-right-width: 2px; }
+.joined .slot:nth-child(odd)::after { top: 50%; border-top-width: 2px; } .joined .slot:nth-child(even)::after { bottom: 50%; border-bottom-width: 2px; }
+.joined + .round .slot::before { right: 100%; width: calc(var(--gap) / 2); top: calc(50% - 1px); border-top-width: 2px; }
+.nfc .joined .slot::after { left: auto; right: 100%; border-right-width: 0; border-left-width: 2px; }
+.nfc .joined + .round .slot::before { right: auto; left: 100%; }
+.title-game { display: flex; flex-direction: column; } .title-game h2 { text-align: center; } .title-game .slot { flex: 1; margin-top: 2.25rem; }
+.title-game .match { border: 2px solid var(--fill); } .title-game .entry { height: 3rem; font-size: 1.125rem; } .title-game .logo { width: 2.125rem; height: 2.125rem; }
+.title-game .champion { position: absolute; left: 0; right: 0; bottom: calc(50% + 6rem); text-align: center; margin: 0; font-weight: 750; }
+.title-game .champion .logo { width: 5rem; height: 5rem; margin: 0 auto .5rem; } .title-game .champion span:last-child { display: block; color: var(--muted); font-size: .875rem; font-weight: 500; }
+.title-game .slot::before, .title-game .slot::after { content: ""; position: absolute; top: 50%; width: var(--gap); border-top: 2px solid var(--muted); }
+.title-game .slot::before { right: 100%; } .title-game .slot::after { left: 100%; }
+.round-title { font-size: 1.625rem; margin: 2.25rem 0 0; } .round-title + .note { margin: .75rem 0 0; } .round-title ~ .day { font-size: 1.125rem; margin-top: 1rem; }
+@media (max-width: 60rem) {
+  .bracket { --gap: 1rem; grid-template-columns: minmax(0, 1fr); row-gap: 2rem; }
+  .conference.nfc h2 { text-align: left; } .conference.nfc h3 { justify-content: start; }
+  .nfc .round:nth-child(n) { grid-column: auto; }
+  .nfc .joined .slot::after { right: auto; left: 100%; border-left-width: 0; border-right-width: 2px; }
+  .nfc .joined + .round .slot::before { left: auto; right: 100%; }
+  .title-game { grid-row: 1; width: min(100%, 20rem); margin: 0 auto; } .title-game .slot { margin-top: .75rem; } .title-game .slot::before, .title-game .slot::after { display: none; }
+  .title-game.undecided { grid-row: auto; order: 1; }
+  .title-game .champion { position: static; margin-bottom: 1rem; }
+}
+@media (max-width: 30rem) {
+  .match .entry { padding: .3125rem .375rem; gap: .25rem; font-size: .875rem; } .match .entry b { font-size: 1rem; }
+  .match .logo { width: 1.375rem; height: 1.375rem; } .match .info { font-size: .6875rem; padding: .25rem .375rem; }
+}
+
 footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .875rem; margin-top: 2rem; padding: 1.5rem 1.25rem 2.5rem; text-align: center; }
 footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem 1.5rem; margin-bottom: .75rem; }
 footer nav a { padding: .5rem 0; font-size: 1rem; font-weight: 600; }
