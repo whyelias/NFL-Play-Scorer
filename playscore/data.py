@@ -14,6 +14,7 @@ PARTICIPATION_URL = RELEASES + "/pbp_participation/pbp_participation_{season}.pa
 SCHEDULE_URL = RELEASES + "/schedules/games.parquet"
 FTN_URL = RELEASES + "/ftn_charting/ftn_charting_{season}.parquet"
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+RETRY_WAITS = [10, 20, 40, 60]  # seconds between tries for a file that has to be there
 FRESH_PATH = DATA_DIR / "fresh.parquet"  # games the nightly file doesn't have yet (see fresh.py)
 
 CURRENT_SEASON = 2026
@@ -40,10 +41,26 @@ COLUMNS = [
 ]
 
 
-def _fetch(url: str, path: Path, max_age_hours: float | None, force: bool) -> Path | None:
+def _download(url: str, path: Path, required: bool) -> None:
+    """nflverse replaces a file by deleting it and uploading the new one, so a file that has
+    to be there (`required`) can be missing for a moment: wait and try again."""
+    for wait in [*(RETRY_WAITS if required else []), None]:
+        try:
+            urllib.request.urlretrieve(url, path)
+            return
+        except urllib.error.HTTPError as e:
+            if wait is None or (e.code != 404 and e.code < 500):
+                raise
+            print(f"  got a {e.code}; trying again in {wait} s", flush=True)
+            time.sleep(wait)
+
+
+def _fetch(url: str, path: Path, max_age_hours: float | None, force: bool,
+           required: bool = False) -> Path | None:
     """Download url to path unless a fresh enough copy exists. max_age_hours=None
     means a cached copy never expires (finished seasons don't change).
-    Returns None if the file doesn't exist upstream (e.g. not published yet)."""
+    Returns None if the file doesn't exist upstream (e.g. not published yet), unless it's
+    `required`: then it raises, rather than carry on without the file or with an old copy."""
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     # When we last downloaded it, recorded in a side file. The file's own mtime
     # can't be trusted: git sets it to checkout time, so a stale copy that was
@@ -58,9 +75,9 @@ def _fetch(url: str, path: Path, max_age_hours: float | None, force: bool) -> Pa
         print(f"Downloading {url}")
         tmp = path.with_suffix(".part")
         try:
-            urllib.request.urlretrieve(url, tmp)
+            _download(url, tmp, required)
         except urllib.error.HTTPError as e:
-            if e.code == 404:
+            if e.code == 404 and not required:
                 print("  not published yet")
                 return path if path.exists() else None
             raise
@@ -76,7 +93,8 @@ def _max_age(season: int, max_age_hours: float) -> float | None:
 def download(season: int, max_age_hours: float = 12, force: bool = False) -> Path:
     """Play-by-play file for one season."""
     path = DATA_DIR / f"play_by_play_{season}.parquet"
-    return _fetch(PBP_URL.format(season=season), path, _max_age(season, max_age_hours), force)
+    return _fetch(PBP_URL.format(season=season), path, _max_age(season, max_age_hours), force,
+                  required=True)
 
 
 def load(season: int, **kwargs) -> pd.DataFrame:
@@ -127,7 +145,7 @@ def load_ftn(season: int, max_age_hours: float = 12, force: bool = False):
 
 def load_schedule(season: int) -> pd.DataFrame:
     """Every scheduled game of one season, played or not."""
-    path = _fetch(SCHEDULE_URL, DATA_DIR / "games.parquet", 12, False)
+    path = _fetch(SCHEDULE_URL, DATA_DIR / "games.parquet", 12, False, required=True)
     df = pd.read_parquet(path, columns=[
         "game_id", "season", "week", "gameday", "gametime", "away_team", "home_team",
         "away_score", "home_score", "overtime", "location", "stadium"])
