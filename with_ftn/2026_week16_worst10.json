@@ -1,0 +1,437 @@
+{
+ "season": 2026,
+ "week": 16,
+ "output": "with_ftn",
+ "weeks_covered": [
+  1,
+  16
+ ],
+ "weights": {
+  "process": 0.45,
+  "result": 0.35,
+  "execution": 0.2
+ },
+ "generated": "2027-01-01T14:22:13+00:00",
+ "plays": [
+  {
+   "rank": 1,
+   "play_key": "2026_16_HOU_PHI_1621",
+   "week": 16,
+   "team": "PHI",
+   "opponent": "HOU",
+   "clock": "Q2 3:03",
+   "down": 4,
+   "distance": 1,
+   "yardline_100": 51.0,
+   "score_diff": 0,
+   "outcome": "turnover on downs",
+   "description": "(3:03) (Shotgun) 67-J.Ojukwu and 61-W.Lampkin reported in as eligible. Direct snap to 34-A.Dillon. 34-A.Dillon left guard to PHI 49 for no gain (35-J.Hansen).",
+   "play_score": 0.0,
+   "process_score": 0.7,
+   "result_score": 2.0,
+   "execution_score": 2.0,
+   "game_id": "2026_16_HOU_PHI",
+   "play_id": 1621,
+   "win_prob_before": 0.501,
+   "result": {
+    "epa": -2.099,
+    "wpa": -0.058,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "shotgun",
+    "box": 8.0,
+    "matchup_favours": "pass",
+    "call_edge_epa": -0.047,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": -0.081
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": 0.617,
+    "over_expected_epa": -2.716,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 2,
+   "play_key": "2026_16_LAC_MIA_2482",
+   "week": 16,
+   "team": "LAC",
+   "opponent": "MIA",
+   "clock": "Q3 10:48",
+   "down": 2,
+   "distance": 5,
+   "yardline_100": 36.0,
+   "score_diff": 5,
+   "outcome": "sack",
+   "description": "(10:48) 10-J.Herbert sacked at MIA 41 for -5 yards (11-D.Trader).",
+   "play_score": 0.1,
+   "process_score": 0.2,
+   "result_score": 3.9,
+   "execution_score": 5.8,
+   "game_id": "2026_16_LAC_MIA",
+   "play_id": 2482,
+   "win_prob_before": 0.787,
+   "result": {
+    "epa": -1.3,
+    "wpa": -0.046,
+    "yards": -5.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "under center",
+    "box": 7.0,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.062,
+    "key_player_role": "qb_no_target",
+    "key_player_fit_epa": -0.699
+   },
+   "execution": {
+    "kind": "dropback",
+    "expected_epa": 0.126,
+    "over_expected_epa": -1.425,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 3,
+   "play_key": "2026_16_NE_NYJ_1123",
+   "week": 16,
+   "team": "NYJ",
+   "opponent": "NE",
+   "clock": "Q2 9:01",
+   "down": 1,
+   "distance": 6,
+   "yardline_100": 6.0,
+   "score_diff": 7,
+   "outcome": "fumble lost",
+   "description": "(9:01) (Shotgun) Direct snap to 18-I.Williams. 20-B.Hall right end to NE 2 for 4 yards (25-M.Jones; 31-K.Byard). FUMBLES (25-M.Jones), RECOVERED by NE-31-K.Byard at NE 3.",
+   "play_score": 0.1,
+   "process_score": 3.4,
+   "result_score": 0.8,
+   "execution_score": 0.4,
+   "game_id": "2026_16_NE_NYJ",
+   "play_id": 1123,
+   "win_prob_before": 0.867,
+   "result": {
+    "epa": -4.262,
+    "wpa": -0.087,
+    "yards": 3.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "shotgun",
+    "box": 7.0,
+    "matchup_favours": "pass",
+    "call_edge_epa": -0.038,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": -0.039
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": 0.141,
+    "over_expected_epa": -4.403,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 4,
+   "play_key": "2026_16_TEN_LV_2038",
+   "week": 16,
+   "team": "TEN",
+   "opponent": "LV",
+   "clock": "Q3 13:36",
+   "down": 4,
+   "distance": 1,
+   "yardline_100": 57.0,
+   "score_diff": -13,
+   "outcome": "turnover on downs",
+   "description": "(13:36) 1-C.Ward sacked at TEN 35 for -8 yards (17-N.Dean).",
+   "play_score": 0.1,
+   "process_score": 1.0,
+   "result_score": 3.1,
+   "execution_score": 1.4,
+   "game_id": "2026_16_TEN_LV",
+   "play_id": 2038,
+   "win_prob_before": 0.096,
+   "result": {
+    "epa": -2.979,
+    "wpa": -0.039,
+    "yards": -8.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "under center",
+    "box": 6.0,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.039,
+    "key_player_role": "qb_no_target",
+    "key_player_fit_epa": -0.722
+   },
+   "execution": {
+    "kind": "dropback",
+    "expected_epa": 0.318,
+    "over_expected_epa": -3.297,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 5,
+   "play_key": "2026_16_CLE_BAL_4210",
+   "week": 16,
+   "team": "BAL",
+   "opponent": "CLE",
+   "clock": "Q4 1:09",
+   "down": 3,
+   "distance": 1,
+   "yardline_100": 62.0,
+   "score_diff": 0,
+   "outcome": "sack",
+   "description": "(1:09) (Shotgun) 11-J.Brissett sacked at BAL 33 for -5 yards (94-M.Graham).",
+   "play_score": 0.2,
+   "process_score": 1.0,
+   "result_score": 2.9,
+   "execution_score": 8.8,
+   "game_id": "2026_16_CLE_BAL",
+   "play_id": 4210,
+   "win_prob_before": 0.675,
+   "result": {
+    "epa": -1.181,
+    "wpa": -0.088,
+    "yards": -5.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": 5.0,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.043,
+    "key_player_role": "qb_no_target",
+    "key_player_fit_epa": -0.652
+   },
+   "execution": {
+    "kind": "dropback",
+    "expected_epa": 0.01,
+    "over_expected_epa": -1.191,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 6,
+   "play_key": "2026_16_LAC_MIA_3636",
+   "week": 16,
+   "team": "LAC",
+   "opponent": "MIA",
+   "clock": "Q4 6:21",
+   "down": 1,
+   "distance": 10,
+   "yardline_100": 65.0,
+   "score_diff": -1,
+   "outcome": "sack",
+   "description": "(6:21) 10-J.Herbert sacked at LAC 25 for -10 yards (78-K.Grant). FUMBLES (78-K.Grant) [78-K.Grant], and recovers at LAC 25.",
+   "play_score": 0.2,
+   "process_score": 0.1,
+   "result_score": 4.0,
+   "execution_score": 9.5,
+   "game_id": "2026_16_LAC_MIA",
+   "play_id": 3636,
+   "win_prob_before": 0.463,
+   "result": {
+    "epa": -1.091,
+    "wpa": -0.065,
+    "yards": -10.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "under center",
+    "box": 6.0,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.082,
+    "key_player_role": "qb_no_target",
+    "key_player_fit_epa": -0.699
+   },
+   "execution": {
+    "kind": "dropback",
+    "expected_epa": 0.06,
+    "over_expected_epa": -1.151,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 7,
+   "play_key": "2026_16_LA_SEA_3346",
+   "week": 16,
+   "team": "LA",
+   "opponent": "SEA",
+   "clock": "Q4 7:00",
+   "down": 1,
+   "distance": 10,
+   "yardline_100": 49.0,
+   "score_diff": -7,
+   "outcome": "interception",
+   "description": "(7:00) (No Huddle, Shotgun) 9-M.Stafford pass deep right intended for 4-K.Mumpfield INTERCEPTED by 21-D.Witherspoon at SEA 13. 21-D.Witherspoon to SEA 29 for 16 yards (89-T.Higbee).",
+   "play_score": 0.2,
+   "process_score": 6.0,
+   "result_score": 0.9,
+   "execution_score": 0.9,
+   "game_id": "2026_16_LA_SEA",
+   "play_id": 3346,
+   "win_prob_before": 0.202,
+   "result": {
+    "epa": -3.234,
+    "wpa": -0.102,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": 5.0,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.031,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": -0.005
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.478,
+    "over_expected_epa": -3.711,
+    "completion_prob": 0.312,
+    "air_yards": 36.0
+   }
+  },
+  {
+   "rank": 8,
+   "play_key": "2026_16_WAS_MIN_515",
+   "week": 16,
+   "team": "WAS",
+   "opponent": "MIN",
+   "clock": "Q1 5:57",
+   "down": 2,
+   "distance": 11,
+   "yardline_100": 43.0,
+   "score_diff": -7,
+   "outcome": "sack",
+   "description": "(5:57) 5-J.Daniels sacked at WAS 47 for -10 yards (90-T.Ingram-Dawkins).",
+   "play_score": 0.3,
+   "process_score": 1.4,
+   "result_score": 7.2,
+   "execution_score": 5.3,
+   "game_id": "2026_16_WAS_MIN",
+   "play_id": 515,
+   "win_prob_before": 0.32,
+   "result": {
+    "epa": -1.408,
+    "wpa": -0.027,
+    "yards": -10.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "under center",
+    "box": 6.0,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.048,
+    "key_player_role": "qb_no_target",
+    "key_player_fit_epa": -0.589
+   },
+   "execution": {
+    "kind": "dropback",
+    "expected_epa": 0.062,
+    "over_expected_epa": -1.47,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 9,
+   "play_key": "2026_16_WAS_MIN_1704",
+   "week": 16,
+   "team": "WAS",
+   "opponent": "MIN",
+   "clock": "Q2 1:50",
+   "down": 3,
+   "distance": 1,
+   "yardline_100": 14.0,
+   "score_diff": -10,
+   "outcome": null,
+   "description": "(1:50) 71-A.Wylie reported in as eligible. 22-J.Croskey-Merritt up the middle to MIN 15 for -1 yards (51-B.Cashman).",
+   "play_score": 0.3,
+   "process_score": 5.0,
+   "result_score": 4.0,
+   "execution_score": 3.5,
+   "game_id": "2026_16_WAS_MIN",
+   "play_id": 1704,
+   "win_prob_before": 0.272,
+   "result": {
+    "epa": -1.737,
+    "wpa": -0.038,
+    "yards": -1.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "under center",
+    "box": 8.0,
+    "matchup_favours": "pass",
+    "call_edge_epa": -0.109,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": -0.007
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": -0.022,
+    "over_expected_epa": -1.715,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 10,
+   "play_key": "2026_16_WAS_MIN_2951",
+   "week": 16,
+   "team": "MIN",
+   "opponent": "WAS",
+   "clock": "Q4 14:26",
+   "down": 1,
+   "distance": 10,
+   "yardline_100": 80.0,
+   "score_diff": 0,
+   "outcome": "sack",
+   "description": "(14:26) 8-K.Cousins sacked at MIN 9 for -11 yards (98-O.Oweh).",
+   "play_score": 0.3,
+   "process_score": 4.5,
+   "result_score": 3.7,
+   "execution_score": 5.6,
+   "game_id": "2026_16_WAS_MIN",
+   "play_id": 2951,
+   "win_prob_before": 0.561,
+   "result": {
+    "epa": -1.389,
+    "wpa": -0.044,
+    "yards": -11.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "under center",
+    "box": 5.0,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.056,
+    "key_player_role": "qb_no_target",
+    "key_player_fit_epa": -0.451
+   },
+   "execution": {
+    "kind": "dropback",
+    "expected_epa": 0.051,
+    "over_expected_epa": -1.44,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  }
+ ]
+}

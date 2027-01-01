@@ -1,0 +1,437 @@
+{
+ "season": 2026,
+ "week": 16,
+ "output": "no_ftn",
+ "weeks_covered": [
+  1,
+  17
+ ],
+ "weights": {
+  "process": 0.45,
+  "result": 0.35,
+  "execution": 0.2
+ },
+ "generated": "2027-01-01T14:22:18+00:00",
+ "plays": [
+  {
+   "rank": 1,
+   "play_key": "2026_16_NE_NYJ_1123",
+   "week": 16,
+   "team": "NYJ",
+   "opponent": "NE",
+   "clock": "Q2 9:01",
+   "down": 1,
+   "distance": 6,
+   "yardline_100": 6.0,
+   "score_diff": 7,
+   "outcome": "fumble lost",
+   "description": "(9:01) (Shotgun) Direct snap to 18-I.Williams. 20-B.Hall right end to NE 2 for 4 yards (25-M.Jones; 31-K.Byard). FUMBLES (25-M.Jones), RECOVERED by NE-31-K.Byard at NE 3.",
+   "play_score": 0.0,
+   "process_score": 1.0,
+   "result_score": 0.8,
+   "execution_score": 0.4,
+   "game_id": "2026_16_NE_NYJ",
+   "play_id": 1123,
+   "win_prob_before": 0.867,
+   "result": {
+    "epa": -4.262,
+    "wpa": -0.087,
+    "yards": 3.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "pass",
+    "call_edge_epa": -0.079,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": -0.037
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": 0.164,
+    "over_expected_epa": -4.426,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 2,
+   "play_key": "2026_16_LA_SEA_2903",
+   "week": 16,
+   "team": "LA",
+   "opponent": "SEA",
+   "clock": "Q4 13:16",
+   "down": 4,
+   "distance": 1,
+   "yardline_100": 71.0,
+   "score_diff": 0,
+   "outcome": "turnover on downs",
+   "description": "(13:16) 9-M.Stafford up the middle to LA 29 for no gain (90-J.Reed; 91-B.Murphy).",
+   "play_score": 0.1,
+   "process_score": 2.4,
+   "result_score": 1.7,
+   "execution_score": 1.8,
+   "game_id": "2026_16_LA_SEA",
+   "play_id": 2903,
+   "win_prob_before": 0.395,
+   "result": {
+    "epa": -2.513,
+    "wpa": -0.067,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "under center",
+    "box": null,
+    "matchup_favours": "pass",
+    "call_edge_epa": -0.032,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": -0.096
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": 0.361,
+    "over_expected_epa": -2.873,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 3,
+   "play_key": "2026_16_LA_SEA_3346",
+   "week": 16,
+   "team": "LA",
+   "opponent": "SEA",
+   "clock": "Q4 7:00",
+   "down": 1,
+   "distance": 10,
+   "yardline_100": 49.0,
+   "score_diff": -7,
+   "outcome": "interception",
+   "description": "(7:00) (No Huddle, Shotgun) 9-M.Stafford pass deep right intended for 4-K.Mumpfield INTERCEPTED by 21-D.Witherspoon at SEA 13. 21-D.Witherspoon to SEA 29 for 16 yards (89-T.Higbee).",
+   "play_score": 0.1,
+   "process_score": 4.4,
+   "result_score": 0.9,
+   "execution_score": 1.0,
+   "game_id": "2026_16_LA_SEA",
+   "play_id": 3346,
+   "win_prob_before": 0.202,
+   "result": {
+    "epa": -3.234,
+    "wpa": -0.102,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.041,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": -0.007
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.454,
+    "over_expected_epa": -3.688,
+    "completion_prob": 0.312,
+    "air_yards": 36.0
+   }
+  },
+  {
+   "rank": 4,
+   "play_key": "2026_16_GB_CHI_1657",
+   "week": 16,
+   "team": "CHI",
+   "opponent": "GB",
+   "clock": "Q2 5:49",
+   "down": 2,
+   "distance": 20,
+   "yardline_100": 77.0,
+   "score_diff": 7,
+   "outcome": "fumble lost",
+   "description": "(5:49) (Shotgun) 18-C.Williams sacked at CHI 23 for 0 yards (1-M.Parsons). FUMBLES (1-M.Parsons) [1-M.Parsons], RECOVERED by GB-7-J.Bullard at CHI 27.",
+   "play_score": 0.2,
+   "process_score": 5.3,
+   "result_score": 1.1,
+   "execution_score": 1.4,
+   "game_id": "2026_16_GB_CHI",
+   "play_id": 1657,
+   "win_prob_before": 0.778,
+   "result": {
+    "epa": -3.369,
+    "wpa": -0.085,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.026,
+    "key_player_role": "qb_no_target",
+    "key_player_fit_epa": -0.594
+   },
+   "execution": {
+    "kind": "dropback",
+    "expected_epa": -0.092,
+    "over_expected_epa": -3.276,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 5,
+   "play_key": "2026_16_LAC_MIA_2482",
+   "week": 16,
+   "team": "LAC",
+   "opponent": "MIA",
+   "clock": "Q3 10:48",
+   "down": 2,
+   "distance": 5,
+   "yardline_100": 36.0,
+   "score_diff": 5,
+   "outcome": "sack",
+   "description": "(10:48) 10-J.Herbert sacked at MIA 41 for -5 yards (11-D.Trader).",
+   "play_score": 0.2,
+   "process_score": 1.5,
+   "result_score": 3.9,
+   "execution_score": 5.9,
+   "game_id": "2026_16_LAC_MIA",
+   "play_id": 2482,
+   "win_prob_before": 0.787,
+   "result": {
+    "epa": -1.3,
+    "wpa": -0.046,
+    "yards": -5.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "under center",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.039,
+    "key_player_role": "qb_no_target",
+    "key_player_fit_epa": -0.702
+   },
+   "execution": {
+    "kind": "dropback",
+    "expected_epa": 0.106,
+    "over_expected_epa": -1.406,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 6,
+   "play_key": "2026_16_CIN_IND_1708",
+   "week": 16,
+   "team": "IND",
+   "opponent": "CIN",
+   "clock": "Q2 2:00",
+   "down": 2,
+   "distance": 12,
+   "yardline_100": 71.0,
+   "score_diff": -4,
+   "outcome": "interception",
+   "description": "(2:00) (Shotgun) 5-A.Richardson pass short middle intended for 16-A.Dulin INTERCEPTED by 27-J.Battle (53-B.Mafe) at IND 35. 27-J.Battle to IND 31 for 4 yards (6-A.Gould).",
+   "play_score": 0.3,
+   "process_score": 6.9,
+   "result_score": 0.9,
+   "execution_score": 1.0,
+   "game_id": "2026_16_CIN_IND",
+   "play_id": 1708,
+   "win_prob_before": 0.409,
+   "result": {
+    "epa": -3.583,
+    "wpa": -0.092,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.035,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.001
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.035,
+    "over_expected_epa": -3.619,
+    "completion_prob": 0.824,
+    "air_yards": 6.0
+   }
+  },
+  {
+   "rank": 7,
+   "play_key": "2026_16_LAC_MIA_693",
+   "week": 16,
+   "team": "MIA",
+   "opponent": "LAC",
+   "clock": "Q1 3:39",
+   "down": 4,
+   "distance": 1,
+   "yardline_100": 34.0,
+   "score_diff": -3,
+   "outcome": "turnover on downs",
+   "description": "(3:39) 77-C.Wallace reported in as eligible. 0-O.Gordon right tackle to LAC 34 for no gain (45-T.Tuipulotu; 94-D.Tomlinson).",
+   "play_score": 0.3,
+   "process_score": 6.9,
+   "result_score": 0.9,
+   "execution_score": 1.8,
+   "game_id": "2026_16_LAC_MIA",
+   "play_id": 693,
+   "win_prob_before": 0.548,
+   "result": {
+    "epa": -2.798,
+    "wpa": -0.119,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "run",
+    "formation": "under center",
+    "box": null,
+    "matchup_favours": "pass",
+    "call_edge_epa": -0.035,
+    "key_player_role": "rusher",
+    "key_player_fit_epa": -0.024
+   },
+   "execution": {
+    "kind": "run",
+    "expected_epa": 0.1,
+    "over_expected_epa": -2.898,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 8,
+   "play_key": "2026_16_LAC_MIA_3636",
+   "week": 16,
+   "team": "LAC",
+   "opponent": "MIA",
+   "clock": "Q4 6:21",
+   "down": 1,
+   "distance": 10,
+   "yardline_100": 65.0,
+   "score_diff": -1,
+   "outcome": "sack",
+   "description": "(6:21) 10-J.Herbert sacked at LAC 25 for -10 yards (78-K.Grant). FUMBLES (78-K.Grant) [78-K.Grant], and recovers at LAC 25.",
+   "play_score": 0.3,
+   "process_score": 0.2,
+   "result_score": 4.0,
+   "execution_score": 9.8,
+   "game_id": "2026_16_LAC_MIA",
+   "play_id": 3636,
+   "win_prob_before": 0.463,
+   "result": {
+    "epa": -1.091,
+    "wpa": -0.065,
+    "yards": -10.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "under center",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.061,
+    "key_player_role": "qb_no_target",
+    "key_player_fit_epa": -0.702
+   },
+   "execution": {
+    "kind": "dropback",
+    "expected_epa": 0.037,
+    "over_expected_epa": -1.128,
+    "completion_prob": null,
+    "air_yards": null
+   }
+  },
+  {
+   "rank": 9,
+   "play_key": "2026_16_LA_SEA_1298",
+   "week": 16,
+   "team": "LA",
+   "opponent": "SEA",
+   "clock": "Q2 8:14",
+   "down": 1,
+   "distance": 10,
+   "yardline_100": 55.0,
+   "score_diff": 4,
+   "outcome": "interception",
+   "description": "(8:14) (No Huddle, Shotgun) 9-M.Stafford pass short right intended for 4-K.Mumpfield INTERCEPTED by 39-T.Okada [58-D.Hall] at SEA 41. 39-T.Okada to SEA 41 for no gain (4-K.Mumpfield).",
+   "play_score": 0.3,
+   "process_score": 7.1,
+   "result_score": 1.0,
+   "execution_score": 1.1,
+   "game_id": "2026_16_LA_SEA",
+   "play_id": 1298,
+   "win_prob_before": 0.613,
+   "result": {
+    "epa": -3.476,
+    "wpa": -0.087,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.029,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": -0.007
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.138,
+    "over_expected_epa": -3.614,
+    "completion_prob": 0.441,
+    "air_yards": 14.0
+   }
+  },
+  {
+   "rank": 10,
+   "play_key": "2026_16_CIN_IND_3744",
+   "week": 16,
+   "team": "IND",
+   "opponent": "CIN",
+   "clock": "Q4 10:26",
+   "down": 2,
+   "distance": 10,
+   "yardline_100": 25.0,
+   "score_diff": -18,
+   "outcome": "interception",
+   "description": "(10:26) (Shotgun) 5-A.Richardson pass short middle intended for 84-T.Warren INTERCEPTED by 6-B.Cook at CIN 18. 6-B.Cook to CIN 36 for 18 yards (75-J.Travis).",
+   "play_score": 0.4,
+   "process_score": 3.7,
+   "result_score": 8.4,
+   "execution_score": 0.4,
+   "game_id": "2026_16_CIN_IND",
+   "play_id": 3744,
+   "win_prob_before": 0.024,
+   "result": {
+    "epa": -4.285,
+    "wpa": -0.019,
+    "yards": 0.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": null,
+    "matchup_favours": "run",
+    "call_edge_epa": -0.032,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": -0.045
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.258,
+    "over_expected_epa": -4.542,
+    "completion_prob": 0.772,
+    "air_yards": 7.0
+   }
+  }
+ ]
+}

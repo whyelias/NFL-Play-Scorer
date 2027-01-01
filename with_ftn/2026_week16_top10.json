@@ -1,0 +1,437 @@
+{
+ "season": 2026,
+ "week": 16,
+ "output": "with_ftn",
+ "weeks_covered": [
+  1,
+  16
+ ],
+ "weights": {
+  "process": 0.45,
+  "result": 0.35,
+  "execution": 0.2
+ },
+ "generated": "2027-01-01T14:22:13+00:00",
+ "plays": [
+  {
+   "rank": 1,
+   "play_key": "2026_16_BUF_DEN_1652",
+   "week": 16,
+   "team": "BUF",
+   "opponent": "DEN",
+   "clock": "Q2 3:25",
+   "down": 3,
+   "distance": 5,
+   "yardline_100": 5.0,
+   "score_diff": 0,
+   "outcome": "touchdown",
+   "description": "(3:25) (Shotgun) 17-J.Allen pass short left to 86-D.Kincaid for 5 yards, TOUCHDOWN.",
+   "play_score": 99.9,
+   "process_score": 97.1,
+   "result_score": 98.2,
+   "execution_score": 98.4,
+   "game_id": "2026_16_BUF_DEN",
+   "play_id": 1652,
+   "win_prob_before": 0.613,
+   "result": {
+    "epa": 2.505,
+    "wpa": 0.08,
+    "yards": 5.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": 6.0,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.061,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.141
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": -0.043,
+    "over_expected_epa": 2.548,
+    "completion_prob": 0.403,
+    "air_yards": 5.0
+   }
+  },
+  {
+   "rank": 2,
+   "play_key": "2026_16_JAX_DAL_1632",
+   "week": 16,
+   "team": "DAL",
+   "opponent": "JAX",
+   "clock": "Q2 6:53",
+   "down": 4,
+   "distance": 4,
+   "yardline_100": 4.0,
+   "score_diff": -11,
+   "outcome": "touchdown",
+   "description": "(6:53) (Shotgun) 4-D.Prescott pass short right to 3-G.Pickens for 4 yards, TOUCHDOWN.",
+   "play_score": 99.9,
+   "process_score": 96.3,
+   "result_score": 99.7,
+   "execution_score": 99.2,
+   "game_id": "2026_16_JAX_DAL",
+   "play_id": 1632,
+   "win_prob_before": 0.25,
+   "result": {
+    "epa": 3.689,
+    "wpa": 0.162,
+    "yards": 4.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": 8.0,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.033,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.228
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.495,
+    "over_expected_epa": 3.194,
+    "completion_prob": 0.428,
+    "air_yards": 4.0
+   }
+  },
+  {
+   "rank": 3,
+   "play_key": "2026_16_JAX_DAL_4321",
+   "week": 16,
+   "team": "DAL",
+   "opponent": "JAX",
+   "clock": "Q4 2:07",
+   "down": 2,
+   "distance": 10,
+   "yardline_100": 33.0,
+   "score_diff": -6,
+   "outcome": null,
+   "description": "(2:07) (No Huddle, Shotgun) 4-D.Prescott pass short left to 3-G.Pickens to JAX 12 for 21 yards (32-K.Taylor; 6-A.Johnson).",
+   "play_score": 99.8,
+   "process_score": 99.5,
+   "result_score": 97.6,
+   "execution_score": 92.4,
+   "game_id": "2026_16_JAX_DAL",
+   "play_id": 4321,
+   "win_prob_before": 0.257,
+   "result": {
+    "epa": 1.603,
+    "wpa": 0.171,
+    "yards": 21.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": 8.0,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.066,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.228
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.343,
+    "over_expected_epa": 1.26,
+    "completion_prob": 0.708,
+    "air_yards": 8.0
+   }
+  },
+  {
+   "rank": 4,
+   "play_key": "2026_16_NYG_DET_3086",
+   "week": 16,
+   "team": "NYG",
+   "opponent": "DET",
+   "clock": "Q4 15:00",
+   "down": 1,
+   "distance": 15,
+   "yardline_100": 40.0,
+   "score_diff": -14,
+   "outcome": "touchdown",
+   "description": "(15:00) 18-J.McCarthy pass deep left to 9-I.Likely for 40 yards, TOUCHDOWN.",
+   "play_score": 99.8,
+   "process_score": 96.2,
+   "result_score": 98.8,
+   "execution_score": 98.6,
+   "game_id": "2026_16_NYG_DET",
+   "play_id": 3086,
+   "win_prob_before": 0.086,
+   "result": {
+    "epa": 3.525,
+    "wpa": 0.082,
+    "yards": 40.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "under center",
+    "box": 9.0,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.053,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.138
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.867,
+    "over_expected_epa": 2.658,
+    "completion_prob": 0.385,
+    "air_yards": 26.0
+   }
+  },
+  {
+   "rank": 5,
+   "play_key": "2026_16_GB_CHI_1751",
+   "week": 16,
+   "team": "GB",
+   "opponent": "CHI",
+   "clock": "Q2 5:06",
+   "down": 2,
+   "distance": 5,
+   "yardline_100": 22.0,
+   "score_diff": -7,
+   "outcome": "touchdown",
+   "description": "(5:06) (Shotgun) 10-J.Love pass deep right to 0-M.Golden for 22 yards, TOUCHDOWN.",
+   "play_score": 99.7,
+   "process_score": 95.2,
+   "result_score": 98.1,
+   "execution_score": 97.9,
+   "game_id": "2026_16_GB_CHI",
+   "play_id": 1751,
+   "win_prob_before": 0.305,
+   "result": {
+    "epa": 2.492,
+    "wpa": 0.079,
+    "yards": 22.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": 7.0,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.045,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.14
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.196,
+    "over_expected_epa": 2.296,
+    "completion_prob": 0.449,
+    "air_yards": 17.0
+   }
+  },
+  {
+   "rank": 6,
+   "play_key": "2026_16_BUF_DEN_248",
+   "week": 16,
+   "team": "DEN",
+   "opponent": "BUF",
+   "clock": "Q1 10:32",
+   "down": 2,
+   "distance": 7,
+   "yardline_100": 35.0,
+   "score_diff": 0,
+   "outcome": null,
+   "description": "(10:32) 10-B.Nix pass short left to 12-R.Harvey to BUF 4 for 31 yards (47-C.Benford).",
+   "play_score": 99.6,
+   "process_score": 95.3,
+   "result_score": 97.2,
+   "execution_score": 97.0,
+   "game_id": "2026_16_BUF_DEN",
+   "play_id": 248,
+   "win_prob_before": 0.62,
+   "result": {
+    "epa": 2.248,
+    "wpa": 0.066,
+    "yards": 31.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "under center",
+    "box": 8.0,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.055,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.116
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.246,
+    "over_expected_epa": 2.003,
+    "completion_prob": 0.809,
+    "air_yards": 1.0
+   }
+  },
+  {
+   "rank": 7,
+   "play_key": "2026_16_BUF_DEN_4316",
+   "week": 16,
+   "team": "BUF",
+   "opponent": "DEN",
+   "clock": "Q4 1:17",
+   "down": 1,
+   "distance": 5,
+   "yardline_100": 46.0,
+   "score_diff": -3,
+   "outcome": "touchdown",
+   "description": "(1:17) (Shotgun) 17-J.Allen pass deep middle to 2-D.Moore for 46 yards, TOUCHDOWN [97-M.Roach].",
+   "play_score": 99.4,
+   "process_score": 89.7,
+   "result_score": 99.9,
+   "execution_score": 99.7,
+   "game_id": "2026_16_BUF_DEN",
+   "play_id": 4316,
+   "win_prob_before": 0.442,
+   "result": {
+    "epa": 4.085,
+    "wpa": 0.254,
+    "yards": 46.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": 6.0,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.023,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.163
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.147,
+    "over_expected_epa": 3.938,
+    "completion_prob": 0.231,
+    "air_yards": 46.0
+   }
+  },
+  {
+   "rank": 8,
+   "play_key": "2026_16_NE_NYJ_380",
+   "week": 16,
+   "team": "NYJ",
+   "opponent": "NE",
+   "clock": "Q1 7:28",
+   "down": 2,
+   "distance": 9,
+   "yardline_100": 22.0,
+   "score_diff": 0,
+   "outcome": "touchdown",
+   "description": "(7:28) 7-G.Smith pass deep middle to 18-I.Williams for 22 yards, TOUCHDOWN.",
+   "play_score": 99.4,
+   "process_score": 94.2,
+   "result_score": 95.9,
+   "execution_score": 96.0,
+   "game_id": "2026_16_NE_NYJ",
+   "play_id": 380,
+   "win_prob_before": 0.705,
+   "result": {
+    "epa": 2.558,
+    "wpa": 0.047,
+    "yards": 22.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "under center",
+    "box": 9.0,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.064,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.085
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.764,
+    "over_expected_epa": 1.794,
+    "completion_prob": 0.385,
+    "air_yards": 22.0
+   }
+  },
+  {
+   "rank": 9,
+   "play_key": "2026_16_CAR_PIT_3783",
+   "week": 16,
+   "team": "CAR",
+   "opponent": "PIT",
+   "clock": "Q4 8:26",
+   "down": 4,
+   "distance": 4,
+   "yardline_100": 4.0,
+   "score_diff": 10,
+   "outcome": "touchdown",
+   "description": "(8:26) (Shotgun) 9-B.Young pass short left to 18-J.Coker for 4 yards, TOUCHDOWN.",
+   "play_score": 99.3,
+   "process_score": 91.9,
+   "result_score": 95.4,
+   "execution_score": 99.5,
+   "game_id": "2026_16_CAR_PIT",
+   "play_id": 3783,
+   "win_prob_before": 0.938,
+   "result": {
+    "epa": 3.811,
+    "wpa": 0.038,
+    "yards": 4.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": 6.0,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.043,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.097
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.287,
+    "over_expected_epa": 3.524,
+    "completion_prob": 0.407,
+    "air_yards": 4.0
+   }
+  },
+  {
+   "rank": 10,
+   "play_key": "2026_16_CIN_IND_2421",
+   "week": 16,
+   "team": "CIN",
+   "opponent": "IND",
+   "clock": "Q3 11:01",
+   "down": 3,
+   "distance": 6,
+   "yardline_100": 6.0,
+   "score_diff": 4,
+   "outcome": "touchdown",
+   "description": "(11:01) (Shotgun) 9-J.Burrow pass short right to 1-J.Chase for 6 yards, TOUCHDOWN.",
+   "play_score": 99.3,
+   "process_score": 93.3,
+   "result_score": 95.0,
+   "execution_score": 98.0,
+   "game_id": "2026_16_CIN_IND",
+   "play_id": 2421,
+   "win_prob_before": 0.767,
+   "result": {
+    "epa": 2.669,
+    "wpa": 0.04,
+    "yards": 6.0
+   },
+   "process": {
+    "call": "pass",
+    "formation": "shotgun",
+    "box": 3.0,
+    "matchup_favours": "pass",
+    "call_edge_epa": 0.034,
+    "key_player_role": "receiver",
+    "key_player_fit_epa": 0.148
+   },
+   "execution": {
+    "kind": "throw",
+    "expected_epa": 0.342,
+    "over_expected_epa": 2.328,
+    "completion_prob": 0.569,
+    "air_yards": 5.0
+   }
+  }
+ ]
+}
